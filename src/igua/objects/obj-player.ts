@@ -20,6 +20,8 @@ const [
     txArms2,
     txFeet1,
     txFeet2,
+    txFeetAirborne,
+    txArmsFalling,
 ] = Tx.Oddwarg.Player.split({ width: 112 });
 
 const v = vnew();
@@ -43,20 +45,28 @@ export function objPlayer() {
             self.speed.x = approachLinear(self.speed.x, dx * 4, 0.2);
 
             if (self.speed.isZero) {
-                self.objPlayerPuppet.armCrank = 0;
+                self.objPlayerPuppet.pedometer = 0;
             }
             else {
                 v.at(self.speed).normalize();
-                self.objPlayerPuppet.armCrank += Math.abs(self.speed.x / 60);
+                self.objPlayerPuppet.pedometer += Math.abs(self.speed.x / 60);
             }
             self.objPlayerPuppet.facingPolar.moveTowards(v, 0.1);
+
+            if (!self.isOnGround) {
+                self.objPlayerPuppet.airborneDirection = self.speed.y === 0 ? 1 : Math.sign(self.speed.y);
+            }
+            else {
+                self.objPlayerPuppet.airborneDirection = 0;
+            }
         });
 }
 
 function objPlayerPuppet() {
     const api = {
+        airborneDirection: 0,
         facingPolar: vnew(1, 0),
-        armCrank: 0,
+        pedometer: 0,
     };
 
     const mouthObj = Sprite.from(txMouth0);
@@ -95,13 +105,13 @@ function objPlayerPuppet() {
             }
 
             {
-                if (api.armCrank === 0) {
+                if (api.pedometer === 0) {
                     armsObj.texture = txArms0;
                     feetObj.texture = txFeet0;
                     rootObj.pivot.y = 0;
                 }
                 else {
-                    const unit = api.armCrank % 1;
+                    const unit = api.pedometer % 1;
                     armsObj.texture = unit < 0.5 ? txArms1 : txArms2;
                     feetObj.texture = unit < 0.5 ? txFeet2 : txFeet1;
                     rootObj.pivot.y = Math.abs(unit - 0.25) < 0.2 ? 3 : 0;
@@ -109,6 +119,15 @@ function objPlayerPuppet() {
 
                 armsObj.scale.x = tailObj.scale.x;
                 feetObj.scale.x = armsObj.scale.x;
+            }
+
+            {
+                if (api.airborneDirection === 0) {
+                    return;
+                }
+
+                feetObj.texture = txFeetAirborne;
+                armsObj.texture = api.airborneDirection > 0 ? txArmsFalling : txArms0;
             }
         }, StepOrder.BeforeCamera);
 }
