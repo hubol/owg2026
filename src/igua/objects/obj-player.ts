@@ -16,6 +16,8 @@ const [
     txMouth0,
     txFeet0,
     txArms0,
+    txArms1,
+    txArms2,
 ] = Tx.Oddwarg.Player.split({ width: 112 });
 
 const v = vnew();
@@ -38,8 +40,12 @@ export function objPlayer() {
 
             self.speed.x = approachLinear(self.speed.x, dx * 4, 0.2);
 
-            if (!self.speed.isZero) {
+            if (self.speed.isZero) {
+                self.objPlayerPuppet.armCrank = 0;
+            }
+            else {
                 v.at(self.speed).normalize();
+                self.objPlayerPuppet.armCrank += Math.abs(self.speed.x / 60);
             }
             self.objPlayerPuppet.facingPolar.moveTowards(v, 0.1);
         });
@@ -48,6 +54,7 @@ export function objPlayer() {
 function objPlayerPuppet() {
     const api = {
         facingPolar: vnew(1, 0),
+        armCrank: 0,
     };
 
     const mouthObj = Sprite.from(txMouth0);
@@ -55,12 +62,13 @@ function objPlayerPuppet() {
     const whiskerRightObj = Sprite.from(txWhiskerRight);
     const whiskerLeftObj = Sprite.from(txWhiskerLeft);
     const tailObj = Sprite.from(txTail0).pivoted(37, 0).at(37, 0);
+    const armsObj = Sprite.from(txArms0).pivoted(55, 0).at(55, 0);
 
     return container(
         tailObj,
         Sprite.from(txBody0),
         Sprite.from(txFeet0),
-        Sprite.from(txArms0),
+        armsObj,
         whiskerLeftObj,
         whiskerRightObj,
         eyesObj,
@@ -68,15 +76,29 @@ function objPlayerPuppet() {
     )
         .merge({ objPlayerPuppet: api })
         .step(() => {
-            let { x, y } = api.facingPolar;
-            x = (x + 1) / 2;
-            y = (y + 1) / 2;
+            {
+                let { x, y } = api.facingPolar;
+                x = (x + 1) / 2;
+                y = (y + 1) / 2;
 
-            eyesObj.at(nlerp(-11, 0, x), nlerp(-2, 2, y));
-            mouthObj.at(nlerp(-15, 4, x), nlerp(-2, 2, y));
-            whiskerLeftObj.at(nlerp(-2, 4, x), nlerp(-4, 4, y));
-            whiskerRightObj.at(nlerp(-6, -2, x), nlerp(-4, 4, y));
-            tailObj.x = approachLinear(tailObj.x, api.facingPolar.x < 0 ? 77 : 37, 4);
-            tailObj.scale.x = tailObj.x > 57 ? -1 : 1;
+                eyesObj.at(nlerp(-11, 0, x), nlerp(-2, 2, y));
+                mouthObj.at(nlerp(-15, 4, x), nlerp(-2, 2, y));
+                whiskerLeftObj.at(nlerp(-2, 4, x), nlerp(-4, 4, y));
+                whiskerRightObj.at(nlerp(-6, -2, x), nlerp(-4, 4, y));
+                tailObj.x = approachLinear(tailObj.x, api.facingPolar.x < 0 ? 77 : 37, 4);
+                tailObj.scale.x = tailObj.x > 57 ? -1 : 1;
+            }
+
+            {
+                if (api.armCrank === 0) {
+                    armsObj.texture = txArms0;
+                }
+                else {
+                    const unit = api.armCrank % 1;
+                    armsObj.texture = unit < 0.5 ? txArms1 : txArms2;
+                }
+
+                armsObj.scale.x = tailObj.scale.x;
+            }
         }, StepOrder.BeforeCamera);
 }
