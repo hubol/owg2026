@@ -23,8 +23,13 @@ export const Lvl = {
       Marker_3: e(r["Marker"], { x: 272, y: 64, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
     };
   },
+  Test: () => {
+    applyLevel({ width: 500, height: 280, backgroundTint: 0x408000 });
+    return { Block: e(r["Block"], { x: 0, y: 176, width: 504, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"), Slope: e(r["Slope"], { x: 360, y: 104, width: 144, height: 72, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"), PlayerMarker: e(r["Marker"], { x: 176, y: 104, values: { name: "PlayerMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities") };
+  },
 };
 
 export namespace LvlType {
   export type Placeholder = ReturnType<(typeof Lvl)["Placeholder"]>;
+  export type Test = ReturnType<(typeof Lvl)["Test"]>;
 }

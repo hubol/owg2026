@@ -17,5 +17,6 @@
     "**/.smooch": true,
     "**/dist": true,
     "**/node_modules": true
-  }
+  },
+  "typescript.tsserver.experimental.enableProjectDiagnostics": true
 }
