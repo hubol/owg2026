@@ -1,7 +1,8 @@
-import { Sprite } from "pixi.js";
+import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { approachLinear, nlerp } from "../../lib/math/number";
 import { vnew } from "../../lib/math/vector-type";
+import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
 import { Key } from "../globals";
 import { mxnPhysics } from "../mixins/mxn-physics";
@@ -89,7 +90,16 @@ function objPlayerPuppet() {
         mouthObj,
     );
 
-    return container(rootObj)
+    const collisionObj = new Graphics()
+        .beginFill(0xff0000)
+        .drawRect(26, 14, 56, 80)
+        .invisible();
+
+    return container(
+        rootObj,
+        collisionObj,
+    )
+        .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
         .merge({ objPlayerPuppet: api })
         .step(() => {
             {
