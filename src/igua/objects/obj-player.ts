@@ -18,6 +18,8 @@ const [
     txArms0,
     txArms1,
     txArms2,
+    txFeet1,
+    txFeet2,
 ] = Tx.Oddwarg.Player.split({ width: 112 });
 
 const v = vnew();
@@ -63,17 +65,20 @@ function objPlayerPuppet() {
     const whiskerLeftObj = Sprite.from(txWhiskerLeft);
     const tailObj = Sprite.from(txTail0).pivoted(37, 0).at(37, 0);
     const armsObj = Sprite.from(txArms0).pivoted(55, 0).at(55, 0);
+    const feetObj = Sprite.from(txFeet0).pivoted(55, 0).at(55, 0);
 
-    return container(
+    const rootObj = container(
         tailObj,
         Sprite.from(txBody0),
-        Sprite.from(txFeet0),
+        feetObj,
         armsObj,
         whiskerLeftObj,
         whiskerRightObj,
         eyesObj,
         mouthObj,
-    )
+    );
+
+    return container(rootObj)
         .merge({ objPlayerPuppet: api })
         .step(() => {
             {
@@ -92,13 +97,18 @@ function objPlayerPuppet() {
             {
                 if (api.armCrank === 0) {
                     armsObj.texture = txArms0;
+                    feetObj.texture = txFeet0;
+                    rootObj.pivot.y = 0;
                 }
                 else {
                     const unit = api.armCrank % 1;
                     armsObj.texture = unit < 0.5 ? txArms1 : txArms2;
+                    feetObj.texture = unit < 0.5 ? txFeet2 : txFeet1;
+                    rootObj.pivot.y = Math.abs(unit - 0.25) < 0.2 ? 3 : 0;
                 }
 
                 armsObj.scale.x = tailObj.scale.x;
+                feetObj.scale.x = armsObj.scale.x;
             }
         }, StepOrder.BeforeCamera);
 }
