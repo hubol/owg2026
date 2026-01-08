@@ -4,8 +4,8 @@
   "height": 832,
   "offsetX": 0,
   "offsetY": 0,
-  "backgroundColor": "#408000",
   "values": {"Terrain Color": "#000000"},
+  "backgroundColor": "#408000",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -140,6 +140,66 @@
           "flippedY": false,
           "tint": "#000000",
           "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Fruit",
+          "id": 6,
+          "_eid": "89865954",
+          "x": 296,
+          "y": 112,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 7,
+          "_eid": "89865954",
+          "x": 448,
+          "y": 48,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 8,
+          "_eid": "89865954",
+          "x": 640,
+          "y": 32,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 9,
+          "_eid": "89865954",
+          "x": 808,
+          "y": 72,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 10,
+          "_eid": "89865954",
+          "x": 952,
+          "y": 152,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 11,
+          "_eid": "89865954",
+          "x": 1088,
+          "y": 248,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
         }
       ]
     },

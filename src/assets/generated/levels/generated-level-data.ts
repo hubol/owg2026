@@ -32,6 +32,12 @@ export const Lvl = {
       Slope_1: e(r["Slope"], { x: 696, y: 104, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
       Slope_2: e(r["Slope"], { x: 984, y: 280, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
       Slope_3: e(r["Slope"], { x: 1272, y: 456, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Fruit: e(r["Fruit"], { x: 296, y: 112, values: { name: "" } }, "Entities"),
+      Fruit_1: e(r["Fruit"], { x: 448, y: 48, values: { name: "" } }, "Entities"),
+      Fruit_2: e(r["Fruit"], { x: 640, y: 32, values: { name: "" } }, "Entities"),
+      Fruit_3: e(r["Fruit"], { x: 808, y: 72, values: { name: "" } }, "Entities"),
+      Fruit_4: e(r["Fruit"], { x: 952, y: 152, values: { name: "" } }, "Entities"),
+      Fruit_5: e(r["Fruit"], { x: 1088, y: 248, values: { name: "" } }, "Entities"),
       PlayerMarker: e(r["Marker"], { x: 176, y: 104, values: { name: "PlayerMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
     };
   },

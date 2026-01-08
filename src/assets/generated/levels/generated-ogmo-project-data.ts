@@ -7,6 +7,7 @@ export namespace OgmoEntities {
   export type Slope = OgmoFactory.EntityBase<{ name: string; visible: boolean }>;
   export type Marker = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type Region = OgmoFactory.EntityBase<{ name: string; depth: number }>;
+  export type Fruit = OgmoFactory.EntityBase<{ name: string }>;
 }
 
 export interface OgmoEntityResolverBase {
@@ -14,4 +15,5 @@ export interface OgmoEntityResolverBase {
   Slope: (entity: OgmoEntities.Slope) => unknown;
   Marker: (entity: OgmoEntities.Marker) => unknown;
   Region: (entity: OgmoEntities.Region) => unknown;
+  Fruit: (entity: OgmoEntities.Fruit) => unknown;
 }
