@@ -1,8 +1,10 @@
 import { DisplayObject } from "pixi.js";
+import { Instances } from "../../lib/game-engine/instances";
 import { Vector, vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
 import { scene } from "../globals";
+import { objPlayer } from "./obj-player";
 import { StepOrder } from "./step-order";
 
 type CameraMode = "follow_player";
@@ -24,7 +26,7 @@ export function objCamera() {
     // TODO not sure if mode should be exposed...
     const obj = container().merge({ mode: <CameraMode> "follow_player" }).step(self => {
         if (self.mode === "follow_player") {
-            // getCameraPositionToFrameSubject(self, playerObj);
+            getCameraPositionToFrameSubject(self, Instances(objPlayer).last);
         }
 
         // TODO switch for this?

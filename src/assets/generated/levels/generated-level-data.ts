@@ -24,8 +24,16 @@ export const Lvl = {
     };
   },
   Test: () => {
-    applyLevel({ width: 500, height: 280, backgroundTint: 0x408000 });
-    return { Block: e(r["Block"], { x: 0, y: 176, width: 504, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"), Slope: e(r["Slope"], { x: 360, y: 104, width: 144, height: 72, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"), PlayerMarker: e(r["Marker"], { x: 176, y: 104, values: { name: "PlayerMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities") };
+    applyLevel({ width: 2040, height: 832, backgroundTint: 0x408000 });
+    return {
+      Block: e(r["Block"], { x: 0, y: 176, width: 504, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope: e(r["Slope"], { x: 360, y: 104, width: 144, height: 72, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_1: e(r["Block"], { x: 504, y: 104, width: 192, height: 176, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope_1: e(r["Slope"], { x: 696, y: 104, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope_2: e(r["Slope"], { x: 984, y: 280, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope_3: e(r["Slope"], { x: 1272, y: 456, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      PlayerMarker: e(r["Marker"], { x: 176, y: 104, values: { name: "PlayerMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
+    };
   },
 };
 

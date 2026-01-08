@@ -59,7 +59,8 @@ export function objPlayer() {
             else {
                 self.objPlayerPuppet.airborneDirection = 0;
             }
-        });
+        })
+        .track(objPlayer);
 }
 
 function objPlayerPuppet() {
@@ -105,7 +106,7 @@ function objPlayerPuppet() {
             }
 
             {
-                if (api.pedometer === 0) {
+                if (api.pedometer === 0 || api.airborneDirection !== 0) {
                     armsObj.texture = txArms0;
                     feetObj.texture = txFeet0;
                     rootObj.pivot.y = 0;
