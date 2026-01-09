@@ -34,7 +34,16 @@ const [
 const v = vnew();
 
 export function objPlayer() {
-    return objPlayerPuppet()
+    const puppetObj = objPlayerPuppet();
+
+    const collisionObj = new Graphics()
+        .beginFill(0xff0000)
+        .drawRect(26, 14, 56, 80)
+        .invisible()
+        .show(puppetObj);
+
+    return puppetObj
+        .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
         .pivoted(55, 80)
         .mixin(mxnPhysics, { debug: false, gravity: 0.3, physicsRadius: 20 })
         .step(self => {
@@ -69,6 +78,8 @@ export function objPlayer() {
             else {
                 self.objPlayerPuppet.airborneDirection = 0;
             }
+
+            collisionObj.scale.y = self.isOnGround ? 0.75 : 1;
 
             const collided = self.collidesOne(Instances(objCollectibleFruit));
             if (collided) {
@@ -131,16 +142,7 @@ function objPlayerPuppet() {
         heldObj,
     );
 
-    const collisionObj = new Graphics()
-        .beginFill(0xff0000)
-        .drawRect(26, 14, 56, 80)
-        .invisible();
-
-    return container(
-        rootObj,
-        collisionObj,
-    )
-        .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
+    return container(rootObj)
         .merge({ objPlayerPuppet: api })
         .step(() => {
             {
