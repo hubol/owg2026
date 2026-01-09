@@ -6,10 +6,12 @@ import { range } from "../../lib/range";
 import { objCollectibleFruit } from "../objects/obj-collectible-fruit";
 import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
 import { FruitAttributes } from "../objects/obj-fruit";
+import { objFruitIndex } from "../objects/obj-fruit-index";
 
 export function spawnCollectibleFruits(mood: Mood) {
     const spawnerObjs = Instances(objCollectibleFruitSpawner);
-    const attributes = generateLevelFruitVariants(spawnerObjs.length, mood)
+    const variants = generateLevelFruitVariants(spawnerObjs.length, mood);
+    const attributes = variants
         .flatMap(variant => range(variant.count).map(() => variant.attributes));
 
     Rng.shuffle(attributes);
@@ -19,9 +21,11 @@ export function spawnCollectibleFruits(mood: Mood) {
             .at(spawnerObjs[i])
             .show();
     }
+
+    objFruitIndex(variants).at(80, 80).show();
 }
 
-interface FruitVariant {
+export interface FruitVariant {
     attributes: FruitAttributes.Model.Operation;
     count: Integer;
 }
