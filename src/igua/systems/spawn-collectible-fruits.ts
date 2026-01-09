@@ -1,0 +1,119 @@
+import { Instances } from "../../lib/game-engine/instances";
+import { Logger } from "../../lib/game-engine/logger";
+import { Integer } from "../../lib/math/number-alias-types";
+import { Rng } from "../../lib/math/rng";
+import { range } from "../../lib/range";
+import { objCollectibleFruit } from "../objects/obj-collectible-fruit";
+import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
+import { FruitAttributes } from "../objects/obj-fruit";
+
+export function spawnCollectibleFruits(mood: Mood) {
+    const spawnerObjs = Instances(objCollectibleFruitSpawner);
+    const attributes = generateLevelFruitVariants(spawnerObjs.length, mood)
+        .flatMap(variant => range(variant.count).map(() => variant.attributes));
+
+    Rng.shuffle(attributes);
+
+    for (let i = 0; i < spawnerObjs.length; i++) {
+        objCollectibleFruit(attributes[i] ?? attributes[0])
+            .at(spawnerObjs[i])
+            .show();
+    }
+}
+
+interface FruitVariant {
+    attributes: FruitAttributes.Model.Operation;
+    count: Integer;
+}
+
+type Mood = "many_irreversible_traps" | "many_reversible_traps" | "few_traps";
+
+function generateLevelFruitVariants(
+    totalFruitCount: Integer,
+    mood: Mood,
+): Array<FruitVariant> {
+    const result = new Array<FruitVariant>();
+
+    let remainingFruitCount = totalFruitCount;
+
+    function push(operation: FruitAttributes.Model.Operation["operation"], value: Integer, count: Integer) {
+        if (count > remainingFruitCount || count <= 0) {
+            Logger.logAssertError("generateLevelFruitVariants", new Error("count outside expected bounds"), {
+                count,
+                remainingFruitCount,
+            });
+        }
+        result.push({ attributes: { ...FruitAttributes.create(), operation, value }, count });
+        remainingFruitCount -= count;
+    }
+
+    const variantsCount = Math.max(2, Math.min(8, Math.round(totalFruitCount / 4) + Rng.intc(0, 2)));
+
+    {
+        const trapVariantsCount = Math.min(variantsCount - 1, Rng.intc(1, 3));
+        let remainingTrapFruitCount = Math.min(
+            totalFruitCount - 1,
+            Math.max(trapVariantsCount, getTrapFruitCount(totalFruitCount, mood)),
+        );
+
+        const pushTrap: typeof push = function (operation, value, count) {
+            push(operation, value, count);
+            remainingTrapFruitCount -= count;
+        };
+
+        for (let i = 0; i < trapVariantsCount; i++) {
+            const count = i === trapVariantsCount - 1
+                ? remainingTrapFruitCount
+                : Math.min(
+                    remainingTrapFruitCount - (trapVariantsCount - i - 1),
+                    Math.round(remainingTrapFruitCount * Rng.float(0.3, 0.5)),
+                );
+
+            if (mood === "many_irreversible_traps") {
+                if (i === 0) {
+                    pushTrap("multiply", 0, count);
+                }
+                else {
+                    pushTrap("subtract", Rng.intc(1, 5) * Rng.intc(3, 5), count);
+                }
+            }
+            else {
+                if (i === 1) {
+                    pushTrap("multiply", -1, count);
+                }
+                else {
+                    pushTrap("subtract", Rng.intc(1, 5) * Rng.intc(3, 5), count);
+                }
+            }
+        }
+    }
+
+    {
+        const goodVariantsCount = variantsCount - result.length;
+
+        for (let i = 0; i < goodVariantsCount; i++) {
+            const count = i === goodVariantsCount - 1
+                ? remainingFruitCount
+                : Math.min(
+                    remainingFruitCount - (goodVariantsCount - i - 1),
+                    Math.round(remainingFruitCount * Rng.float(0.3, 0.5)),
+                );
+
+            if (i === 0 || Rng.float() < 0.5) {
+                push("add", Rng.intc(i + 5, i + 9), count);
+            }
+            else {
+                push("multiply", Rng.intc(i + 1, i + 2), count);
+            }
+        }
+    }
+
+    return result;
+}
+
+function getTrapFruitCount(totalFruitCount: Integer, mood: Mood) {
+    if (mood === "few_traps") {
+        return Math.round(totalFruitCount / Rng.float(3, 5));
+    }
+    return Math.round(totalFruitCount / Rng.float(2, 3));
+}
