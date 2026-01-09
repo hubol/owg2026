@@ -1,11 +1,17 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
+import { Instances } from "../../lib/game-engine/instances";
+import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
+import { onMutate, onProviderMutate } from "../../lib/game-engine/routines/on-mutate";
 import { approachLinear, nlerp } from "../../lib/math/number";
 import { vnew } from "../../lib/math/vector-type";
 import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
+import { Null } from "../../lib/types/null";
 import { Key } from "../globals";
 import { mxnPhysics } from "../mixins/mxn-physics";
+import { objCollectibleFruit } from "./obj-collectible-fruit";
+import { FruitAppearance, objFruit } from "./obj-fruit";
 import { StepOrder } from "./step-order";
 
 const [
@@ -60,6 +66,17 @@ export function objPlayer() {
             else {
                 self.objPlayerPuppet.airborneDirection = 0;
             }
+
+            const collided = self.collidesOne(Instances(objCollectibleFruit));
+            if (collided) {
+                const fruitAppearance = collided.objFruit.appearance;
+
+                self.objPlayerPuppet.heldFruitAppearance = self.objPlayerPuppet.heldFruitAppearance
+                    ? FruitAppearance.createHybrid(self.objPlayerPuppet.heldFruitAppearance, fruitAppearance)
+                    : fruitAppearance;
+
+                collided.destroy();
+            }
         })
         .track(objPlayer);
 }
@@ -69,6 +86,7 @@ function objPlayerPuppet() {
         airborneDirection: 0,
         facingPolar: vnew(1, 0),
         pedometer: 0,
+        heldFruitAppearance: Null<FruitAppearance.Model>(),
     };
 
     const mouthObj = Sprite.from(txMouth0);
@@ -78,6 +96,25 @@ function objPlayerPuppet() {
     const tailObj = Sprite.from(txTail0).pivoted(37, 0).at(37, 0);
     const armsObj = Sprite.from(txArms0).pivoted(55, 0).at(55, 0);
     const feetObj = Sprite.from(txFeet0).pivoted(55, 0).at(55, 0);
+    const heldObj = container()
+        .coro(function* (self) {
+            while (true) {
+                yield onProviderMutate(() => api.heldFruitAppearance);
+                for (const child of self.children) {
+                    yield interpvr(child).translate(0, -128).over(250);
+                }
+                self.removeAllChildren();
+                if (api.heldFruitAppearance) {
+                    const fruitObj = objFruit(api.heldFruitAppearance)
+                        .pivotedUnit(0.5, 1)
+                        .scaled(0, 0)
+                        .show(self);
+
+                    yield interpv(fruitObj.scale).steps(3).to(1, 1).over(250);
+                }
+            }
+        })
+        .pivoted(-57, -19);
 
     const rootObj = container(
         tailObj,
@@ -88,6 +125,7 @@ function objPlayerPuppet() {
         whiskerRightObj,
         eyesObj,
         mouthObj,
+        heldObj,
     );
 
     const collisionObj = new Graphics()
@@ -112,6 +150,7 @@ function objPlayerPuppet() {
                 whiskerLeftObj.at(nlerp(-2, 4, x), nlerp(-4, 4, y));
                 whiskerRightObj.at(nlerp(-6, -2, x), nlerp(-4, 4, y));
                 tailObj.x = approachLinear(tailObj.x, api.facingPolar.x < 0 ? 77 : 37, 4);
+                heldObj.x = nlerp(-8, 2, x);
                 tailObj.scale.x = tailObj.x > 57 ? -1 : 1;
             }
 

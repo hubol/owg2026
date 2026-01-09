@@ -1,6 +1,6 @@
 import { Graphics } from "pixi.js";
 import { OgmoEntityResolverBase } from "../../assets/generated/levels/generated-ogmo-project-data";
-import { objFruit } from "../objects/obj-fruit";
+import { objCollectibleFruit } from "../objects/obj-collectible-fruit";
 import { objSolidBlock, objSolidSlope } from "../objects/obj-terrain";
 import { objMarker } from "../objects/utils/obj-marker";
 
@@ -9,5 +9,5 @@ export const OgmoEntityResolvers = {
     "Slope": objSolidSlope,
     "Marker": objMarker,
     "Region": () => new Graphics().beginFill(0x00ff00).drawRect(0, 0, 1, 1).invisible(),
-    Fruit: objFruit,
+    Fruit: objCollectibleFruit,
 } satisfies OgmoEntityResolverBase;
