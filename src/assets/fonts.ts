@@ -28,6 +28,9 @@ export const objText = {
     MediumBoldIrregular(text = "", style: Style = {}) {
         return new IrregularBitmapText(text, { fontName: fntErotix.font, ...style });
     },
+    MediumBold(text = "", style: Style = {}) {
+        return new BitmapText(text, { fontName: fntErotix.font, ...style });
+    },
     Large(text = "", style: Style = {}) {
         return new BitmapText(text, { fontName: fntGoodBoy.font, ...style });
     },

@@ -11,7 +11,7 @@ import { Null } from "../../lib/types/null";
 import { Key } from "../globals";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
-import { FruitAppearance, objFruit } from "./obj-fruit";
+import { FruitAttributes, objFruit } from "./obj-fruit";
 import { StepOrder } from "./step-order";
 
 const [
@@ -46,7 +46,10 @@ export function objPlayer() {
                 dx -= 1;
             }
             if (Key.justWentDown("Space") && self.isOnGround) {
-                self.speed.y = -7;
+                self.speed.y = -6.5;
+            }
+            if (Key.isDown("Space") && !self.isOnGround && self.speed.y < 0) {
+                self.speed.y -= 0.175;
             }
 
             self.speed.x = approachLinear(self.speed.x, dx * 4, 0.2);
@@ -69,11 +72,11 @@ export function objPlayer() {
 
             const collided = self.collidesOne(Instances(objCollectibleFruit));
             if (collided) {
-                const fruitAppearance = collided.objFruit.appearance;
+                const fruitAttributes = collided.objFruit.attributes;
 
                 self.objPlayerPuppet.heldFruitAppearance = self.objPlayerPuppet.heldFruitAppearance
-                    ? FruitAppearance.createHybrid(self.objPlayerPuppet.heldFruitAppearance, fruitAppearance)
-                    : fruitAppearance;
+                    ? FruitAttributes.createHybrid(self.objPlayerPuppet.heldFruitAppearance, fruitAttributes)
+                    : FruitAttributes.createHybrid({ ...fruitAttributes, value: 0 }, fruitAttributes);
 
                 collided.destroy();
             }
@@ -86,7 +89,7 @@ function objPlayerPuppet() {
         airborneDirection: 0,
         facingPolar: vnew(1, 0),
         pedometer: 0,
-        heldFruitAppearance: Null<FruitAppearance.Model>(),
+        heldFruitAppearance: Null<FruitAttributes.Model>(),
     };
 
     const mouthObj = Sprite.from(txMouth0);
