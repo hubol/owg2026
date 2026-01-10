@@ -8,6 +8,7 @@ import { vnew } from "../../lib/math/vector-type";
 import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
 import { Null } from "../../lib/types/null";
+import { ZIndex } from "../core/scene/z-index";
 import { Key } from "../globals";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
@@ -92,6 +93,7 @@ export function objPlayer() {
                 collided.destroy();
             }
         })
+        .zIndexed(ZIndex.PlayerEntities)
         .track(objPlayer);
 }
 

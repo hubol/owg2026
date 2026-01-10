@@ -16,6 +16,7 @@ const characters = {
     "-": { x: 8, y: 6, w: 6, h: 2, xadv: 7, yoff: 6 },
     "+": { x: 0, y: 4, w: 6, h: 6, xadv: 7, yoff: 4 },
     ".": { x: 121, y: 11, w: 2, h: 2, xadv: 3, yoff: 11 },
+    " ": { x: 0, y: 0, w: 0, h: 0, xadv: 3, yoff: 0 },
 };
 
 export const fntThickit = createBitmapFont(Tx.Font.Thickit, {
