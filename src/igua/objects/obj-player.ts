@@ -12,6 +12,8 @@ import { ZIndex } from "../core/scene/z-index";
 import { Key } from "../globals";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
+import { objCompleteLevel } from "./obj-complete-level";
+import { objFinishLine } from "./obj-finish-line";
 import { FruitAttributes, objFruit } from "./obj-fruit";
 import { StepOrder } from "./step-order";
 
@@ -43,23 +45,31 @@ export function objPlayer() {
         .invisible()
         .show(puppetObj);
 
+    // TODO does it need to be exposed?
+    const api = {
+        hasControl: true,
+    };
+
     return puppetObj
         .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
         .pivoted(55, 80)
         .mixin(mxnPhysics, { debug: false, gravity: 0.3, physicsRadius: 20 })
         .step(self => {
             let dx = 0;
-            if (Key.isDown("ArrowRight")) {
-                dx += 1;
-            }
-            if (Key.isDown("ArrowLeft")) {
-                dx -= 1;
-            }
-            if (Key.justWentDown("Space") && self.isOnGround) {
-                self.speed.y = -6.5;
-            }
-            if (Key.isDown("Space") && !self.isOnGround && self.speed.y < 0) {
-                self.speed.y -= 0.175;
+
+            if (api.hasControl) {
+                if (Key.isDown("ArrowRight")) {
+                    dx += 1;
+                }
+                if (Key.isDown("ArrowLeft")) {
+                    dx -= 1;
+                }
+                if (Key.justWentDown("Space") && self.isOnGround) {
+                    self.speed.y = -6.5;
+                }
+                if (Key.isDown("Space") && !self.isOnGround && self.speed.y < 0) {
+                    self.speed.y -= 0.175;
+                }
             }
 
             self.speed.x = approachLinear(self.speed.x, dx * 4, 0.2);
@@ -82,20 +92,33 @@ export function objPlayer() {
 
             collisionObj.scale.y = self.isOnGround ? 0.75 : 1;
 
-            const collided = self.collidesOne(Instances(objCollectibleFruit));
-            if (collided) {
-                const fruitAttributes = collided.objFruit.attributes;
+            if (!api.hasControl) {
+                return;
+            }
 
-                self.objPlayerPuppet.heldFruitAppearance = self.objPlayerPuppet.heldFruitAppearance
-                    ? FruitAttributes.createHybrid(self.objPlayerPuppet.heldFruitAppearance, fruitAttributes)
-                    : FruitAttributes.createHybrid({ ...fruitAttributes, value: 0 }, fruitAttributes);
+            {
+                const collided = self.collidesOne(Instances(objCollectibleFruit));
+                if (collided) {
+                    const fruitAttributes = collided.objFruit.attributes;
 
-                collided.destroy();
+                    self.objPlayerPuppet.heldFruitAppearance = self.objPlayerPuppet.heldFruitAppearance
+                        ? FruitAttributes.createHybrid(self.objPlayerPuppet.heldFruitAppearance, fruitAttributes)
+                        : FruitAttributes.createHybrid({ ...fruitAttributes, value: 0 }, fruitAttributes);
+
+                    collided.destroy();
+                }
+            }
+
+            if (self.collidesOne(Instances(objFinishLine))) {
+                api.hasControl = false;
+                objCompleteLevel(self).show();
             }
         })
         .zIndexed(ZIndex.PlayerEntities)
         .track(objPlayer);
 }
+
+export type ObjPlayer = ReturnType<typeof objPlayer>;
 
 function objPlayerPuppet() {
     const api = {

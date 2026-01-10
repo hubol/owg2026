@@ -291,9 +291,53 @@
         {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true},
       "texture": "preview-images/fruit.png",
       "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoCAYAAADpE0oSAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADuSURBVFhHYxgowAilCQLfAtv/UCYcbJ5wmGj96IAojdgsxQeIcRATlKY7oInFxITQ4PYxJYkIF6CagcjBO6gTF8U+fnFSAezT1OWyYD4IzI58DGVBgIT5Awx7yPYxyEKYpYQANnVk+ZhYC7EBmO8Hd3aiJoCFFt2DGgZItpgaloLAyIljGBh5FpOUuKiVsEBg8PuYmr4FAaIspralIIDXYlpYCAMYFtPSMmQAt5heFsIA2GJ6WwoCjANhKagxMFpW0xyMrDYXcvt6+PsYvTdBlwIE3VIQAPsYmwStAYqF1PY5Pg9hlaDUAYRDkIEBALG5VI3F/h1UAAAAAElFTkSuQmCC"
+    },
+    {
+      "exportID": "03995803",
+      "name": "FinishLine",
+      "limit": -1,
+      "size": {"x": 32, "y": 128},
+      "origin": {"x": 0, "y": 0},
+      "originAnchored": true,
+      "shape": {
+        "label": "Rectangle",
+        "points": [
+          {"x": -1, "y": -1},
+          {"x": 1, "y": -1},
+          {"x": -1, "y": 1},
+          {"x": 1, "y": -1},
+          {"x": -1, "y": 1},
+          {"x": 1, "y": 1}
+        ]
+      },
+      "color": "#ff0000ff",
+      "tileX": false,
+      "tileY": false,
+      "tileSize": {"x": 16, "y": 16},
+      "resizeableX": false,
+      "resizeableY": false,
+      "rotatable": false,
+      "rotationDegrees": 360,
+      "canFlipX": false,
+      "canFlipY": false,
+      "flipOnlyScales": false,
+      "canSetColor": false,
+      "hasNodes": false,
+      "hasUid": false,
+      "nodeLimit": 0,
+      "nodeDisplay": 0,
+      "nodeGhost": true,
+      "tags": [],
+      "values": [
+        {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
+      ],
+      "isRegion": false,
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
+      "texture": "preview-images/finish line.png",
+      "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAACACAYAAABqZmsaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFbSURBVHhe7ZqBCoMwDETt/v+fN6+rIiqiuUotvoMxha19JmmuQtNQ9B1VLi8ppXmIkFJ04kkuwKd8NxMAAADweoBECloCZBPpNwKjC2aV27A0gGXHR26+B7i2/1sBzohlCAAAAFgAbhOSSIEFUMEMO6+BGhGo8nquIaIwVYrQiYQN4NaBDeDWQZUUOAIAAAAAAGBjx2Nv3zT39W+Wcr1g+e+oreUxjiCPZAME5531mCL0HsMQy1AAzcIvkQIAAADg47pZVNpH5I98XBdXQdyNiKQ5OT8AAAAAvBtAPfDdERjbeNMTFNlE+k2BwieV27A0gGXHR26+B7i2/1sBzujdy1ACAIC+AdweIFkAFToxNdAeIGxGNQpQal6EnB/ofxW4xdh/BFzZAO5SJAUAAAAA5wdsgOC8sx5ThN5jGGIZCqBZ+CVSAAAAAvDszFTzCExP7zSjkB3/9x3D8AOELIDdn8heWwAAAABJRU5ErkJggg=="
     }
   ],
   "tilesets": []

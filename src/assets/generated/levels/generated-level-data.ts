@@ -40,6 +40,7 @@ export const Lvl = {
       Fruit_5: e(r["Fruit"], { x: 1088, y: 592, values: { name: "" } }, "Entities"),
       Block_2: e(r["Block"], { x: 0, y: 256, width: 120, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
       Block_3: e(r["Block"], { x: 248, y: 360, width: 120, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      FinishLine: e(r["FinishLine"], { x: 1416, y: 768, values: { name: "" } }, "Entities"),
       PlayerMarker: e(r["Marker"], { x: 176, y: 448, values: { name: "PlayerMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
     };
   },

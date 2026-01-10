@@ -8,6 +8,7 @@ export namespace OgmoEntities {
   export type Marker = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type Region = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type Fruit = OgmoFactory.EntityBase<{ name: string }>;
+  export type FinishLine = OgmoFactory.EntityBase<{ name: string }>;
 }
 
 export interface OgmoEntityResolverBase {
@@ -16,4 +17,5 @@ export interface OgmoEntityResolverBase {
   Marker: (entity: OgmoEntities.Marker) => unknown;
   Region: (entity: OgmoEntities.Region) => unknown;
   Fruit: (entity: OgmoEntities.Fruit) => unknown;
+  FinishLine: (entity: OgmoEntities.FinishLine) => unknown;
 }
