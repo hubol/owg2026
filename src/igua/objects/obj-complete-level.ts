@@ -1,14 +1,17 @@
-import { Sprite } from "pixi.js";
+import { Container, Sprite } from "pixi.js";
+import { objText } from "../../assets/fonts";
 import { Tx } from "../../assets/textures";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
+import { approachLinear } from "../../lib/math/number";
+import { Rng } from "../../lib/math/rng";
 import { distance, vequals } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
-import { scene } from "../globals";
-import { objFruit } from "./obj-fruit";
+import { layers, scene } from "../globals";
+import { FruitAttributes, objFruit } from "./obj-fruit";
 import { ObjPlayer } from "./obj-player";
 
 export function objCompleteLevel(playerObj: ObjPlayer) {
@@ -28,31 +31,95 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             const hubolObj = objHubol().at(offscreenX, playerObj.y + 24).show();
             yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
 
-            const appearance = playerObj.objPlayerPuppet.heldFruitAppearance;
+            let attributes = playerObj.objPlayerPuppet.heldFruitAppearance;
 
-            if (appearance) {
+            if (attributes) {
                 yield sleep(500);
 
                 playerObj.objPlayerPuppet.heldFruitAppearance = null;
+            }
+            else {
+                attributes = { ...FruitAttributes.create(), value: Rng.intc(0, 5) };
+            }
 
-                yield sleep(500);
+            yield sleep(500);
 
-                const v = vnew();
+            const v = vnew();
 
-                const fruitObj = objFruit(appearance)
-                    .step(self => self.moveTowards(v.at(hubolObj).add(0, -100), 4))
-                    .pivotedUnit(0.5, 1)
-                    .at(hubolObj)
-                    .show();
+            const fruitObj = objFruit(attributes)
+                .step(self => self.moveTowards(v.at(hubolObj).add(0, -100), 4))
+                .pivotedUnit(0.5, 1)
+                .at(hubolObj)
+                .show();
 
-                yield sleep(500);
+            yield sleep(500);
 
-                yield interpvr(hubolObj).to(offscreenX, hubolObj.y).over(2000);
-                fruitObj.destroy();
-                yield sleep(2000);
-                yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
+            yield interpvr(hubolObj).to(offscreenX, hubolObj.y).over(2000);
+            fruitObj.destroy();
+
+            const gameOutcomesObj = objGameOutcomes().show(layers.overlay.localObj);
+
+            for (let i = 0; i < attributes.value; i++) {
+                // TODO figure out awesome rate
+                const outcome = Rng.choose("win", "lose");
+                // TODO sfx stuff
+                gameOutcomesObj.objGameOutcomes.push(outcome);
+                yield sleep(Math.max(50, 500 - i * 33));
+            }
+
+            yield () => gameOutcomesObj.objGameOutcomes.isScrolled;
+            yield sleep(500);
+            gameOutcomesObj.destroy();
+
+            yield sleep(2000);
+            yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
+        });
+}
+
+type Outcome = "win" | "lose";
+
+function objGameOutcomes() {
+    let isScrolled = true;
+
+    const scrollingObj = container<Container>()
+        .step((self) => {
+            {
+                let y = 0;
+                for (let i = 0; i < self.children.length; i++) {
+                    const child = self.children[i];
+                    child.visible = true;
+                    child.y = y;
+                    y += child.height + 2;
+                }
+            }
+
+            {
+                const target = Math.max(0, self.height - (renderer.height - 40));
+                self.pivot.y = approachLinear(self.pivot.y, target, 4);
+                isScrolled = self.pivot.y === target;
             }
         });
+
+    const api = {
+        get isScrolled() {
+            return isScrolled;
+        },
+        push(outcome: Outcome) {
+            objGameOutcome(outcome).invisible().show(scrollingObj);
+        },
+    };
+
+    return container(scrollingObj)
+        .merge({ objGameOutcomes: api });
+}
+
+function objGameOutcome(outcome: Outcome) {
+    return objText.XLargeIrregular(
+        outcome === "win" ? "Congratulations! You won." : "Game over. Play again.",
+        {
+            tint: 0x808080,
+        },
+    );
 }
 
 const [txHubolBody0, txHubolBody1, txHubolFace0, txHubolFace1] = Tx.Characters.Hubol.split({ count: 4 });
