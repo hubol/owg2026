@@ -252,7 +252,7 @@
           "texture": "items/ball red.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "BallRed"}
         },
         {
           "x": 495,
@@ -264,7 +264,7 @@
           "texture": "items/banaan.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Banaan"}
         },
         {
           "x": 567,
@@ -276,7 +276,7 @@
           "texture": "items/dassmann sculpture.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "DassmannSculpture"}
         },
         {
           "x": 750,
@@ -288,7 +288,7 @@
           "texture": "items/bogus sculpture.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "BogusSculpture"}
         },
         {
           "x": 824,
@@ -300,7 +300,7 @@
           "texture": "items/borgus sculpture.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "BorgusSculpture"}
         },
         {
           "x": 989,
@@ -324,7 +324,7 @@
           "texture": "items/fire man hot dog.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "FireManHotDog"}
         },
         {
           "x": 1199,
@@ -336,7 +336,7 @@
           "texture": "items/untitled 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Untitled2"}
         },
         {
           "x": 1267,
@@ -348,7 +348,7 @@
           "texture": "items/untitled 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Untitled1"}
         },
         {
           "x": 640,
@@ -372,7 +372,7 @@
           "texture": "items/hemmaball.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Hemmaball"}
         },
         {
           "x": 1112,
@@ -396,7 +396,7 @@
           "texture": "items/sulphur sculpture.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "SulphurSculpture"}
         },
         {
           "x": 128,
@@ -432,7 +432,7 @@
           "texture": "items/onefifteen.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Onefifteen"}
         },
         {
           "x": 199,
@@ -444,7 +444,7 @@
           "texture": "items/blind prophet.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "BlindProphet"}
         },
         {
           "x": 424,
@@ -468,7 +468,7 @@
           "texture": "items/digit0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit0"}
         },
         {
           "x": 488,
@@ -492,7 +492,7 @@
           "texture": "items/digit1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit1"}
         },
         {
           "x": 552,
@@ -516,7 +516,7 @@
           "texture": "items/digit2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit2"}
         },
         {
           "x": 616,
@@ -540,7 +540,7 @@
           "texture": "items/digit3.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit3"}
         },
         {
           "x": 680,
@@ -564,7 +564,7 @@
           "texture": "items/digit4.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit4"}
         },
         {
           "x": 744,
@@ -588,7 +588,7 @@
           "texture": "items/digit5.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit5"}
         },
         {
           "x": 808,
@@ -612,7 +612,7 @@
           "texture": "items/digit6.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit6"}
         },
         {
           "x": 872,
@@ -636,7 +636,7 @@
           "texture": "items/digit7.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit7"}
         },
         {
           "x": 936,
@@ -660,7 +660,7 @@
           "texture": "items/digit8.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit8"}
         },
         {
           "x": 1000,
@@ -684,7 +684,7 @@
           "texture": "items/digit9.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": "Digit9"}
         }
       ],
       "folder": "../textures"
