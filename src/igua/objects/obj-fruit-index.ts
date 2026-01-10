@@ -12,7 +12,7 @@ export function objFruitIndex(variants: Array<FruitVariant>) {
         ...variants.map((variant, i) =>
             container(
                 objFruit(variant.attributes).at(4, 5),
-                objText.MediumIrregular("... " + variant.count, { tint: 0x000000 }).at(54, 24),
+                objText.LargeDigits("... " + variant.count, { tint: 0x000000 }).at(54, 24),
             )
                 .at(0, i * 55)
         ),

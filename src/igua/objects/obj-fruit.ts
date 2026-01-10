@@ -14,19 +14,18 @@ const fleshTints = [0xEA4438, 0xE87C20, 0xE8C920, 0xA7C920, 0x74C920, 0x2B3C7F, 
 const stemTints = [0x4D703D, 0x849954, 0xB0BA23];
 
 export function objFruit<TFruitAttributes extends FruitAttributes.Model>(attributes: TFruitAttributes) {
-    const textObj = objText.MediumBold(getText(attributes), { tint: 0x000000 });
+    const textObj = objText.LargeDigits(getText(attributes), { tint: 0x000000 });
     return container(
         Sprite.from(txsFruitFlesh[attributes.fleshTextureIndex] ?? txsFruitFlesh[0])
             .tinted(fleshTints[attributes.fleshTintIndex] ?? fleshTints[0]),
         Sprite.from(txsFruitStem[attributes.stemTextureIndex] ?? txsFruitStem[0])
             .tinted(stemTints[attributes.stemTintIndex] ?? stemTints[0]),
         container(
-            new Graphics().beginFill(0xffffff).drawEllipse(
-                0,
-                -2,
-                textObj.width / 2 + 4,
-                textObj.height / 2 + 4,
-            ),
+            new Graphics()
+                .beginFill(0xffffff)
+                .drawRect(-1, -1, textObj.width + 2, textObj.height + 2)
+                .at(textObj.width / -2 - 1, textObj.height / -2 - 1)
+                .vround(),
             textObj
                 .anchored(0.5, 0.5),
         ).at(24, 35),

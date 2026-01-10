@@ -6,6 +6,7 @@ import { fntErotix } from "./bitmap-fonts/fnt-erotix";
 import { fntErotixLight } from "./bitmap-fonts/fnt-erotix-light";
 import { fntFlaccid } from "./bitmap-fonts/fnt-flaccid";
 import { fntGoodBoy } from "./bitmap-fonts/fnt-good-boy";
+import { fntThickit } from "./bitmap-fonts/fnt-thickit";
 
 type Style = Partial<Omit<IBitmapTextStyle, "fontName">>;
 
@@ -33,5 +34,8 @@ export const objText = {
     },
     Large(text = "", style: Style = {}) {
         return new BitmapText(text, { fontName: fntGoodBoy.font, ...style });
+    },
+    LargeDigits(text = "", style: Style = {}) {
+        return new BitmapText(text, { fontName: fntThickit.font, ...style });
     },
 };
