@@ -1,9 +1,10 @@
 import { Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
-import { Sound } from "../../lib/game-engine/audio/sound";
+import { Sound, SoundInstance } from "../../lib/game-engine/audio/sound";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { distance, vequals } from "../../lib/math/vector";
 import { container } from "../../lib/pixi/container";
+import { Null } from "../../lib/types/null";
 
 const [txHubolBody0, txHubolBody1, txHubolFace0, txHubolFace1] = Tx.Characters.Hubol.split({ count: 4 });
 
@@ -17,10 +18,13 @@ export function objHubol() {
         faceObj,
     );
 
+    let soundInstanceToStop = Null<SoundInstance>();
+
     const api = {
         *speak(sound: Sound) {
             faceObj.texture = txHubolFace1;
             const instance = faceObj.playInstance(sound);
+            soundInstanceToStop = instance;
             yield () => instance.ended;
             faceObj.texture = txHubolFace0;
         },
@@ -64,5 +68,6 @@ export function objHubol() {
                     faceObj.pivot.y = 0;
                 }
             }
-        });
+        })
+        .on("destroyed", () => soundInstanceToStop?.stop());
 }

@@ -283,6 +283,7 @@ export const Lvl = {
       ShapesSquare16px_9: d(Tx.Shapes.Square16px, { x: 720, y: 304, scaleX: 3.2, scaleY: 1.4, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x4a8bba }, "BackDecals"),
       ForestRegion: e(r["Region"], { x: 552, y: 240, width: 128, height: 72, values: { name: "ForestRegion", depth: 0 }, tint: 0x00ff00 }, "RegionEntities"),
       OddwargMarker: e(r["Marker"], { x: 432, y: 400, values: { name: "OddwargMarker", depth: 0 }, tint: 0x2a66ba }, "MarkerEntities"),
+      HubolMarker: e(r["Marker"], { x: 280, y: 560, values: { name: "HubolMarker", depth: 0 }, tint: 0xffc700 }, "MarkerEntities"),
     };
   },
   Placeholder: () => {

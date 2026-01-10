@@ -27,6 +27,17 @@
           "originY": 8,
           "tint": "#2a66ba",
           "values": {"name": "OddwargMarker", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 1,
+          "_eid": "73148747",
+          "x": 280,
+          "y": 560,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffc700",
+          "values": {"name": "HubolMarker", "depth": 0}
         }
       ]
     },
@@ -58,6 +69,18 @@
     {
       "name": "FrontDecals",
       "_eid": "17577176",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 109,
+      "gridCellsY": 97,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "TerrainDecals",
+      "_eid": "08623900",
       "offsetX": 0,
       "offsetY": 0,
       "gridCellWidth": 8,
@@ -124,7 +147,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 568,
@@ -253,7 +277,8 @@
           "texture": "world/overworld forest.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 537,
@@ -265,7 +290,8 @@
           "texture": "world/overworld forest.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 610,
@@ -277,7 +303,8 @@
           "texture": "world/overworld forest.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 703,
@@ -289,7 +316,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 513,
@@ -301,7 +329,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 644,
@@ -313,7 +342,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 720,
@@ -325,7 +355,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 720,
@@ -337,7 +368,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
