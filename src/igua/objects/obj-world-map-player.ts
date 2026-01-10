@@ -1,22 +1,18 @@
-import { objText } from "../../assets/fonts";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { Key } from "../globals";
 import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
+import { mxnInteracter } from "../mixins/mxn-interacter";
 import { objPlayerPuppet } from "./obj-player";
 
 export function objWorldMapPlayer() {
     const puppetObj = objPlayerPuppet();
-    const textObj = objText.XLargeIrregular("", { tint: 0xffffff, align: "center" })
-        .anchored(0.5, 1);
 
     const input = vnew();
     const speed = vnew();
 
-    return container(
-        puppetObj,
-        textObj,
-    )
+    return container(puppetObj)
+        .mixin(mxnInteracter)
         .mixin(mxnCameraSubject)
         .step(self => {
             input.at(0, 0);

@@ -15,6 +15,7 @@ export const Lvl = {
       ShapesSquare16px_2: d(Tx.Shapes.Square16px, { x: 216, y: 504, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
       ShapesSquare16px_3: d(Tx.Shapes.Square16px, { x: 232, y: 280, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
       ShapesSquare16px_4: d(Tx.Shapes.Square16px, { x: 640, y: 272, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
+      Hole0: d(Tx.Shapes.Ellipse64px24px, { x: 560, y: 496, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x05160b }, "BackDecals"),
       OddwargMarker: e(r["Marker"], { x: 432, y: 400, values: { name: "OddwargMarker", depth: 0 }, tint: 0x2a66ba }, "MarkerEntities"),
     };
   },

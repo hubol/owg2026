@@ -133,6 +133,18 @@
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""}
+        },
+        {
+          "x": 560,
+          "y": 496,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#05160b",
+          "texture": "shapes/ellipse64px24px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "Hole0"}
         }
       ],
       "folder": "../textures"
