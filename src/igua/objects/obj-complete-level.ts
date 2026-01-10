@@ -71,7 +71,6 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             yield sleep(500);
             gameOutcomesObj.destroy();
 
-            yield sleep(2000);
             yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
         });
 }

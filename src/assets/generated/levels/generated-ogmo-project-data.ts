@@ -10,6 +10,7 @@ export namespace OgmoEntities {
   export type Fruit = OgmoFactory.EntityBase<{ name: string }>;
   export type FinishLine = OgmoFactory.EntityBase<{ name: string }>;
   export type LevelConfig = OgmoFactory.EntityBase<{ mood: "many_irreversible_traps" | "many_reversible_traps" | "few_traps"; slotMachineChance: unknown; name: string }>;
+  export type Oddwarg = OgmoFactory.EntityBase<{ name: string }>;
 }
 
 export interface OgmoEntityResolverBase {
@@ -20,4 +21,5 @@ export interface OgmoEntityResolverBase {
   Fruit: (entity: OgmoEntities.Fruit) => unknown;
   FinishLine: (entity: OgmoEntities.FinishLine) => unknown;
   LevelConfig: (entity: OgmoEntities.LevelConfig) => unknown;
+  Oddwarg: (entity: OgmoEntities.Oddwarg) => unknown;
 }

@@ -387,7 +387,51 @@
         {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true}
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true}
+    },
+    {
+      "exportID": "04404938",
+      "name": "Oddwarg",
+      "limit": 1,
+      "size": {"x": 104, "y": 101},
+      "origin": {"x": 57, "y": 98},
+      "originAnchored": true,
+      "shape": {
+        "label": "Rectangle",
+        "points": [
+          {"x": -1, "y": -1},
+          {"x": 1, "y": -1},
+          {"x": -1, "y": 1},
+          {"x": 1, "y": -1},
+          {"x": -1, "y": 1},
+          {"x": 1, "y": 1}
+        ]
+      },
+      "color": "#ff0000ff",
+      "tileX": false,
+      "tileY": false,
+      "tileSize": {"x": 16, "y": 16},
+      "resizeableX": false,
+      "resizeableY": false,
+      "rotatable": false,
+      "rotationDegrees": 360,
+      "canFlipX": false,
+      "canFlipY": false,
+      "flipOnlyScales": false,
+      "canSetColor": false,
+      "hasNodes": false,
+      "hasUid": false,
+      "nodeLimit": 0,
+      "nodeDisplay": 0,
+      "nodeGhost": true,
+      "tags": [],
+      "values": [
+        {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
+      ],
+      "isRegion": false,
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
+      "texture": "preview-images/oddwarg.png",
+      "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABlCAYAAAChgqZ/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASfSURBVHhe7ZnhkdQwDIVv4T80QAVQB8xQAR1ATdABFTADdUAFNAD/mSM6oj2TjW3Jkmw50TeTIXNkHfk9P9l7d7lT5OX7r/frbZEfn96ovteakfNSG5A6iRTvRnmY01CDEG9GeZrLk/XfoUgE0cZTLYCLBKWMSpPX+lUH01x9vYzyXrNbgxAro2ap1cUeVMJCSIsxrXBvEKAp6EzmAOqRtBRA2kI815ZjigQhEoFnSw4yVYJSqCvWWz1cTAaddbW2YmUOMFWLOyNhkHPMonmWNmfZ3gD1wc+2/yBTHBL2zFkKX+/aWMZc7+xpqTWtz8IktT3oxMm5XhYaqBh0VnP20NZCFElOMd8/vl7vbrlcHsu4v38c8tWHb+tdX9Jac7WlP0cWPda7f2i0vDhmNwJmwQWm4GUBGgRLI72qWKRnS+lzVnDfWXqeo9FK6sHDZ3MJuj4gZYTIE5LVu9bi8IMqZtVIe/wJIGmLBkGfqW1o18Go0T1aenLtmNnmrjoWuPqxTRDJKDjzB2xYxiC5FocPZs1Kv6AdGUnbTfQpDVLUurYHAUWjgDMYVSNtc0Q9qroC1Qd2qC4p+E5A3X9yXwSR3l9W9+qu1YiUvjIksDSnJOg/QHy8cpw9TVtWrcAYljkA26CUmlFnR0MftqPLC7MZT5ND3VxL7YPb3mrJpYil0eL23rPUxtYaECVoC64YihBekex5FnNXNSjQh21Qa1S5tKzk3Armrmztk6NEs+EJgp6OF6IpkEbL2atxi7apSLS4DFaCczEzqHWCUmG2J7naya4EtRZLM5t749I6qudo6m8TAI1JlsyQtrrSXEq1S/ds0YcpJgE1ozjmpCakolOSknueat7ePCzNAWAAkshcpCs2B8UIAN7PeVYK9V1cDnlIQMGtFklPpjOoJvoRTEkR98iURRyTdjkLGnvOFvUBz2qShTmAyaDAWYyyMgYxHRw5mlnWpqR0exEyq1k9TUkZ8lIqvcwcJT4Fl4WNSplHo9wU5K31eTFreBHe96TRRg19+SwHhpEmxR/snDNsZcySHmRUiiJBzgmDiIxKfBjknCF9dbb9J6X3XhQJck73BM2cHqRniiJBzumaoCOkB+mVokiQc7ol6EjpQXqkiPSCZ+++ZMX9/fltdYwjmoNYm1RtcSVzAPj/2jNBO1n3W0TfS9OR04NYpkj1kBBJ0mfXeanQmKQzpAexSpHJMTuSpMeN6xJxXzx/ut4FWolSMSiMySM1SmRQGEOn1aj4VY9zmg2K9PBoPdHeGET51U3Qj2hxztk1qHeKfv7683B5ATZ0vNYfDSOboBGtzpNJXjhMi0tXvZfVr0HRIEhRzyTFAeUWUoJ6GBXm7MNqcWgUXJr7xRnMaW25zXtQrPg+iA4JR9mIrZHoJDIIkJqUft7LH/jSOjTn14LYIKC1CI/mIBomSc0BxANsoQhtYcyeGBZjc+cnRd0gKlriIZYGIZrCU1FpcVy0hevFiLq7GzSrOUjv+rsaNLs5SM95DGlxAZ0wyDlhkHMOYVDu+DviWKxNV4OOIBjQcx5DBNM6BXGEGvFODYau6BbRNAQa9V4+d3d/ATZkZTFK1cycAAAAAElFTkSuQmCC"
     }
   ],
   "tilesets": []
