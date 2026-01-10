@@ -86,7 +86,7 @@ function generateLevelFruitVariants(
                     pushTrap("multiply", -1, count);
                 }
                 else {
-                    pushTrap("subtract", Rng.intc(1, 5) * Rng.intc(3, 5), count);
+                    pushTrap("subtract", Rng.intc(3, 6) * Rng.intc(3, 6), count);
                 }
             }
         }

@@ -270,7 +270,7 @@ class PipeMesh extends TerrainMesh {
     constructor(weights = PipeMesh._Weights) {
         super(weights);
 
-        // this.texture = NoAtlasTx.Terrain.Pipe.Gray;
+        this.texture = NoAtlasTx.Pipe;
     }
 
     onTransformChanged() {

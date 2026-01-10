@@ -4,8 +4,8 @@
   "height": 776,
   "offsetX": 0,
   "offsetY": 0,
-  "backgroundColor": "#408000",
   "values": {"Terrain Color": "#000000"},
+  "backgroundColor": "#408000",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -39,7 +39,21 @@
       "gridCellHeight": 8,
       "gridCellsX": 109,
       "gridCellsY": 97,
-      "entities": []
+      "entities": [
+        {
+          "name": "Region",
+          "id": 0,
+          "_eid": "11908607",
+          "x": 552,
+          "y": 240,
+          "width": 128,
+          "height": 72,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#00ff00",
+          "values": {"name": "ForestRegion", "depth": 0}
+        }
+      ]
     },
     {
       "name": "FrontDecals",
@@ -84,6 +98,32 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 640,
+          "y": 272,
+          "scaleX": 15,
+          "scaleY": 10,
+          "rotation": 0,
+          "tint": "#224f2c",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 755,
+          "y": 273,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#13371b",
+          "texture": "world/speckles64px32px.png",
+          "originX": 0.5,
+          "originY": 0.5,
           "values": {"name": ""}
         },
         {
@@ -96,7 +136,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 216,
@@ -108,7 +149,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 232,
@@ -120,7 +162,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 328,
@@ -132,19 +175,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
-        },
-        {
-          "x": 640,
-          "y": 272,
-          "scaleX": 15,
-          "scaleY": 10,
-          "rotation": 0,
-          "tint": "#224f2c",
-          "texture": "shapes/square16px.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 560,
@@ -156,7 +188,8 @@
           "texture": "shapes/ellipse64px24px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Hole0"}
+          "values": {"name": "Hole0"},
+          "groupName": null
         },
         {
           "x": 296,
@@ -168,7 +201,8 @@
           "texture": "world/house.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 260,
@@ -180,7 +214,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 332,
@@ -192,7 +227,8 @@
           "texture": "shapes/square16px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 295,
@@ -204,7 +240,104 @@
           "texture": "shapes/half ellipse48px48px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "MyHouseDoor"}
+          "values": {"name": "MyHouseDoor"},
+          "groupName": null
+        },
+        {
+          "x": 677,
+          "y": 225,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world/overworld forest.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 537,
+          "y": 243,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d7eddc",
+          "texture": "world/overworld forest.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 610,
+          "y": 285,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world/overworld forest.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 703,
+          "y": 316,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#13371b",
+          "texture": "world/speckles64px32px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 513,
+          "y": 311,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#13371b",
+          "texture": "world/speckles64px32px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 644,
+          "y": 357,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#13371b",
+          "texture": "world/speckles64px32px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 720,
+          "y": 300,
+          "scaleX": 3.6,
+          "scaleY": 1.4,
+          "rotation": 0,
+          "tint": "#13371b",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 720,
+          "y": 304,
+          "scaleX": 3.2,
+          "scaleY": 1.4,
+          "rotation": 0,
+          "tint": "#4a8bba",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"

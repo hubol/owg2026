@@ -12,6 +12,8 @@ export namespace OgmoEntities {
   export type LevelConfig = OgmoFactory.EntityBase<{ mood: "many_irreversible_traps" | "many_reversible_traps" | "few_traps"; slotMachineChance: number; name: string }>;
   export type Oddwarg = OgmoFactory.EntityBase<{ name: string }>;
   export type FruitDirectory = OgmoFactory.EntityBase<{ name: string }>;
+  export type Pipe = OgmoFactory.EntityBase<{ name: string; depth: number }>;
+  export type PipeSlope = OgmoFactory.EntityBase<{ name: string; visible: boolean }>;
 }
 
 export interface OgmoEntityResolverBase {
@@ -24,4 +26,6 @@ export interface OgmoEntityResolverBase {
   LevelConfig: (entity: OgmoEntities.LevelConfig) => unknown;
   Oddwarg: (entity: OgmoEntities.Oddwarg) => unknown;
   FruitDirectory: (entity: OgmoEntities.FruitDirectory) => unknown;
+  Pipe: (entity: OgmoEntities.Pipe) => unknown;
+  PipeSlope: (entity: OgmoEntities.PipeSlope) => unknown;
 }

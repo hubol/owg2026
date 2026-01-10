@@ -1,6 +1,9 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
+import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { Instances } from "../../lib/game-engine/instances";
+import { isOnScreen } from "../../lib/game-engine/logic/is-on-screen";
+import { holdf } from "../../lib/game-engine/routines/hold";
 import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { onMutate, onProviderMutate } from "../../lib/game-engine/routines/on-mutate";
 import { approachLinear, nlerp } from "../../lib/math/number";
@@ -9,9 +12,10 @@ import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
 import { Null } from "../../lib/types/null";
 import { ZIndex } from "../core/scene/z-index";
-import { Key } from "../globals";
+import { Key, scene, sceneStack } from "../globals";
 import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
 import { mxnPhysics } from "../mixins/mxn-physics";
+import { scnMap } from "../scenes/scn-map";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
 import { objCompleteLevel } from "./obj-complete-level";
 import { objFinishLine } from "./obj-finish-line";
@@ -55,6 +59,10 @@ export function objPlayer() {
         .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
         .mixin(mxnPhysics, { debug: false, gravity: 0.3, physicsRadius: 20 })
         .mixin(mxnCameraSubject)
+        .handles("moved", (self) => {
+            self.x = Math.max(0, Math.min(scene.level.width, self.x));
+            self.y = Math.max(0, self.y);
+        })
         .step(self => {
             let dx = 0;
 
@@ -114,6 +122,10 @@ export function objPlayer() {
                 api.hasControl = false;
                 objCompleteLevel(self).show();
             }
+        })
+        .coro(function* (self) {
+            yield holdf(() => api.hasControl && self.y >= scene.level.height && !isOnScreen(self), 30);
+            throw new EscapeTickerAndExecute(() => sceneStack.replace(scnMap, { useGameplay: false }));
         })
         .zIndexed(ZIndex.PlayerEntities);
 }

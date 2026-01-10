@@ -1,13 +1,14 @@
-import { Container, Sprite } from "pixi.js";
+import { Container, Graphics, Sprite } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { Sound } from "../../lib/game-engine/audio/sound";
 import { Coro } from "../../lib/game-engine/routines/coro";
-import { interpvr } from "../../lib/game-engine/routines/interp";
-import { sleep } from "../../lib/game-engine/routines/sleep";
+import { interpr, interpvr } from "../../lib/game-engine/routines/interp";
+import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { approachLinear } from "../../lib/math/number";
+import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { distance, vequals } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
@@ -81,10 +82,9 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
                 }
                 // TODO sfx stuff
                 gameOutcomesObj.objGameOutcomes.push(outcome);
-                yield sleep(Math.max(50, 500 - i * 33));
+                yield* sleepBasedOnIteration(i);
             }
 
-            yield () => gameOutcomesObj.objGameOutcomes.isScrolled;
             yield sleep(500);
             gameOutcomesObj.destroy();
 
@@ -103,40 +103,73 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
         });
 }
 
+function* sleepBasedOnIteration(i: Integer) {
+    if (i < 15) {
+        yield sleep(Math.max(50, 500 - i * 33));
+    }
+    else if (i < 50) {
+        yield sleepf(3);
+    }
+    else if (i < 100) {
+        yield sleepf(2);
+    }
+    else if (i < 150) {
+        yield sleepf(1);
+    }
+    else {
+        const denominator = 2 + Math.floor(i / 250);
+        if (i % denominator === 0) {
+            yield sleepf(1);
+        }
+    }
+}
+
 type Outcome = "win" | "lose";
 
 function objGameOutcomes() {
-    let isScrolled = true;
+    let winsCount = 0;
+    let gamesCount = 0;
 
-    const scrollingObj = container<Container>()
-        .step((self) => {
-            {
-                let y = 0;
-                for (let i = 0; i < self.children.length; i++) {
-                    const child = self.children[i];
-                    child.visible = true;
-                    child.y = y;
-                    y += child.height + 2;
-                }
-            }
+    const barObj = new Graphics();
+    const barFrontObj = new Graphics();
 
-            {
-                const target = Math.max(0, self.height - (renderer.height - 40));
-                self.pivot.y = approachLinear(self.pivot.y, target, 4);
-                isScrolled = self.pivot.y === target;
-            }
-        });
+    {
+        const width = 256;
+        const height = 32;
+
+        barObj
+            .beginFill(0xa00000)
+            .drawRect(0, 0, width, height);
+
+        barFrontObj
+            .beginFill(0x008000)
+            .drawRect(0, 0, width, height)
+            .scaled(0, 1)
+            .step(self => self.scale.x = approachLinear(self.scale.x, winsCount / gamesCount, 0.01));
+    }
+
+    const winsObj = objText.XLargeIrregular("", { tint: 0x808080 }).at(200, 200);
+    const gamesObj = objText.XLargeIrregular("", { tint: 0x808080 }).at(200, 240);
 
     const api = {
-        get isScrolled() {
-            return isScrolled;
-        },
         push(outcome: Outcome) {
-            objGameOutcome(outcome).invisible().show(scrollingObj);
+            if (outcome === "win") {
+                winsCount += 1;
+            }
+            gamesCount += 1;
+
+            winsObj.text = " Wins: " + winsCount;
+            gamesObj.text = "Games: " + gamesCount;
         },
     };
 
-    return container(scrollingObj)
+    return container(
+        container(barObj, barFrontObj)
+            .pivoted(barObj.width / 2, barObj.height / 2)
+            .at(250, 100),
+        winsObj,
+        gamesObj,
+    )
         .merge({ objGameOutcomes: api });
 }
 

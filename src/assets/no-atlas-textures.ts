@@ -17,6 +17,7 @@ type NoAtlasTextures = Awaited<ReturnType<typeof createNoAtlasTx>>;
 async function createNoAtlasTx(tx: typeof Tx) {
     return {
         FinishLine: await repeat(tx.FinishLine),
+        Pipe: await repeat(tx.Pipe),
     };
 }
 
