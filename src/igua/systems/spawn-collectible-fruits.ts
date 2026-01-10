@@ -7,10 +7,11 @@ import { objCollectibleFruit } from "../objects/obj-collectible-fruit";
 import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
 import { FruitAttributes } from "../objects/obj-fruit";
 import { objFruitDirectory, objFruitDirectoryPlaceholder } from "../objects/obj-fruit-directory";
+import { objLevelConfig } from "../objects/obj-level-config";
 
-export function spawnCollectibleFruits(mood: Mood) {
+export function spawnCollectibleFruits(config: objLevelConfig.Type) {
     const spawnerObjs = Instances(objCollectibleFruitSpawner);
-    const variants = generateLevelFruitVariants(spawnerObjs.length, mood);
+    const variants = generateLevelFruitVariants(spawnerObjs.length, config);
     const attributes = variants
         .flatMap(variant => range(variant.count).map(() => variant.attributes));
 
@@ -34,7 +35,7 @@ type Mood = "many_irreversible_traps" | "many_reversible_traps" | "few_traps";
 
 function generateLevelFruitVariants(
     totalFruitCount: Integer,
-    mood: Mood,
+    config: objLevelConfig.Type,
 ): Array<FruitVariant> {
     const result = new Array<FruitVariant>();
 
@@ -57,7 +58,7 @@ function generateLevelFruitVariants(
         const trapVariantsCount = Math.min(variantsCount - 1, Rng.intc(1, 3));
         let remainingTrapFruitCount = Math.min(
             totalFruitCount - 1,
-            Math.max(trapVariantsCount, getTrapFruitCount(totalFruitCount, mood)),
+            Math.max(trapVariantsCount, getTrapFruitCount(totalFruitCount, config.mood)),
         );
 
         const pushTrap: typeof push = function (operation, value, count) {
@@ -73,7 +74,7 @@ function generateLevelFruitVariants(
                     Math.round(remainingTrapFruitCount * Rng.float(0.3, 0.5)),
                 );
 
-            if (mood === "many_irreversible_traps") {
+            if (config.mood === "many_irreversible_traps") {
                 if (i === 0) {
                     pushTrap("multiply", 0, count);
                 }
@@ -103,11 +104,11 @@ function generateLevelFruitVariants(
                     Math.round(remainingFruitCount * Rng.float(0.3, 0.5)),
                 );
 
-            if (i === 0 || Rng.float() < 0.5) {
+            if (i === 0 || Rng.float() > config.multiplyFruitChance) {
                 push("add", Rng.intc(i + 5, i + 9), count);
             }
             else {
-                push("multiply", Rng.intc(i + 1, i + 2), count);
+                push("multiply", Rng.intc(config.multiplyMin, config.multiplyMax), count);
             }
         }
     }

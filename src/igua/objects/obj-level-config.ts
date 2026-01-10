@@ -3,19 +3,27 @@ import { Instances } from "../../lib/game-engine/instances";
 import { container } from "../../lib/pixi/container";
 import { spawnCollectibleFruits } from "../systems/spawn-collectible-fruits";
 
-type Config = Omit<OgmoEntities.LevelConfig["values"], "name">;
-
-export function objLevelConfig({ values: { mood, slotMachineChance } }: OgmoEntities.LevelConfig) {
+export function objLevelConfig({ values }: OgmoEntities.LevelConfig) {
     return container()
-        .merge({ objLevelConfig: { mood, slotMachineChance } })
+        .merge({ objLevelConfig: values })
         .coro(function* () {
-            spawnCollectibleFruits(mood);
+            spawnCollectibleFruits(values);
         }, -1000)
         .track(objLevelConfig);
 }
 
-const fallbackConfig: Config = { mood: "few_traps", slotMachineChance: 0.5 };
+export namespace objLevelConfig {
+    export type Type = Omit<OgmoEntities.LevelConfig["values"], "name">;
+}
 
-export function getLevelConfig(): Config {
+const fallbackConfig: objLevelConfig.Type = {
+    mood: "few_traps",
+    slotMachineChance: 0.5,
+    multiplyFruitChance: 0.5,
+    multiplyMax: 4,
+    multiplyMin: 2,
+};
+
+export function getLevelConfig(): objLevelConfig.Type {
     return Instances(objLevelConfig)[0]?.objLevelConfig ?? fallbackConfig;
 }
