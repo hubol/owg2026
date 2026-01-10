@@ -4,8 +4,8 @@
   "height": 1288,
   "offsetX": 0,
   "offsetY": 0,
-  "values": {"Terrain Color": "#000000"},
-  "backgroundColor": "#408000",
+  "values": {"Terrain Color": "#431c0c"},
+  "backgroundColor": "#60551b",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -42,6 +42,30 @@
       "folder": "../textures"
     },
     {
+      "name": "TerrainDecals",
+      "_eid": "08623900",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 255,
+      "gridCellsY": 161,
+      "decals": [
+        {"x": 81, "y": 391, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 288, "y": 495, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 317, "y": 657, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 662, "y": 583, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 346, "y": 215, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 756, "y": 318, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 1106, "y": 406, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 1280, "y": 477, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 1391, "y": 554, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 1583, "y": 1116, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5},
+        {"x": 1623, "y": 1155, "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#341204", "texture": "world/speckles64px32px.png", "originX": 0.5, "originY": 0.5}
+      ],
+      "folder": "../textures"
+    },
+    {
       "name": "Entities",
       "_eid": "93086020",
       "offsetX": 0,
@@ -61,7 +85,7 @@
           "height": 104,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -74,7 +98,7 @@
           "height": 72,
           "flippedX": false,
           "flippedY": false,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -87,7 +111,7 @@
           "height": 176,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -100,7 +124,7 @@
           "height": 176,
           "flippedX": true,
           "flippedY": false,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -113,7 +137,7 @@
           "height": 176,
           "flippedX": true,
           "flippedY": false,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -126,7 +150,7 @@
           "height": 176,
           "flippedX": true,
           "flippedY": false,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -199,7 +223,7 @@
           "height": 72,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -212,7 +236,7 @@
           "height": 72,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -265,7 +289,7 @@
           "height": 128,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -278,7 +302,7 @@
           "height": 56,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -291,7 +315,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -304,7 +328,7 @@
           "height": 512,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -317,7 +341,7 @@
           "height": 104,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -330,7 +354,7 @@
           "height": 88,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -343,7 +367,7 @@
           "height": 72,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -356,7 +380,7 @@
           "height": 80,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -369,7 +393,7 @@
           "height": 104,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -382,7 +406,7 @@
           "height": 112,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -395,7 +419,7 @@
           "height": 544,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         },
         {
@@ -408,7 +432,46 @@
           "height": 216,
           "originX": 0,
           "originY": 0,
-          "tint": "#000000",
+          "tint": "#431c0c",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 30,
+          "_eid": "93117141",
+          "x": 0,
+          "y": 736,
+          "width": 984,
+          "height": 384,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#431c0c",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 31,
+          "_eid": "93117141",
+          "x": 288,
+          "y": 912,
+          "width": 984,
+          "height": 384,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#431c0c",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 32,
+          "_eid": "93117141",
+          "x": 576,
+          "y": 1088,
+          "width": 984,
+          "height": 384,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#431c0c",
           "values": {"name": "", "visible": true}
         }
       ]
