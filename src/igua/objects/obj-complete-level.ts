@@ -1,6 +1,94 @@
+import { Sprite } from "pixi.js";
+import { Tx } from "../../assets/textures";
+import { Coro } from "../../lib/game-engine/routines/coro";
+import { interpvr } from "../../lib/game-engine/routines/interp";
+import { sleep } from "../../lib/game-engine/routines/sleep";
+import { distance, vequals } from "../../lib/math/vector";
+import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
+import { renderer } from "../current-pixi-renderer";
+import { scene } from "../globals";
+import { objFruit } from "./obj-fruit";
 import { ObjPlayer } from "./obj-player";
 
 export function objCompleteLevel(playerObj: ObjPlayer) {
-    return container();
+    return container()
+        .coro(function* () {
+            yield* Coro.race([
+                Coro.chain([
+                    () => playerObj.speed.y === 0 && playerObj.isOnGround,
+                    sleep(1000),
+                ]),
+                sleep(5000),
+            ]);
+
+            const offscreenX = scene.camera.x + renderer.width + 60;
+            const onscreenX = playerObj.x + 100;
+
+            const hubolObj = objHubol().at(offscreenX, playerObj.y + 24).show();
+            yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
+
+            const appearance = playerObj.objPlayerPuppet.heldFruitAppearance;
+
+            if (appearance) {
+                yield sleep(500);
+
+                playerObj.objPlayerPuppet.heldFruitAppearance = null;
+
+                yield sleep(500);
+
+                const v = vnew();
+
+                const fruitObj = objFruit(appearance)
+                    .step(self => self.moveTowards(v.at(hubolObj).add(0, -100), 4))
+                    .pivotedUnit(0.5, 1)
+                    .at(hubolObj)
+                    .show();
+
+                yield sleep(500);
+
+                yield interpvr(hubolObj).to(offscreenX, hubolObj.y).over(2000);
+                fruitObj.destroy();
+                yield sleep(2000);
+                yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
+            }
+        });
+}
+
+const [txHubolBody0, txHubolBody1, txHubolFace0, txHubolFace1] = Tx.Characters.Hubol.split({ count: 4 });
+
+function objHubol() {
+    let pedometer = 0;
+    const bodyObj = Sprite.from(txHubolBody0);
+    const faceObj = Sprite.from(txHubolFace0);
+
+    const rootObj = container(
+        bodyObj,
+        faceObj,
+    );
+
+    return container(rootObj)
+        .pivoted(50, 114)
+        .coro(function* (self) {
+            const previous = self.vcpy();
+            self.step(() => {
+                if (vequals(self, previous)) {
+                    pedometer = 0;
+                }
+                else {
+                    pedometer += distance(self, previous);
+                    const dx = self.x - previous.x;
+                    if (dx !== 0) {
+                        self.scale.x = Math.sign(-dx);
+                    }
+                    previous.at(self);
+                }
+
+                bodyObj.texture = (pedometer === 0 || pedometer % 50 > 25)
+                    ? txHubolBody0
+                    : txHubolBody1;
+
+                rootObj.pivot.y = bodyObj.texture === txHubolBody1 ? 1 : 0;
+            });
+        });
 }
