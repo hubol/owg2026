@@ -1,7 +1,9 @@
 import { Container, Sprite } from "pixi.js";
 import { objText } from "../../assets/fonts";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
+import { Sound } from "../../lib/game-engine/audio/sound";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
@@ -38,11 +40,17 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             let attributes = playerObj.objPlayerPuppet.heldFruitAppearance;
 
             if (attributes) {
-                yield sleep(500);
+                yield* hubolObj.objHubol.speak(
+                    Rng.choose(
+                        Sfx.Dialog.Hubol.Complete.Nonzero0,
+                        Sfx.Dialog.Hubol.Complete.Nonzero1,
+                    ),
+                );
 
                 playerObj.objPlayerPuppet.heldFruitAppearance = null;
             }
             else {
+                yield* hubolObj.objHubol.speak(Sfx.Dialog.Hubol.Complete.Null);
                 attributes = { ...FruitAttributes.create(), value: Rng.intc(0, 5) };
             }
 
@@ -63,10 +71,13 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
 
             const gameOutcomesObj = objGameOutcomes().show(layers.overlay.localObj);
 
+            let prizesCount = 0;
+
             for (let i = 0; i < attributes.value; i++) {
                 const outcome = Rng.float() < getLevelConfig().slotMachineChance ? "win" : "lose";
                 if (outcome === "win") {
                     Progress.items.push(Rng.item(DataItem.ids));
+                    prizesCount += 1;
                 }
                 // TODO sfx stuff
                 gameOutcomesObj.objGameOutcomes.push(outcome);
@@ -78,6 +89,14 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             gameOutcomesObj.destroy();
 
             yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
+            yield* hubolObj.objHubol.speak(
+                prizesCount > 0
+                    ? Rng.choose(
+                        Sfx.Dialog.Hubol.Complete.Prizes0,
+                        Sfx.Dialog.Hubol.Complete.Prizes0,
+                    )
+                    : Sfx.Dialog.Hubol.Complete.Noprizes,
+            );
             yield sleep(500);
 
             throw new EscapeTickerAndExecute(() => sceneStack.replace(scnMap, { useGameplay: false }));
@@ -142,7 +161,17 @@ function objHubol() {
         faceObj,
     );
 
+    const api = {
+        *speak(sound: Sound) {
+            faceObj.texture = txHubolFace1;
+            const instance = faceObj.playInstance(sound);
+            yield () => instance.ended;
+            faceObj.texture = txHubolFace0;
+        },
+    };
+
     return container(rootObj)
+        .merge({ objHubol: api })
         .pivoted(50, 114)
         .coro(function* (self) {
             const previous = self.vcpy();
@@ -165,5 +194,16 @@ function objHubol() {
 
                 rootObj.pivot.y = bodyObj.texture === txHubolBody1 ? 1 : 0;
             });
+        })
+        .coro(function* () {
+            while (true) {
+                yield sleep(333);
+                if (faceObj.texture === txHubolFace1) {
+                    faceObj.pivot.y = faceObj.pivot.y === 1 ? 0 : 1;
+                }
+                else {
+                    faceObj.pivot.y = 0;
+                }
+            }
         });
 }
