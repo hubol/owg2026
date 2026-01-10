@@ -7,6 +7,17 @@ import { Tx } from "../../../assets/textures";
 const { createEntity: e, createDecal: d, applyLevel, createDecalGroup: dg } = OgmoFactory;
 
 export const Lvl = {
+  Map: () => {
+    applyLevel({ width: 872, height: 776, backgroundTint: 0x408000 });
+    return {
+      ShapesSquare16px: d(Tx.Shapes.Square16px, { x: 424, y: 400, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x659570 }, "BackDecals"),
+      ShapesSquare16px_1: d(Tx.Shapes.Square16px, { x: 568, y: 504, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
+      ShapesSquare16px_2: d(Tx.Shapes.Square16px, { x: 216, y: 504, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
+      ShapesSquare16px_3: d(Tx.Shapes.Square16px, { x: 232, y: 280, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
+      ShapesSquare16px_4: d(Tx.Shapes.Square16px, { x: 640, y: 272, scaleX: 15, scaleY: 10, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x224f2c }, "BackDecals"),
+      OddwargMarker: e(r["Marker"], { x: 432, y: 400, values: { name: "OddwargMarker", depth: 0 }, tint: 0x2a66ba }, "MarkerEntities"),
+    };
+  },
   Placeholder: () => {
     applyLevel({ width: 500, height: 280, backgroundTint: 0x408000 });
     return {
@@ -48,6 +59,7 @@ export const Lvl = {
 };
 
 export namespace LvlType {
+  export type Map = ReturnType<(typeof Lvl)["Map"]>;
   export type Placeholder = ReturnType<(typeof Lvl)["Placeholder"]>;
   export type Test = ReturnType<(typeof Lvl)["Test"]>;
 }

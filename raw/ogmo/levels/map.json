@@ -1,0 +1,141 @@
+{
+  "ogmoVersion": "3.4.0-hubol",
+  "width": 872,
+  "height": 776,
+  "offsetX": 0,
+  "offsetY": 0,
+  "backgroundColor": "#408000",
+  "values": {"Terrain Color": "#000000"},
+  "layers": [
+    {
+      "name": "MarkerEntities",
+      "_eid": "73166939",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 109,
+      "gridCellsY": 97,
+      "entities": [
+        {
+          "name": "Marker",
+          "id": 0,
+          "_eid": "73148747",
+          "x": 432,
+          "y": 400,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#2a66ba",
+          "values": {"name": "OddwargMarker", "depth": 0}
+        }
+      ]
+    },
+    {
+      "name": "RegionEntities",
+      "_eid": "01831167",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 109,
+      "gridCellsY": 97,
+      "entities": []
+    },
+    {
+      "name": "FrontDecals",
+      "_eid": "17577176",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 109,
+      "gridCellsY": 97,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "Entities",
+      "_eid": "93086020",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 109,
+      "gridCellsY": 97,
+      "entities": []
+    },
+    {
+      "name": "BackDecals",
+      "_eid": "64691217",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 109,
+      "gridCellsY": 97,
+      "decals": [
+        {
+          "x": 424,
+          "y": 400,
+          "scaleX": 15,
+          "scaleY": 10,
+          "rotation": 0,
+          "tint": "#659570",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 568,
+          "y": 504,
+          "scaleX": 15,
+          "scaleY": 10,
+          "rotation": 0,
+          "tint": "#224f2c",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 216,
+          "y": 504,
+          "scaleX": 15,
+          "scaleY": 10,
+          "rotation": 0,
+          "tint": "#224f2c",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 232,
+          "y": 280,
+          "scaleX": 15,
+          "scaleY": 10,
+          "rotation": 0,
+          "tint": "#224f2c",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 640,
+          "y": 272,
+          "scaleX": 15,
+          "scaleY": 10,
+          "rotation": 0,
+          "tint": "#224f2c",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        }
+      ],
+      "folder": "../textures"
+    }
+  ]
+}

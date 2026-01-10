@@ -10,6 +10,7 @@ import { container } from "../../lib/pixi/container";
 import { Null } from "../../lib/types/null";
 import { ZIndex } from "../core/scene/z-index";
 import { Key } from "../globals";
+import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
 import { objCompleteLevel } from "./obj-complete-level";
@@ -52,8 +53,8 @@ export function objPlayer() {
 
     return puppetObj
         .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
-        .pivoted(55, 80)
         .mixin(mxnPhysics, { debug: false, gravity: 0.3, physicsRadius: 20 })
+        .mixin(mxnCameraSubject)
         .step(self => {
             let dx = 0;
 
@@ -114,13 +115,12 @@ export function objPlayer() {
                 objCompleteLevel(self).show();
             }
         })
-        .zIndexed(ZIndex.PlayerEntities)
-        .track(objPlayer);
+        .zIndexed(ZIndex.PlayerEntities);
 }
 
 export type ObjPlayer = ReturnType<typeof objPlayer>;
 
-function objPlayerPuppet() {
+export function objPlayerPuppet() {
     const api = {
         airborneDirection: 0,
         facingPolar: vnew(1, 0),
@@ -168,6 +168,7 @@ function objPlayerPuppet() {
     );
 
     return container(rootObj)
+        .pivoted(55, 80)
         .merge({ objPlayerPuppet: api })
         .step(() => {
             {

@@ -4,7 +4,7 @@ import { Vector, vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
 import { scene } from "../globals";
-import { objPlayer } from "./obj-player";
+import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
 import { StepOrder } from "./step-order";
 
 type CameraMode = "follow_player";
@@ -26,7 +26,7 @@ export function objCamera() {
     // TODO not sure if mode should be exposed...
     const obj = container().merge({ mode: <CameraMode> "follow_player" }).step(self => {
         if (self.mode === "follow_player") {
-            getCameraPositionToFrameSubject(self, Instances(objPlayer).last);
+            getCameraPositionToFrameSubject(self, Instances(mxnCameraSubject).last);
         }
 
         // TODO switch for this?
