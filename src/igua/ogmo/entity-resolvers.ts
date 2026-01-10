@@ -2,6 +2,7 @@ import { Graphics } from "pixi.js";
 import { OgmoEntityResolverBase } from "../../assets/generated/levels/generated-ogmo-project-data";
 import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
 import { objFinishLine } from "../objects/obj-finish-line";
+import { objFruitDirectoryPlaceholder } from "../objects/obj-fruit-directory";
 import { objLevelConfig } from "../objects/obj-level-config";
 import { objPlayer } from "../objects/obj-player";
 import { objSolidBlock, objSolidSlope } from "../objects/obj-terrain";
@@ -16,4 +17,5 @@ export const OgmoEntityResolvers = {
     FinishLine: objFinishLine,
     LevelConfig: objLevelConfig,
     Oddwarg: () => objPlayer().at(0, -1),
+    FruitDirectory: objFruitDirectoryPlaceholder,
 } satisfies OgmoEntityResolverBase;

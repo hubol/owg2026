@@ -6,7 +6,7 @@ import { range } from "../../lib/range";
 import { objCollectibleFruit } from "../objects/obj-collectible-fruit";
 import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
 import { FruitAttributes } from "../objects/obj-fruit";
-import { objFruitDirectory } from "../objects/obj-fruit-directory";
+import { objFruitDirectory, objFruitDirectoryPlaceholder } from "../objects/obj-fruit-directory";
 
 export function spawnCollectibleFruits(mood: Mood) {
     const spawnerObjs = Instances(objCollectibleFruitSpawner);
@@ -22,7 +22,7 @@ export function spawnCollectibleFruits(mood: Mood) {
             .show();
     }
 
-    objFruitDirectory(variants).at(80, 80).show();
+    Instances(objFruitDirectoryPlaceholder).forEach(obj => objFruitDirectory(variants).at(obj).show());
 }
 
 export interface FruitVariant {

@@ -18,5 +18,11 @@ export function objFruitDirectory(variants: Array<FruitVariant>) {
                 .at(0, i * 55)
         ),
     )
+        .pivotedUnit(0, 1)
         .zIndexed(ZIndex.Entities);
+}
+
+export function objFruitDirectoryPlaceholder() {
+    return container()
+        .track(objFruitDirectoryPlaceholder);
 }

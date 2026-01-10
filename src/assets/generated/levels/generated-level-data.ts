@@ -60,6 +60,7 @@ export const Lvl = {
       FinishLine: e(r["FinishLine"], { x: 1416, y: 768, values: { name: "" } }, "Entities"),
       LevelConfig: e(r["LevelConfig"], { x: 152, y: 128, values: { mood: "many_irreversible_traps", slotMachineChance: 0.25, name: "" } }, "Entities"),
       Oddwarg: e(r["Oddwarg"], { x: 112, y: 520, values: { name: "" } }, "Entities"),
+      FruitDirectory: e(r["FruitDirectory"], { x: 24, y: 240, values: { name: "" } }, "Entities"),
     };
   },
 };
