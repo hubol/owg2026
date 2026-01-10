@@ -335,9 +335,59 @@
         {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true},
       "texture": "preview-images/finish line.png",
       "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAACACAYAAABqZmsaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFbSURBVHhe7ZqBCoMwDETt/v+fN6+rIiqiuUotvoMxha19JmmuQtNQ9B1VLi8ppXmIkFJ04kkuwKd8NxMAAADweoBECloCZBPpNwKjC2aV27A0gGXHR26+B7i2/1sBzohlCAAAAFgAbhOSSIEFUMEMO6+BGhGo8nquIaIwVYrQiYQN4NaBDeDWQZUUOAIAAAAAAGBjx2Nv3zT39W+Wcr1g+e+oreUxjiCPZAME5531mCL0HsMQy1AAzcIvkQIAAADg47pZVNpH5I98XBdXQdyNiKQ5OT8AAAAAvBtAPfDdERjbeNMTFNlE+k2BwieV27A0gGXHR26+B7i2/1sBzujdy1ACAIC+AdweIFkAFToxNdAeIGxGNQpQal6EnB/ofxW4xdh/BFzZAO5SJAUAAAAA5wdsgOC8sx5ThN5jGGIZCqBZ+CVSAAAAAvDszFTzCExP7zSjkB3/9x3D8AOELIDdn8heWwAAAABJRU5ErkJggg=="
+    },
+    {
+      "exportID": "04364473",
+      "name": "LevelConfig",
+      "limit": 1,
+      "size": {"x": 16, "y": 16},
+      "origin": {"x": 0, "y": 0},
+      "originAnchored": true,
+      "shape": {
+        "label": "Rectangle",
+        "points": [
+          {"x": -1, "y": -1},
+          {"x": 1, "y": -1},
+          {"x": -1, "y": 1},
+          {"x": 1, "y": -1},
+          {"x": -1, "y": 1},
+          {"x": 1, "y": 1}
+        ]
+      },
+      "color": "#2dff00ff",
+      "tileX": false,
+      "tileY": false,
+      "tileSize": {"x": 16, "y": 16},
+      "resizeableX": false,
+      "resizeableY": false,
+      "rotatable": false,
+      "rotationDegrees": 360,
+      "canFlipX": false,
+      "canFlipY": false,
+      "flipOnlyScales": false,
+      "canSetColor": false,
+      "hasNodes": false,
+      "hasUid": false,
+      "nodeLimit": 0,
+      "nodeDisplay": 0,
+      "nodeGhost": true,
+      "tags": [],
+      "values": [
+        {
+          "name": "mood",
+          "definition": "Enum",
+          "display": 1,
+          "choices": ["many_irreversible_traps", "many_reversible_traps", "few_traps"],
+          "defaults": 0
+        },
+        {"name": "slotMachineChance", "definition": "Float", "display": 2, "defaults": 0, "bounded": true, "min": 0, "max": 1},
+        {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
+      ],
+      "isRegion": false,
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true}
     }
   ],
   "tilesets": []

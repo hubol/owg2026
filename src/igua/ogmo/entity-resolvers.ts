@@ -2,6 +2,7 @@ import { Graphics } from "pixi.js";
 import { OgmoEntityResolverBase } from "../../assets/generated/levels/generated-ogmo-project-data";
 import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
 import { objFinishLine } from "../objects/obj-finish-line";
+import { objLevelConfig } from "../objects/obj-level-config";
 import { objSolidBlock, objSolidSlope } from "../objects/obj-terrain";
 import { objMarker } from "../objects/utils/obj-marker";
 
@@ -12,4 +13,5 @@ export const OgmoEntityResolvers = {
     "Region": () => new Graphics().beginFill(0x00ff00).drawRect(0, 0, 1, 1).invisible(),
     Fruit: objCollectibleFruitSpawner,
     FinishLine: objFinishLine,
+    LevelConfig: objLevelConfig,
 } satisfies OgmoEntityResolverBase;
