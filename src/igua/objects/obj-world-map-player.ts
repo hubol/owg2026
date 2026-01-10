@@ -2,6 +2,7 @@ import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { Key } from "../globals";
 import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
+import { mxnClampToLevel } from "../mixins/mxn-clamp-to-level";
 import { mxnInteracter } from "../mixins/mxn-interacter";
 import { objPlayerPuppet } from "./obj-player";
 
@@ -14,6 +15,7 @@ export function objWorldMapPlayer() {
     return container(puppetObj)
         .mixin(mxnInteracter)
         .mixin(mxnCameraSubject)
+        .mixin(mxnClampToLevel)
         .step(self => {
             input.at(0, 0);
 
