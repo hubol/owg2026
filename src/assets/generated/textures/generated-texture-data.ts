@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 34 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 44 }];
 
 interface TxData {
   id: string;
@@ -28,18 +28,28 @@ function txs<T>(tx: (data: TxData) => T) {
     },
     Fruit: tx({ id: "Fruit", atlas: 0, x: 309, y: 107, width: 308, height: 48 }),
     Items: {
-      BallRed: tx({ id: "Items.BallRed", atlas: 0, x: 35, y: 392, width: 28, height: 26 }),
-      Banaan: tx({ id: "Items.Banaan", atlas: 0, x: 583, y: 182, width: 30, height: 36 }),
+      BallRed: tx({ id: "Items.BallRed", atlas: 0, x: 914, y: 205, width: 28, height: 26 }),
+      Banaan: tx({ id: "Items.Banaan", atlas: 0, x: 583, y: 233, width: 30, height: 36 }),
       BlindProphet: tx({ id: "Items.BlindProphet", atlas: 0, x: 83, y: 316, width: 66, height: 50 }),
       BogusSculpture: tx({ id: "Items.BogusSculpture", atlas: 0, x: 1994, y: 57, width: 44, height: 50 }),
       BorgusSculpture: tx({ id: "Items.BorgusSculpture", atlas: 0, x: 1994, y: 0, width: 50, height: 56 }),
       DassmannSculpture: tx({ id: "Items.DassmannSculpture", atlas: 0, x: 0, y: 335, width: 66, height: 56 }),
+      Digit0: tx({ id: "Items.Digit0", atlas: 0, x: 1994, y: 108, width: 36, height: 50 }),
+      Digit1: tx({ id: "Items.Digit1", atlas: 0, x: 583, y: 182, width: 18, height: 50 }),
+      Digit2: tx({ id: "Items.Digit2", atlas: 0, x: 150, y: 341, width: 38, height: 50 }),
+      Digit3: tx({ id: "Items.Digit3", atlas: 0, x: 67, y: 367, width: 38, height: 50 }),
+      Digit4: tx({ id: "Items.Digit4", atlas: 0, x: 0, y: 392, width: 44, height: 50 }),
+      Digit5: tx({ id: "Items.Digit5", atlas: 0, x: 106, y: 367, width: 38, height: 50 }),
+      Digit6: tx({ id: "Items.Digit6", atlas: 0, x: 189, y: 349, width: 38, height: 50 }),
+      Digit7: tx({ id: "Items.Digit7", atlas: 0, x: 145, y: 392, width: 38, height: 50 }),
+      Digit8: tx({ id: "Items.Digit8", atlas: 0, x: 228, y: 349, width: 36, height: 50 }),
+      Digit9: tx({ id: "Items.Digit9", atlas: 0, x: 45, y: 418, width: 36, height: 50 }),
       FireManHotDog: tx({ id: "Items.FireManHotDog", atlas: 0, x: 398, y: 263, width: 76, height: 44 }),
-      Hemmaball: tx({ id: "Items.Hemmaball", atlas: 0, x: 583, y: 219, width: 34, height: 32 }),
-      Onefifteen: tx({ id: "Items.Onefifteen", atlas: 0, x: 0, y: 392, width: 34, height: 34 }),
+      Hemmaball: tx({ id: "Items.Hemmaball", atlas: 0, x: 914, y: 172, width: 34, height: 32 }),
+      Onefifteen: tx({ id: "Items.Onefifteen", atlas: 0, x: 949, y: 172, width: 34, height: 34 }),
       SulphurSculpture: tx({ id: "Items.SulphurSculpture", atlas: 0, x: 309, y: 263, width: 88, height: 54 }),
-      Untitled1: tx({ id: "Items.Untitled1", atlas: 0, x: 67, y: 367, width: 38, height: 34 }),
-      Untitled2: tx({ id: "Items.Untitled2", atlas: 0, x: 106, y: 367, width: 38, height: 34 }),
+      Untitled1: tx({ id: "Items.Untitled1", atlas: 0, x: 0, y: 443, width: 38, height: 34 }),
+      Untitled2: tx({ id: "Items.Untitled2", atlas: 0, x: 875, y: 172, width: 38, height: 34 }),
     },
     Oddwarg: {
       Player: tx({ id: "Oddwarg.Player", atlas: 0, x: 0, y: 0, width: 1568, height: 106 }),
@@ -47,14 +57,14 @@ function txs<T>(tx: (data: TxData) => T) {
     Pipe: tx({ id: "Pipe", atlas: 0, x: 0, y: 316, width: 82, height: 18 }),
     Shapes: {
       Ellipse64px24px: tx({ id: "Shapes.Ellipse64px24px", atlas: 0, x: 150, y: 316, width: 64, height: 24 }),
-      HalfEllipse48px48px: tx({ id: "Shapes.HalfEllipse48px48px", atlas: 0, x: 1994, y: 108, width: 48, height: 48 }),
-      Square16px: tx({ id: "Shapes.Square16px", atlas: 0, x: 197, y: 341, width: 16, height: 16 }),
+      HalfEllipse48px48px: tx({ id: "Shapes.HalfEllipse48px48px", atlas: 0, x: 82, y: 418, width: 48, height: 48 }),
+      Square16px: tx({ id: "Shapes.Square16px", atlas: 0, x: 2031, y: 108, width: 16, height: 16 }),
     },
     World: {
       Brush164px64px: tx({ id: "World.Brush164px64px", atlas: 0, x: 875, y: 107, width: 164, height: 64 }),
       House: tx({ id: "World.House", atlas: 0, x: 1362, y: 107, width: 160, height: 96 }),
       OverworldForest: tx({ id: "World.OverworldForest", atlas: 0, x: 309, y: 156, width: 170, height: 106 }),
-      Pedestal: tx({ id: "World.Pedestal", atlas: 0, x: 150, y: 341, width: 46, height: 46 }),
+      Pedestal: tx({ id: "World.Pedestal", atlas: 0, x: 1040, y: 142, width: 46, height: 46 }),
       Speckles64px32px: tx({ id: "World.Speckles64px32px", atlas: 0, x: 215, y: 316, width: 64, height: 32 }),
       SquiggleArch102px90px: tx({ id: "World.SquiggleArch102px90px", atlas: 0, x: 480, y: 207, width: 102, height: 90 }),
       SquiggleLine20px56px: tx({ id: "World.SquiggleLine20px56px", atlas: 0, x: 280, y: 316, width: 20, height: 56 }),
