@@ -13,7 +13,7 @@ export function objWorldMapPlayer() {
     const speed = vnew();
 
     return container(puppetObj)
-        .mixin(mxnInteracter)
+        .mixin(mxnInteracter, [0, -64])
         .mixin(mxnCameraSubject)
         .mixin(mxnClampToLevel)
         .step(self => {

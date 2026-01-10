@@ -152,6 +152,18 @@ export const Lvl = {
       WorldSquiggleArch102px90px_12: d(Tx.World.SquiggleArch102px90px, { x: 1271, y: 47, scaleX: -1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x9663c6 }, "FrontDecals"),
     };
   },
+  Gallery: () => {
+    applyLevel({ width: 1384, height: 280, backgroundTint: 0x7e305a });
+    return {
+      ExitDoor: d(Tx.Shapes.HalfEllipse48px48px, { x: 128, y: 112, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x000000 }, "BackDecals"),
+      Block: e(r["Block"], { x: 0, y: 0, width: 32, height: 280, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Block_1: e(r["Block"], { x: 1352, y: 0, width: 32, height: 280, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Block_2: e(r["Block"], { x: 32, y: 0, width: 1320, height: 32, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Block_3: e(r["Block"], { x: 32, y: 248, width: 1320, height: 32, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Oddwarg: e(r["Oddwarg"], { x: 248, y: 136, values: { name: "" } }, "Entities"),
+      Pipe: e(r["Pipe"], { x: 96, y: 136, width: 1192, values: { name: "", depth: 0 } }, "Entities"),
+    };
+  },
   Map: () => {
     applyLevel({ width: 872, height: 776, backgroundTint: 0x408000 });
     return {
@@ -234,6 +246,7 @@ export const Lvl = {
 
 export namespace LvlType {
   export type Forest = ReturnType<(typeof Lvl)["Forest"]>;
+  export type Gallery = ReturnType<(typeof Lvl)["Gallery"]>;
   export type Map = ReturnType<(typeof Lvl)["Map"]>;
   export type Placeholder = ReturnType<(typeof Lvl)["Placeholder"]>;
   export type Test = ReturnType<(typeof Lvl)["Test"]>;

@@ -1,0 +1,153 @@
+{
+  "ogmoVersion": "3.4.0-hubol",
+  "width": 1384,
+  "height": 280,
+  "offsetX": 0,
+  "offsetY": 0,
+  "backgroundColor": "#7e305a",
+  "values": {"Terrain Color": "#a8b6d0"},
+  "layers": [
+    {
+      "name": "MarkerEntities",
+      "_eid": "73166939",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 173,
+      "gridCellsY": 35,
+      "entities": []
+    },
+    {
+      "name": "RegionEntities",
+      "_eid": "01831167",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 173,
+      "gridCellsY": 35,
+      "entities": []
+    },
+    {
+      "name": "FrontDecals",
+      "_eid": "17577176",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 173,
+      "gridCellsY": 35,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "Entities",
+      "_eid": "93086020",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 173,
+      "gridCellsY": 35,
+      "entities": [
+        {
+          "name": "Block",
+          "id": 0,
+          "_eid": "93117141",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 280,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#a8b6d0",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 1,
+          "_eid": "93117141",
+          "x": 1352,
+          "y": 0,
+          "width": 32,
+          "height": 280,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#a8b6d0",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 2,
+          "_eid": "93117141",
+          "x": 32,
+          "y": 0,
+          "width": 1320,
+          "height": 32,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#a8b6d0",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 3,
+          "_eid": "93117141",
+          "x": 32,
+          "y": 248,
+          "width": 1320,
+          "height": 32,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#a8b6d0",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Oddwarg",
+          "id": 4,
+          "_eid": "04404938",
+          "x": 248,
+          "y": 136,
+          "originX": 57,
+          "originY": 98,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Pipe",
+          "id": 5,
+          "_eid": "95769929",
+          "x": 96,
+          "y": 136,
+          "width": 1192,
+          "values": {"name": "", "depth": 0}
+        }
+      ]
+    },
+    {
+      "name": "BackDecals",
+      "_eid": "64691217",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 173,
+      "gridCellsY": 35,
+      "decals": [
+        {
+          "x": 128,
+          "y": 112,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#000000",
+          "texture": "shapes/half ellipse48px48px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "ExitDoor"}
+        }
+      ],
+      "folder": "../textures"
+    }
+  ]
+}
