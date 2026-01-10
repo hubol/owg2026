@@ -209,6 +209,41 @@ export const Lvl = {
       Pipe: e(r["Pipe"], { x: 96, y: 136, width: 1192, values: { name: "", depth: 0 } }, "Entities"),
     };
   },
+  Hole: () => {
+    applyLevel({ width: 2040, height: 1288, backgroundTint: 0x408000 });
+    return {
+      Block: e(r["Block"], { x: 0, y: 632, width: 504, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope: e(r["Slope"], { x: 360, y: 560, width: 144, height: 72, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_1: e(r["Block"], { x: 504, y: 560, width: 192, height: 176, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope_1: e(r["Slope"], { x: 696, y: 560, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope_2: e(r["Slope"], { x: 984, y: 736, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope_3: e(r["Slope"], { x: 1272, y: 912, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Fruit: e(r["Fruit"], { x: 304, y: 584, values: { name: "" } }, "Entities"),
+      Fruit_1: e(r["Fruit"], { x: 448, y: 504, values: { name: "" } }, "Entities"),
+      Fruit_2: e(r["Fruit"], { x: 640, y: 488, values: { name: "" } }, "Entities"),
+      Fruit_3: e(r["Fruit"], { x: 808, y: 576, values: { name: "" } }, "Entities"),
+      Fruit_4: e(r["Fruit"], { x: 952, y: 669, values: { name: "" } }, "Entities"),
+      Fruit_5: e(r["Fruit"], { x: 1088, y: 704, values: { name: "" } }, "Entities"),
+      Block_2: e(r["Block"], { x: 0, y: 368, width: 120, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_3: e(r["Block"], { x: 248, y: 472, width: 120, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      FinishLine: e(r["FinishLine"], { x: 1416, y: 880, values: { name: "" } }, "Entities"),
+      LevelConfig: e(r["LevelConfig"], { x: 152, y: 240, values: { mood: "many_irreversible_traps", slotMachineChance: 0.25, name: "", multiplyMin: 2, multiplyMax: 3, multiplyFruitChance: 0.6 } }, "Entities"),
+      Oddwarg: e(r["Oddwarg"], { x: 112, y: 632, values: { name: "" } }, "Entities"),
+      FruitDirectory: e(r["FruitDirectory"], { x: 24, y: 352, values: { name: "" } }, "Entities"),
+      Block_4: e(r["Block"], { x: 304, y: 112, width: 1280, height: 128, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_5: e(r["Block"], { x: 128, y: 112, width: 176, height: 56, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_6: e(r["Block"], { x: 0, y: 0, width: 128, height: 16, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_7: e(r["Block"], { x: 0, y: 120, width: 16, height: 512, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_8: e(r["Block"], { x: 712, y: 240, width: 968, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_9: e(r["Block"], { x: 1024, y: 344, width: 872, height: 88, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_10: e(r["Block"], { x: 1232, y: 432, width: 712, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_11: e(r["Block"], { x: 1344, y: 504, width: 704, height: 80, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_12: e(r["Block"], { x: 0, y: 16, width: 16, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_13: e(r["Block"], { x: 112, y: 0, width: 1488, height: 112, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_14: e(r["Block"], { x: 1544, y: -32, width: 616, height: 544, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_15: e(r["Block"], { x: 1560, y: 1088, width: 496, height: 216, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+    };
+  },
   Map: () => {
     applyLevel({ width: 872, height: 776, backgroundTint: 0x408000 });
     return {
@@ -252,47 +287,12 @@ export const Lvl = {
       Marker_3: e(r["Marker"], { x: 272, y: 64, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
     };
   },
-  Test: () => {
-    applyLevel({ width: 2040, height: 1288, backgroundTint: 0x408000 });
-    return {
-      Block: e(r["Block"], { x: 0, y: 632, width: 504, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Slope: e(r["Slope"], { x: 360, y: 560, width: 144, height: 72, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_1: e(r["Block"], { x: 504, y: 560, width: 192, height: 176, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Slope_1: e(r["Slope"], { x: 696, y: 560, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Slope_2: e(r["Slope"], { x: 984, y: 736, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Slope_3: e(r["Slope"], { x: 1272, y: 912, width: 288, height: 176, flippedX: true, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Fruit: e(r["Fruit"], { x: 304, y: 584, values: { name: "" } }, "Entities"),
-      Fruit_1: e(r["Fruit"], { x: 448, y: 504, values: { name: "" } }, "Entities"),
-      Fruit_2: e(r["Fruit"], { x: 640, y: 488, values: { name: "" } }, "Entities"),
-      Fruit_3: e(r["Fruit"], { x: 808, y: 576, values: { name: "" } }, "Entities"),
-      Fruit_4: e(r["Fruit"], { x: 952, y: 669, values: { name: "" } }, "Entities"),
-      Fruit_5: e(r["Fruit"], { x: 1088, y: 704, values: { name: "" } }, "Entities"),
-      Block_2: e(r["Block"], { x: 0, y: 368, width: 120, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_3: e(r["Block"], { x: 248, y: 472, width: 120, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      FinishLine: e(r["FinishLine"], { x: 1416, y: 880, values: { name: "" } }, "Entities"),
-      LevelConfig: e(r["LevelConfig"], { x: 152, y: 240, values: { mood: "many_irreversible_traps", slotMachineChance: 0.25, name: "", multiplyMin: 2, multiplyMax: 3, multiplyFruitChance: 0.6 } }, "Entities"),
-      Oddwarg: e(r["Oddwarg"], { x: 112, y: 632, values: { name: "" } }, "Entities"),
-      FruitDirectory: e(r["FruitDirectory"], { x: 24, y: 352, values: { name: "" } }, "Entities"),
-      Block_4: e(r["Block"], { x: 304, y: 112, width: 1280, height: 128, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_5: e(r["Block"], { x: 128, y: 112, width: 176, height: 56, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_6: e(r["Block"], { x: 0, y: 0, width: 128, height: 16, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_7: e(r["Block"], { x: 0, y: 120, width: 16, height: 512, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_8: e(r["Block"], { x: 712, y: 240, width: 968, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_9: e(r["Block"], { x: 1024, y: 344, width: 872, height: 88, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_10: e(r["Block"], { x: 1232, y: 432, width: 712, height: 72, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_11: e(r["Block"], { x: 1344, y: 504, width: 704, height: 80, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_12: e(r["Block"], { x: 0, y: 16, width: 16, height: 104, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_13: e(r["Block"], { x: 112, y: 0, width: 1488, height: 112, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_14: e(r["Block"], { x: 1544, y: -32, width: 616, height: 544, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_15: e(r["Block"], { x: 1560, y: 1088, width: 496, height: 216, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-    };
-  },
 };
 
 export namespace LvlType {
   export type Forest = ReturnType<(typeof Lvl)["Forest"]>;
   export type Gallery = ReturnType<(typeof Lvl)["Gallery"]>;
+  export type Hole = ReturnType<(typeof Lvl)["Hole"]>;
   export type Map = ReturnType<(typeof Lvl)["Map"]>;
   export type Placeholder = ReturnType<(typeof Lvl)["Placeholder"]>;
-  export type Test = ReturnType<(typeof Lvl)["Test"]>;
 }

@@ -1,5 +1,5 @@
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 
-export function scnTest() {
-    const lvl = Lvl.Test();
+export function scnHole() {
+    const lvl = Lvl.Hole();
 }

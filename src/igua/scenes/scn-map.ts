@@ -11,7 +11,7 @@ import { objWorldMapPlayer } from "../objects/obj-world-map-player";
 import { Progress } from "../systems/progress";
 import { scnForest } from "./scn-forest";
 import { scnGallery } from "./scn-gallery";
-import { scnTest } from "./scn-test";
+import { scnHole } from "./scn-hole";
 
 export function scnMap() {
     const lvl = Lvl.Map();
@@ -22,7 +22,7 @@ export function scnMap() {
 
     {
         lvl.Hole0
-            .mixin(mxnGateway, "Hole World", scnTest);
+            .mixin(mxnGateway, "Hole World", scnHole);
     }
 
     {
