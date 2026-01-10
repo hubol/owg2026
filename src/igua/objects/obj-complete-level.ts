@@ -1,16 +1,13 @@
-import { Container, Graphics, Sprite } from "pixi.js";
+import { Graphics } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Sfx } from "../../assets/sounds";
-import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
-import { Sound } from "../../lib/game-engine/audio/sound";
 import { Coro } from "../../lib/game-engine/routines/coro";
-import { interpr, interpvr } from "../../lib/game-engine/routines/interp";
+import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { approachLinear } from "../../lib/math/number";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
-import { distance, vequals } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
@@ -18,6 +15,7 @@ import { layers, scene, sceneStack } from "../globals";
 import { scnMap } from "../scenes/scn-map";
 import { DataItem, Progress } from "../systems/progress";
 import { FruitAttributes, objFruit } from "./obj-fruit";
+import { objHubol } from "./obj-hubol";
 import { getLevelConfig } from "./obj-level-config";
 import { ObjPlayer } from "./obj-player";
 
@@ -171,72 +169,4 @@ function objGameOutcomes() {
         gamesObj,
     )
         .merge({ objGameOutcomes: api });
-}
-
-function objGameOutcome(outcome: Outcome) {
-    return objText.XLargeIrregular(
-        outcome === "win" ? "Congratulations! You won." : "Game over. Play again.",
-        {
-            tint: 0x808080,
-        },
-    );
-}
-
-const [txHubolBody0, txHubolBody1, txHubolFace0, txHubolFace1] = Tx.Characters.Hubol.split({ count: 4 });
-
-function objHubol() {
-    let pedometer = 0;
-    const bodyObj = Sprite.from(txHubolBody0);
-    const faceObj = Sprite.from(txHubolFace0);
-
-    const rootObj = container(
-        bodyObj,
-        faceObj,
-    );
-
-    const api = {
-        *speak(sound: Sound) {
-            faceObj.texture = txHubolFace1;
-            const instance = faceObj.playInstance(sound);
-            yield () => instance.ended;
-            faceObj.texture = txHubolFace0;
-        },
-    };
-
-    return container(rootObj)
-        .merge({ objHubol: api })
-        .pivoted(50, 114)
-        .coro(function* (self) {
-            const previous = self.vcpy();
-            self.step(() => {
-                if (vequals(self, previous)) {
-                    pedometer = 0;
-                }
-                else {
-                    pedometer += distance(self, previous);
-                    const dx = self.x - previous.x;
-                    if (dx !== 0) {
-                        self.scale.x = Math.sign(-dx);
-                    }
-                    previous.at(self);
-                }
-
-                bodyObj.texture = (pedometer === 0 || pedometer % 50 > 25)
-                    ? txHubolBody0
-                    : txHubolBody1;
-
-                rootObj.pivot.y = bodyObj.texture === txHubolBody1 ? 1 : 0;
-            });
-        })
-        .coro(function* () {
-            while (true) {
-                yield sleep(333);
-                if (faceObj.texture === txHubolFace1) {
-                    faceObj.pivot.y = faceObj.pivot.y === 1 ? 0 : 1;
-                }
-                else {
-                    faceObj.pivot.y = 0;
-                }
-            }
-        });
 }
