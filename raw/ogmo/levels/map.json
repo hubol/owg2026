@@ -123,6 +123,18 @@
           "values": {"name": ""}
         },
         {
+          "x": 328,
+          "y": 264,
+          "scaleX": 1.1,
+          "scaleY": 2.9,
+          "rotation": 0,
+          "tint": "#7ea66c",
+          "texture": "shapes/square16px.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""}
+        },
+        {
           "x": 640,
           "y": 272,
           "scaleX": 15,
@@ -145,6 +157,54 @@
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": "Hole0"}
+        },
+        {
+          "x": 296,
+          "y": 320,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#a7c19b",
+          "texture": "world/house.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 260,
+          "y": 322,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#71b0cb",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 332,
+          "y": 322,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#71b0cb",
+          "texture": "shapes/square16px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 295,
+          "y": 344,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#172a0e",
+          "texture": "shapes/half ellipse48px48px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "MyHouseDoor"}
         }
       ],
       "folder": "../textures"

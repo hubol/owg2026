@@ -34,13 +34,13 @@ export function objWorldMapPlayer() {
                 puppetObj.objPlayerPuppet.facingPolar.moveTowards(input, 0.2);
             }
 
-            speed.moveTowards(input.isZero ? input : input.normalize().scale(2), 0.3);
+            speed.moveTowards(input.isZero ? input : input.normalize().scale(4), 0.2);
 
             if (speed.isZero) {
                 puppetObj.objPlayerPuppet.pedometer = 0;
             }
             else {
-                puppetObj.objPlayerPuppet.pedometer += speed.vlength / 30;
+                puppetObj.objPlayerPuppet.pedometer += speed.vlength / 60;
             }
 
             self.add(speed);

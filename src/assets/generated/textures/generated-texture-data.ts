@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 13 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 15 }];
 
 interface TxData {
   id: string;
@@ -32,7 +32,11 @@ function txs<T>(tx: (data: TxData) => T) {
     },
     Shapes: {
       Ellipse64px24px: tx({ id: "Shapes.Ellipse64px24px", atlas: 0, x: 470, y: 207, width: 64, height: 24 }),
+      HalfEllipse48px48px: tx({ id: "Shapes.HalfEllipse48px48px", atlas: 0, x: 535, y: 207, width: 48, height: 48 }),
       Square16px: tx({ id: "Shapes.Square16px", atlas: 0, x: 599, y: 156, width: 16, height: 16 }),
+    },
+    World: {
+      House: tx({ id: "World.House", atlas: 0, x: 309, y: 226, width: 160, height: 96 }),
     },
   };
 }

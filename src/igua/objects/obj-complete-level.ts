@@ -1,6 +1,7 @@
 import { Container, Sprite } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Tx } from "../../assets/textures";
+import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
@@ -10,8 +11,11 @@ import { distance, vequals } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
-import { layers, scene } from "../globals";
+import { layers, scene, sceneStack } from "../globals";
+import { scnMap } from "../scenes/scn-map";
+import { DataItem, Progress } from "../systems/progress";
 import { FruitAttributes, objFruit } from "./obj-fruit";
+import { getLevelConfig } from "./obj-level-config";
 import { ObjPlayer } from "./obj-player";
 
 export function objCompleteLevel(playerObj: ObjPlayer) {
@@ -60,8 +64,10 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             const gameOutcomesObj = objGameOutcomes().show(layers.overlay.localObj);
 
             for (let i = 0; i < attributes.value; i++) {
-                // TODO figure out awesome rate
-                const outcome = Rng.choose("win", "lose");
+                const outcome = Rng.float() < getLevelConfig().slotMachineChance ? "win" : "lose";
+                if (outcome === "win") {
+                    Progress.items.push(Rng.item(DataItem.ids));
+                }
                 // TODO sfx stuff
                 gameOutcomesObj.objGameOutcomes.push(outcome);
                 yield sleep(Math.max(50, 500 - i * 33));
@@ -72,6 +78,9 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             gameOutcomesObj.destroy();
 
             yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
+            yield sleep(500);
+
+            throw new EscapeTickerAndExecute(() => sceneStack.replace(scnMap, { useGameplay: false }));
         });
 }
 
