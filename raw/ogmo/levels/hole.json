@@ -38,7 +38,20 @@
       "gridCellHeight": 8,
       "gridCellsX": 255,
       "gridCellsY": 161,
-      "decals": [],
+      "decals": [
+        {
+          "x": 308,
+          "y": 268,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world/holy light.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        }
+      ],
       "folder": "../textures"
     },
     {
@@ -617,7 +630,20 @@
       "gridCellHeight": 8,
       "gridCellsX": 255,
       "gridCellsY": 161,
-      "decals": [],
+      "decals": [
+        {
+          "x": 306,
+          "y": 427,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#3b330b",
+          "texture": "world/secret.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        }
+      ],
       "folder": "../textures"
     }
   ]

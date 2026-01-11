@@ -1,5 +1,6 @@
 import { Instances } from "../../lib/game-engine/instances";
 import { Logger } from "../../lib/game-engine/logger";
+import { SceneLocal } from "../../lib/game-engine/scene-local";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { range } from "../../lib/range";
@@ -8,6 +9,9 @@ import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spa
 import { FruitAttributes } from "../objects/obj-fruit";
 import { objFruitDirectory, objFruitDirectoryPlaceholder } from "../objects/obj-fruit-directory";
 import { objLevelConfig } from "../objects/obj-level-config";
+
+// The way information is shared is becoming spaghetti
+export const LocalFruits = new SceneLocal(() => ({ bestPossible: 0 }), "LocalFruits");
 
 export function spawnCollectibleFruits(config: objLevelConfig.Type) {
     const spawnerObjs = Instances(objCollectibleFruitSpawner);
@@ -24,6 +28,52 @@ export function spawnCollectibleFruits(config: objLevelConfig.Type) {
     }
 
     Instances(objFruitDirectoryPlaceholder).forEach(obj => objFruitDirectory(variants).at(obj).show());
+    LocalFruits.value.bestPossible = computeBestPossibleFruitValue(variants);
+}
+
+function computeBestPossibleFruitValue(variants: Array<FruitVariant>) {
+    const usedSet = new WeakSet<FruitVariant>();
+    let currentFruitAttributes: FruitAttributes.Model.Constant = { ...FruitAttributes.create(), value: 0 };
+
+    function use(variant: FruitVariant) {
+        if (usedSet.has(variant)) {
+            Logger.logAssertError("computeBestPossibleFruitValue", new Error("Trying to use already used fruit"), {
+                variant,
+            });
+            return;
+        }
+
+        for (let i = 0; i < variant.count; i++) {
+            currentFruitAttributes = FruitAttributes.createHybrid(currentFruitAttributes, variant.attributes);
+        }
+        usedSet.add(variant);
+    }
+
+    const negativeMultipliers = variants
+        .filter(x => x.attributes.operation === "multiply" && x.attributes.value < 0)
+        .flatMap(x => range(x.count).map(() => x.attributes.value))
+        .sort((a, b) => b - a);
+
+    const hasSubtractFruit = variants.some(x => x.attributes.operation === "subtract");
+
+    if (hasSubtractFruit && negativeMultipliers.length > 0) {
+        variants.filter(x => x.attributes.operation === "multiply" && x.attributes.value === 0).forEach(use);
+    }
+
+    variants.filter(x => x.attributes.operation === "subtract").forEach(use);
+
+    if (negativeMultipliers.length === 0) {
+        variants.filter(x => x.attributes.operation === "multiply" && x.attributes.value === 0).forEach(use);
+    }
+    else {
+        const start = (negativeMultipliers.length + 1) % 2;
+        negativeMultipliers.slice(start).forEach(x => currentFruitAttributes.value *= x);
+    }
+
+    variants.filter(x => x.attributes.operation === "add").forEach(use);
+    variants.filter(x => x.attributes.operation === "multiply" && x.attributes.value > 0).forEach(use);
+
+    return currentFruitAttributes.value;
 }
 
 export interface FruitVariant {

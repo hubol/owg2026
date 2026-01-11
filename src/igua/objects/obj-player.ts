@@ -134,6 +134,7 @@ export function objPlayer() {
             yield holdf(() => api.hasControl && self.y >= scene.level.height && !isOnScreen(self), 30);
             throw new EscapeTickerAndExecute(() => sceneStack.replace(scnMap, { useGameplay: false }));
         })
+        .track(objPlayer)
         .zIndexed(ZIndex.PlayerEntities);
 }
 
