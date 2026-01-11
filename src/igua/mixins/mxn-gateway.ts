@@ -1,4 +1,5 @@
 import { DisplayObject, Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { sleepf } from "../../lib/game-engine/routines/sleep";
@@ -16,6 +17,7 @@ export function mxnGateway(obj: DisplayObject, title: string, sceneFn: () => voi
         .mixin(mxnInteractive, isClosed ? `${title}\nClosed` : title)
         .handles("interactive:interact", () => {
             if (isClosed) {
+                Sfx.Fail.play();
                 disabledObj?.coro(function* (self) {
                     self.scale.at(1.2, 1.2);
                     yield sleepf(10);

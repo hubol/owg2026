@@ -1,4 +1,5 @@
 import { Graphics, Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { Instances } from "../../lib/game-engine/instances";
@@ -6,7 +7,9 @@ import { isOnScreen } from "../../lib/game-engine/logic/is-on-screen";
 import { holdf } from "../../lib/game-engine/routines/hold";
 import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { onMutate, onProviderMutate } from "../../lib/game-engine/routines/on-mutate";
+import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
 import { approachLinear, nlerp } from "../../lib/math/number";
+import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
 import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
@@ -59,9 +62,12 @@ export function objPlayer() {
         .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
         .mixin(mxnPhysics, { debug: false, gravity: 0.3, physicsRadius: 20 })
         .mixin(mxnCameraSubject)
-        .handles("moved", (self) => {
+        .handles("moved", (self, event) => {
             self.x = Math.max(0, Math.min(scene.level.width, self.x));
             self.y = Math.max(0, self.y);
+            if (event.hitGround && !event.previousOnGround) {
+                self.play(Sfx.Character.Land.rate(0.9, 1.1));
+            }
         })
         .step(self => {
             let dx = 0;
@@ -108,6 +114,8 @@ export function objPlayer() {
             {
                 const collided = self.collidesOne(Instances(objCollectibleFruit));
                 if (collided) {
+                    self.play(Rng.choose(Sfx.CollectFruit0, Sfx.CollectFruit1).rate(0.95, 1.05));
+
                     const fruitAttributes = collided.objFruit.attributes;
 
                     self.objPlayerPuppet.heldFruitAppearance = self.objPlayerPuppet.heldFruitAppearance
@@ -133,11 +141,20 @@ export function objPlayer() {
 export type ObjPlayer = ReturnType<typeof objPlayer>;
 
 export function objPlayerPuppet() {
+    let heldFruitAttributes = Null<FruitAttributes.Model>();
+    let heldFruitWritesCount = 0;
+
     const api = {
         airborneDirection: 0,
         facingPolar: vnew(1, 0),
         pedometer: 0,
-        heldFruitAppearance: Null<FruitAttributes.Model>(),
+        get heldFruitAppearance() {
+            return heldFruitAttributes;
+        },
+        set heldFruitAppearance(value) {
+            heldFruitAttributes = value;
+            heldFruitWritesCount++;
+        },
     };
 
     const mouthObj = Sprite.from(txMouth0);
@@ -149,11 +166,15 @@ export function objPlayerPuppet() {
     const feetObj = Sprite.from(txFeet0).pivoted(55, 0).at(55, 0);
     const heldObj = container()
         .coro(function* (self) {
+            let appliedHeldFruitWritesCount = -1;
             while (true) {
-                yield onProviderMutate(() => api.heldFruitAppearance);
+                yield () => appliedHeldFruitWritesCount !== heldFruitWritesCount;
                 for (const child of self.children) {
                     yield interpvr(child).translate(0, -128).over(250);
                 }
+
+                appliedHeldFruitWritesCount = heldFruitWritesCount;
+
                 self.removeAllChildren();
                 if (api.heldFruitAppearance) {
                     const fruitObj = objFruit(api.heldFruitAppearance)
@@ -182,7 +203,7 @@ export function objPlayerPuppet() {
     return container(rootObj)
         .pivoted(55, 80)
         .merge({ objPlayerPuppet: api })
-        .step(() => {
+        .step((self) => {
             {
                 let { x, y } = api.facingPolar;
                 x = (x + 1) / 2;
@@ -204,10 +225,18 @@ export function objPlayerPuppet() {
                     rootObj.pivot.y = 0;
                 }
                 else {
+                    const previousFeetTexture = feetObj.texture;
+
                     const unit = api.pedometer % 1;
                     armsObj.texture = unit < 0.5 ? txArms1 : txArms2;
                     feetObj.texture = unit < 0.5 ? txFeet2 : txFeet1;
                     rootObj.pivot.y = Math.abs(unit - 0.25) < 0.2 ? 3 : 0;
+
+                    if (previousFeetTexture !== feetObj.texture) {
+                        self.play(
+                            (feetObj.texture === txFeet1 ? Sfx.Character.Step0 : Sfx.Character.Step1).rate(0.95, 1.05),
+                        );
+                    }
                 }
 
                 armsObj.scale.x = tailObj.scale.x;

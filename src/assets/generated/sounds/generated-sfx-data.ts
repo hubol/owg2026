@@ -3,6 +3,11 @@
 async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
   const sounds = await Promise.all(
     [
+      "character/land.ogg",
+      "character/step0.ogg",
+      "character/step1.ogg",
+      "collect fruit 0.ogg",
+      "collect fruit 1.ogg",
       "dialog/hubol/complete/nonzero0.ogg",
       "dialog/hubol/complete/nonzero1.ogg",
       "dialog/hubol/complete/noprizes.ogg",
@@ -16,32 +21,43 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
       "dialog/hubol/map/misc3.ogg",
       "dialog/hubol/map/misc4.ogg",
       "dialog/hubol/map/misc5.ogg",
+      "fail.ogg",
+      "gamble.ogg",
       "placeholder.ogg",
     ].map(sfx),
   );
   return {
+    Character: {
+      Land: sounds[0],
+      Step0: sounds[1],
+      Step1: sounds[2],
+    },
+    CollectFruit0: sounds[3],
+    CollectFruit1: sounds[4],
     Dialog: {
       Hubol: {
         Complete: {
-          Nonzero0: sounds[0],
-          Nonzero1: sounds[1],
-          Noprizes: sounds[2],
-          Null: sounds[3],
-          Prizes0: sounds[4],
-          Prizes1: sounds[5],
-          Zero: sounds[6],
+          Nonzero0: sounds[5],
+          Nonzero1: sounds[6],
+          Noprizes: sounds[7],
+          Null: sounds[8],
+          Prizes0: sounds[9],
+          Prizes1: sounds[10],
+          Zero: sounds[11],
         },
         Map: {
-          Misc0: sounds[7],
-          Misc1: sounds[8],
-          Misc2: sounds[9],
-          Misc3: sounds[10],
-          Misc4: sounds[11],
-          Misc5: sounds[12],
+          Misc0: sounds[12],
+          Misc1: sounds[13],
+          Misc2: sounds[14],
+          Misc3: sounds[15],
+          Misc4: sounds[16],
+          Misc5: sounds[17],
         },
       },
     },
-    Placeholder: sounds[13],
+    Fail: sounds[18],
+    Gamble: sounds[19],
+    Placeholder: sounds[20],
   };
 }
 

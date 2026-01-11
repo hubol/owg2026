@@ -1,4 +1,5 @@
 import { Graphics, Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { approachLinear } from "../../lib/math/number";
@@ -77,6 +78,7 @@ export function objHubolGambling() {
 
                 hubolArmObj.texture = txHubolArm1;
                 yield sleep(100);
+                Sfx.Gamble.rate(0.95, 1.05).play();
                 hubolArmObj.texture = txHubolArm0;
                 yield sleep(100);
                 const outcome = Rng.item(api.outcomes);

@@ -1,4 +1,5 @@
 import { Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { Sound, SoundInstance } from "../../lib/game-engine/audio/sound";
 import { sleep } from "../../lib/game-engine/routines/sleep";
@@ -51,9 +52,17 @@ export function objHubol() {
                     previous.at(self);
                 }
 
+                const previousBodyTexture = bodyObj.texture;
+
                 bodyObj.texture = (pedometer === 0 || pedometer % 50 > 25)
                     ? txHubolBody0
                     : txHubolBody1;
+
+                if (pedometer !== 0 && previousBodyTexture !== bodyObj.texture) {
+                    self.play(
+                        (bodyObj.texture === txHubolBody0 ? Sfx.Character.Step0 : Sfx.Character.Step1).rate(0.95, 1.05),
+                    );
+                }
 
                 rootObj.pivot.y = bodyObj.texture === txHubolBody1 ? 1 : 0;
             });
