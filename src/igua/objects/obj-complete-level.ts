@@ -76,7 +76,7 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             for (let i = 0; i < attributes.value; i++) {
                 const outcome = Rng.float() < getLevelConfig().slotMachineChance ? "win" : "lose";
                 if (outcome === "win") {
-                    const itemId = DataItem.ids[Math.floor(Math.pow(Rng.float(), 5) * DataItem.ids.length)]
+                    const itemId = DataItem.ids[Math.floor(Math.pow(Rng.float(), 10) * DataItem.ids.length)]
                         ?? DataItem.ids[0];
                     Progress.items.push(itemId);
                     prizesCount += 1;
@@ -100,6 +100,8 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             );
             yield sleep(500);
 
+            Progress.disabledGates.clear();
+            Progress.disabledGates.add(scene.source.name);
             throw new EscapeTickerAndExecute(() => sceneStack.replace(scnMap, { useGameplay: false }));
         });
 }

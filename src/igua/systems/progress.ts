@@ -1,4 +1,5 @@
 import { Tx } from "../../assets/textures";
+import { scnForest } from "../scenes/scn-forest";
 
 export namespace DataItem {
     export const ids = Object.keys(Tx.Items) as Array<Id>;
@@ -13,5 +14,6 @@ export namespace DataItem {
 }
 
 export const Progress = {
+    disabledGates: new Set([scnForest.name]),
     items: new Array<DataItem.Id>(),
 };
