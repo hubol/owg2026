@@ -76,7 +76,9 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
             for (let i = 0; i < attributes.value; i++) {
                 const outcome = Rng.float() < getLevelConfig().slotMachineChance ? "win" : "lose";
                 if (outcome === "win") {
-                    Progress.items.push(Rng.item(DataItem.ids));
+                    const itemId = DataItem.ids[Math.floor(Math.pow(Rng.float(), 5) * DataItem.ids.length)]
+                        ?? DataItem.ids[0];
+                    Progress.items.push(itemId);
                     prizesCount += 1;
                 }
                 // TODO sfx stuff
