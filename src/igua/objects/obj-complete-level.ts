@@ -16,6 +16,7 @@ import { scnMap } from "../scenes/scn-map";
 import { DataItem, Progress } from "../systems/progress";
 import { FruitAttributes, objFruit } from "./obj-fruit";
 import { objHubol } from "./obj-hubol";
+import { objHubolGambling } from "./obj-hubol-gambling";
 import { getLevelConfig } from "./obj-level-config";
 import { ObjPlayer } from "./obj-player";
 
@@ -128,29 +129,15 @@ function objGameOutcomes() {
     let winsCount = 0;
     let gamesCount = 0;
 
-    const barObj = new Graphics();
-    const barFrontObj = new Graphics();
-
-    {
-        const width = 256;
-        const height = 32;
-
-        barObj
-            .beginFill(0xa00000)
-            .drawRect(0, 0, width, height);
-
-        barFrontObj
-            .beginFill(0x008000)
-            .drawRect(0, 0, width, height)
-            .scaled(0, 1)
-            .step(self => self.scale.x = approachLinear(self.scale.x, winsCount / gamesCount, 0.01));
-    }
-
     const winsObj = objText.XLargeIrregular("", { tint: 0x808080 }).at(200, 200);
     const gamesObj = objText.XLargeIrregular("", { tint: 0x808080 }).at(200, 240);
 
+    const hubolGamblingObj = objHubolGambling();
+
     const api = {
         push(outcome: Outcome) {
+            hubolGamblingObj.objHubolGambling.outcomes.push(outcome);
+
             if (outcome === "win") {
                 winsCount += 1;
             }
@@ -162,9 +149,7 @@ function objGameOutcomes() {
     };
 
     return container(
-        container(barObj, barFrontObj)
-            .pivoted(barObj.width / 2, barObj.height / 2)
-            .at(250, 100),
+        hubolGamblingObj.at(150, 20),
         winsObj,
         gamesObj,
     )
