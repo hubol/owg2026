@@ -153,14 +153,14 @@ export const Lvl = {
     };
   },
   Gallery: () => {
-    applyLevel({ width: 1592, height: 280, backgroundTint: 0x7e305a });
+    applyLevel({ width: 1776, height: 280, backgroundTint: 0x7e305a });
     return {
       Block: e(r["Block"], { x: 0, y: 0, width: 32, height: 280, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
-      Block_1: e(r["Block"], { x: 1560, y: 0, width: 32, height: 280, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
-      Block_2: e(r["Block"], { x: 32, y: 0, width: 1528, height: 32, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
-      Block_3: e(r["Block"], { x: 32, y: 248, width: 1528, height: 32, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Block_1: e(r["Block"], { x: 1744, y: 0, width: 32, height: 280, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Block_2: e(r["Block"], { x: 32, y: 0, width: 1720, height: 32, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
+      Block_3: e(r["Block"], { x: 32, y: 248, width: 1720, height: 32, values: { name: "", visible: true }, tint: 0xa8b6d0 }, "Entities"),
       Oddwarg: e(r["Oddwarg"], { x: 248, y: 136, values: { name: "" } }, "Entities"),
-      Pipe: e(r["Pipe"], { x: 96, y: 136, width: 1400, values: { name: "", depth: 0 } }, "Entities"),
+      Pipe: e(r["Pipe"], { x: 96, y: 136, width: 1584, values: { name: "", depth: 0 } }, "Entities"),
       ShapesSquare16px: d(Tx.Shapes.Square16px, { x: 1249, y: 50, scaleX: 2.5, scaleY: 2.3, rotation: 0, originX: 0, originY: 0, tint: 0x5c1b3e }, "TerrainDecals"),
       ShapesSquare16px_1: d(Tx.Shapes.Square16px, { x: 1181, y: 63, scaleX: 2.5, scaleY: 2.3, rotation: 0, originX: 0, originY: 0, tint: 0x5c1b3e }, "TerrainDecals"),
       ExitDoor: d(Tx.Shapes.HalfEllipse48px48px, { x: 128, y: 112, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x000000 }, "TerrainDecals"),
@@ -218,6 +218,14 @@ export const Lvl = {
       Animal: d(Tx.Items.Animal, { x: 1263, y: 183, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
       WorldPedestal_16: d(Tx.World.Pedestal, { x: 1344, y: 113, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
       Pottery: d(Tx.Items.Pottery, { x: 1344, y: 77, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      WorldPedestal_17: d(Tx.World.Pedestal, { x: 1352, y: 225, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      Mister: d(Tx.Items.Mister, { x: 1352, y: 186, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      WorldPedestal1_10: d(Tx.World.Pedestal1, { x: 1528, y: 113, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      Sonic: d(Tx.Items.Sonic, { x: 1528, y: 72, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      WorldPedestal1_11: d(Tx.World.Pedestal1, { x: 1592, y: 113, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      Knuckles: d(Tx.Items.Knuckles, { x: 1593, y: 70, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      WorldPedestal1_12: d(Tx.World.Pedestal1, { x: 1464, y: 113, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
+      Tails: d(Tx.Items.Tails, { x: 1461, y: 69, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "TerrainDecals"),
     };
   },
   Hole: () => {
