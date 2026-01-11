@@ -1,7 +1,6 @@
 import { Sprite } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { mxnGateway } from "../mixins/mxn-gateway";
-import { mxnInteracter } from "../mixins/mxn-interacter";
 import { mxnInteractive } from "../mixins/mxn-interactive";
 import { DataItem, Progress } from "../systems/progress";
 import { scnMap } from "./scn-map";
@@ -12,11 +11,6 @@ export function scnGallery() {
     {
         lvl.ExitDoor
             .mixin(mxnGateway, "Done here", scnMap);
-    }
-
-    {
-        lvl.Oddwarg
-            .mixin(mxnInteracter, [54, 8]);
     }
 
     {

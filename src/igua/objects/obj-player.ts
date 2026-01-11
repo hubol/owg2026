@@ -15,6 +15,7 @@ import { Null } from "../../lib/types/null";
 import { ZIndex } from "../core/scene/z-index";
 import { Key, scene, sceneStack } from "../globals";
 import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
+import { mxnInteracter } from "../mixins/mxn-interacter";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { scnMap } from "../scenes/scn-map";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
@@ -58,6 +59,7 @@ export function objPlayer() {
 
     return puppetObj
         .collisionShape(CollisionShape.DisplayObjects, [collisionObj])
+        .mixin(mxnInteracter, [54, 8])
         .mixin(mxnPhysics, { debug: false, gravity: 0.3, physicsRadius: 20 })
         .mixin(mxnCameraSubject)
         .handles("moved", (self, event) => {

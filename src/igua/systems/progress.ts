@@ -16,4 +16,5 @@ export namespace DataItem {
 export const Progress = {
     disabledGates: new Set([scnForest.name]),
     items: new Array<DataItem.Id>(),
+    hasSwordOfHolyLight: false,
 };
