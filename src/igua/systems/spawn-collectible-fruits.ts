@@ -97,14 +97,16 @@ function generateLevelFruitVariants(
         const goodVariantsCount = variantsCount - result.length;
 
         for (let i = 0; i < goodVariantsCount; i++) {
+            const isAdd = i === 0 || Rng.float() > config.multiplyFruitChance;
+
             const count = i === goodVariantsCount - 1
                 ? remainingFruitCount
                 : Math.min(
                     remainingFruitCount - (goodVariantsCount - i - 1),
-                    Math.round(remainingFruitCount * Rng.float(0.3, 0.5)),
+                    Math.max(1, isAdd ? Math.round(remainingFruitCount * Rng.float(0.3, 0.5)) : Rng.intc(1, 3)),
                 );
 
-            if (i === 0 || Rng.float() > config.multiplyFruitChance) {
+            if (isAdd) {
                 push("add", Rng.intc(i + 5, i + 9), count);
             }
             else {

@@ -1,5 +1,6 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
@@ -7,6 +8,7 @@ import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
+import { Jukebox } from "../core/igua-audio";
 import { ZIndex } from "../core/scene/z-index";
 import { renderer } from "../current-pixi-renderer";
 import { layers } from "../globals";
@@ -21,6 +23,7 @@ import { scnGallery } from "./scn-gallery";
 import { scnHole } from "./scn-hole";
 
 export function scnMap() {
+    Jukebox.play(Mzk.Misk);
     const lvl = Lvl.Map();
 
     {
