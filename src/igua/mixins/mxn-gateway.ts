@@ -28,6 +28,7 @@ export function mxnGateway(obj: DisplayObject, title: string, sceneFn: () => voi
 
             obj
                 .coro(function* () {
+                    Sfx.Gateway.rate(0.95, 1.05).play();
                     throw new EscapeTickerAndExecute(() => sceneStack.replace(sceneFn, { useGameplay: false }));
                 });
         })

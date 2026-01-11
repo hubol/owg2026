@@ -6,8 +6,6 @@ import { Instances } from "../../lib/game-engine/instances";
 import { isOnScreen } from "../../lib/game-engine/logic/is-on-screen";
 import { holdf } from "../../lib/game-engine/routines/hold";
 import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
-import { onMutate, onProviderMutate } from "../../lib/game-engine/routines/on-mutate";
-import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
 import { approachLinear, nlerp } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
@@ -65,7 +63,7 @@ export function objPlayer() {
         .handles("moved", (self, event) => {
             self.x = Math.max(0, Math.min(scene.level.width, self.x));
             self.y = Math.max(0, self.y);
-            if (event.hitGround && !event.previousOnGround) {
+            if (event.hitGround && !event.previousOnGround && event.previousSpeed.y > 1) {
                 self.play(Sfx.Character.Land.rate(0.9, 1.1));
             }
         })
@@ -127,6 +125,7 @@ export function objPlayer() {
             }
 
             if (self.collidesOne(Instances(objFinishLine))) {
+                Sfx.FinishLine.play();
                 api.hasControl = false;
                 objCompleteLevel(self).show();
             }

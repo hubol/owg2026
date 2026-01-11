@@ -22,7 +22,9 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
       "dialog/hubol/map/misc4.ogg",
       "dialog/hubol/map/misc5.ogg",
       "fail.ogg",
+      "finish line.ogg",
       "gamble.ogg",
+      "gateway.ogg",
       "placeholder.ogg",
     ].map(sfx),
   );
@@ -56,8 +58,10 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
       },
     },
     Fail: sounds[18],
-    Gamble: sounds[19],
-    Placeholder: sounds[20],
+    FinishLine: sounds[19],
+    Gamble: sounds[20],
+    Gateway: sounds[21],
+    Placeholder: sounds[22],
   };
 }
 
