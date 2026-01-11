@@ -285,7 +285,6 @@ export const Lvl = {
   Hole: () => {
     applyLevel({ width: 2040, height: 1288, backgroundTint: 0x60551b });
     return {
-      WorldSecret: d(Tx.World.Secret, { x: 306, y: 427, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x3b330b }, "BackDecals"),
       Block: e(r["Block"], { x: 0, y: 632, width: 504, height: 104, values: { name: "", visible: true }, tint: 0x431c0c }, "Entities"),
       Slope: e(r["Slope"], { x: 360, y: 560, width: 144, height: 72, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x431c0c }, "Entities"),
       Block_1: e(r["Block"], { x: 504, y: 560, width: 192, height: 176, values: { name: "", visible: true }, tint: 0x431c0c }, "Entities"),
@@ -330,6 +329,7 @@ export const Lvl = {
       WorldSpeckles64px32px_8: d(Tx.World.Speckles64px32px, { x: 1391, y: 554, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x341204 }, "TerrainDecals"),
       WorldSpeckles64px32px_9: d(Tx.World.Speckles64px32px, { x: 1583, y: 1116, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x341204 }, "TerrainDecals"),
       WorldSpeckles64px32px_10: d(Tx.World.Speckles64px32px, { x: 1623, y: 1155, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x341204 }, "TerrainDecals"),
+      WorldSecret: d(Tx.World.Secret, { x: 307, y: 59, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x341204 }, "TerrainDecals"),
       WorldHolyLight: d(Tx.World.HolyLight, { x: 308, y: 268, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "FrontDecals"),
     };
   },
