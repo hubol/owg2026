@@ -2,6 +2,7 @@ import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { approachLinear } from "../../lib/math/number";
+import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 
@@ -78,7 +79,7 @@ export function objHubolGambling() {
                 yield sleep(100);
                 hubolArmObj.texture = txHubolArm0;
                 yield sleep(100);
-                const outcome = api.outcomes.last;
+                const outcome = Rng.item(api.outcomes);
                 api.outcomes.length = 0;
                 screen = outcome === "win" ? "happy" : "sad";
                 yield sleep(400);
