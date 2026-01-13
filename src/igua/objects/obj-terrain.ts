@@ -258,6 +258,8 @@ class SolidSlopeGraphics extends TerrainGraphics {
     }
 }
 
+export const LocalPipeMesh = new SceneLocal(() => ({ texture: NoAtlasTx.Pipe }), "LocalPipeMesh");
+
 class PipeMesh extends TerrainMesh {
     private static readonly _Weights: TerrainSegment[] = [
         { x0: 0, y0: 0, x1: 1, y1: 0, isFloor: true, isPipe: true },
@@ -270,7 +272,7 @@ class PipeMesh extends TerrainMesh {
     constructor(weights = PipeMesh._Weights) {
         super(weights);
 
-        this.texture = NoAtlasTx.Pipe;
+        this.texture = LocalPipeMesh.value.texture;
     }
 
     onTransformChanged() {

@@ -18,6 +18,7 @@ async function createNoAtlasTx(tx: typeof Tx) {
     return {
         FinishLine: await repeat(tx.FinishLine),
         Pipe: await repeat(tx.Pipe),
+        PipeDojo: await repeat(tx.PipeDojo),
     };
 }
 
