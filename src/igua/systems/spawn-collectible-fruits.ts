@@ -15,7 +15,7 @@ export const LocalFruits = new SceneLocal(() => ({ bestPossible: 0 }), "LocalFru
 
 export function spawnCollectibleFruits(config: objLevelConfig.Type) {
     const spawnerObjs = Instances(objCollectibleFruitSpawner);
-    const variants = generateLevelFruitVariants(spawnerObjs.length, config);
+    const variants = _generateLevelFruitVariants(spawnerObjs.length, config);
     const attributes = variants
         .flatMap(variant => range(variant.count).map(() => variant.attributes));
 
@@ -28,10 +28,15 @@ export function spawnCollectibleFruits(config: objLevelConfig.Type) {
     }
 
     Instances(objFruitDirectoryPlaceholder).forEach(obj => objFruitDirectory(variants).at(obj).show());
-    LocalFruits.value.bestPossible = computeBestPossibleFruitValue(variants);
+    LocalFruits.value.bestPossible = _computeBestPossibleFruitValue(variants);
 }
 
-function computeBestPossibleFruitValue(variants: Array<FruitVariant>) {
+export namespace FruitScenario {
+    export const generateLevelFruitVariants = _generateLevelFruitVariants;
+    export const computeBestPossibleFruitValue = _computeBestPossibleFruitValue;
+}
+
+function _computeBestPossibleFruitValue(variants: Array<FruitVariant>) {
     const usedSet = new WeakSet<FruitVariant>();
     let currentFruitAttributes: FruitAttributes.Model.Constant = { ...FruitAttributes.create(), value: 0 };
 
@@ -83,7 +88,7 @@ export interface FruitVariant {
 
 type Mood = objLevelConfig.Type["mood"];
 
-function generateLevelFruitVariants(
+function _generateLevelFruitVariants(
     totalFruitCount: Integer,
     config: objLevelConfig.Type,
 ): Array<FruitVariant> {

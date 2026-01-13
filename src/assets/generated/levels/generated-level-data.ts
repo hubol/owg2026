@@ -234,7 +234,7 @@ export const Lvl = {
       Fruit_2: e(r["Fruit"], { x: 496, y: 296, values: { name: "" } }, "Entities"),
       Pipe_9: e(r["Pipe"], { x: 280, y: 432, width: 96, values: { name: "", depth: 0 } }, "Entities"),
       Fruit_3: e(r["Fruit"], { x: 152, y: 464, values: { name: "" } }, "Entities"),
-      LevelConfig: e(r["LevelConfig"], { x: 40, y: 96, values: { mood: "few_traps", slotMachineChance: 0.133, name: "", multiplyMin: 2, multiplyMax: 4, multiplyFruitChance: 0.5 } }, "Entities"),
+      LevelConfig: e(r["LevelConfig"], { x: 40, y: 96, values: { mood: "few_traps", slotMachineChance: 0.03, name: "", multiplyMin: 2, multiplyMax: 3, multiplyFruitChance: 0.3 } }, "Entities"),
       Pipe_10: e(r["Pipe"], { x: 424, y: 624, width: 88, values: { name: "", depth: 0 } }, "Entities"),
       Pipe_11: e(r["Pipe"], { x: 600, y: 640, width: 80, values: { name: "", depth: 0 } }, "Entities"),
       Pipe_12: e(r["Pipe"], { x: 149, y: 706, width: 112, values: { name: "", depth: 0 } }, "Entities"),

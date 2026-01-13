@@ -378,7 +378,7 @@
           "y": 96,
           "originX": 0,
           "originY": 0,
-          "values": {"mood": "few_traps", "slotMachineChance": 0.133, "name": "", "multiplyMin": 2, "multiplyMax": 4, "multiplyFruitChance": 0.5}
+          "values": {"mood": "few_traps", "slotMachineChance": 0.03, "name": "", "multiplyMin": 2, "multiplyMax": 3, "multiplyFruitChance": 0.3}
         },
         {
           "name": "Pipe",
