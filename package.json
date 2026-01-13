@@ -1,7 +1,7 @@
 {
-  "name": "asshat-project",
+  "name": "owg26",
   "version": "0.1.0",
-  "description": "Template for asshat game projects",
+  "description": "Oddwarg's Birthday 2026",
   "scripts": {
     "postinstall": "npm run patch",
     "build": "node esbuild.mjs",
