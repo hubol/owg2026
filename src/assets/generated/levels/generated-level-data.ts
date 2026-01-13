@@ -137,6 +137,14 @@ export const Lvl = {
       WorldSpeckles64px32px_3: d(Tx.World.Speckles64px32px, { x: 851, y: 184, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
       WorldSpeckles64px32px_4: d(Tx.World.Speckles64px32px, { x: 1686, y: 346, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
       WorldSpeckles64px32px_5: d(Tx.World.Speckles64px32px, { x: 2740, y: 619, scaleX: 1, scaleY: 1, rotation: 90, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_32: d(Tx.World.Grass0, { x: 2602, y: 971, scaleX: -1, scaleY: 1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_33: d(Tx.World.Grass0, { x: 2649, y: 968, scaleX: -1, scaleY: -1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_34: d(Tx.World.Grass0, { x: 3074, y: 966, scaleX: -1, scaleY: -1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_35: d(Tx.World.Grass0, { x: 3124, y: 972, scaleX: -1, scaleY: -1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_36: d(Tx.World.Grass0, { x: 3169, y: 964, scaleX: 1, scaleY: -1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_37: d(Tx.World.Grass0, { x: 3385, y: 968, scaleX: 1, scaleY: -1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_38: d(Tx.World.Grass0, { x: 3428, y: 964, scaleX: 1, scaleY: -1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
+      WorldGrass0_39: d(Tx.World.Grass0, { x: 1731, y: 965, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xe87c20 }, "TerrainDecals"),
     };
   },
   Forest: () => {
