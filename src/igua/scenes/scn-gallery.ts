@@ -1,6 +1,8 @@
 import { Sprite } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { Mzk } from "../../assets/music";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
+import { Jukebox } from "../core/igua-audio";
 import { mxnGateway } from "../mixins/mxn-gateway";
 import { mxnInteractive } from "../mixins/mxn-interactive";
 import { LocalPipeMesh } from "../objects/obj-terrain";
@@ -33,7 +35,11 @@ export function scnGallery() {
                 obj.destroy();
             }
             else {
-                obj.mixin(mxnInteractive, "I have " + count + " of those.");
+                const interactiveObj = obj.mixin(mxnInteractive, "I have " + count + " of those.");
+                if (maybeItemId === "Boombox") {
+                    interactiveObj.mxnInteractive.title += "\nPlays low quality music.";
+                    interactiveObj.handles("interactive:interact", () => Jukebox.play(Mzk.Gaol));
+                }
             }
         });
     }

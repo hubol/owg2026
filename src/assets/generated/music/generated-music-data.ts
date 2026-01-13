@@ -2,6 +2,6 @@
 // This file is generated
 
 export const GeneratedMusicData = {
-   "Misk": { ogg: require("./ogg/misk.ogg") },
-   "Placeholder": { ogg: require("./ogg/placeholder.ogg") }
+   "Gaol": { ogg: require("./ogg/gaol.ogg") },
+   "Misk": { ogg: require("./ogg/misk.ogg") }
 }

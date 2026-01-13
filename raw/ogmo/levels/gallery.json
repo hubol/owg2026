@@ -1,11 +1,11 @@
 {
   "ogmoVersion": "3.4.0-hubol",
-  "width": 3240,
+  "width": 2688,
   "height": 280,
   "offsetX": 0,
   "offsetY": 0,
-  "values": {"Terrain Color": "#a8b6d0"},
-  "backgroundColor": "#7e305a",
+  "values": {"Terrain Color": "#425a87"},
+  "backgroundColor": "#889cce",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -14,7 +14,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 405,
+      "gridCellsX": 336,
       "gridCellsY": 35,
       "entities": []
     },
@@ -25,7 +25,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 405,
+      "gridCellsX": 336,
       "gridCellsY": 35,
       "entities": []
     },
@@ -36,7 +36,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 405,
+      "gridCellsX": 336,
       "gridCellsY": 35,
       "decals": [],
       "folder": "../textures"
@@ -48,7 +48,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 405,
+      "gridCellsX": 336,
       "gridCellsY": 35,
       "decals": [
         {
@@ -57,7 +57,7 @@
           "scaleX": 2.5,
           "scaleY": 2.3,
           "rotation": 0,
-          "tint": "#5c1b3e",
+          "tint": "#425a87",
           "texture": "shapes/square16px.png",
           "originX": 0,
           "originY": 0,
@@ -70,7 +70,7 @@
           "scaleX": 2.5,
           "scaleY": 2.3,
           "rotation": 0,
-          "tint": "#5c1b3e",
+          "tint": "#425a87",
           "texture": "shapes/square16px.png",
           "originX": 0,
           "originY": 0,
@@ -685,7 +685,8 @@
           "texture": "items/klyde.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Klyde"}
+          "values": {"name": "Klyde"},
+          "groupName": null
         },
         {
           "x": 1184,
@@ -723,7 +724,8 @@
           "texture": "items/spinosaurus.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Spinosaurus"}
+          "values": {"name": "Spinosaurus"},
+          "groupName": null
         },
         {
           "x": 1248,
@@ -761,7 +763,8 @@
           "texture": "items/animal.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Animal"}
+          "values": {"name": "Animal"},
+          "groupName": null
         },
         {
           "x": 1344,
@@ -773,7 +776,8 @@
           "texture": "world/pedestal.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1344,
@@ -785,7 +789,8 @@
           "texture": "items/pottery.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Pottery"}
+          "values": {"name": "Pottery"},
+          "groupName": null
         },
         {
           "x": 1352,
@@ -797,7 +802,8 @@
           "texture": "world/pedestal.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1352,
@@ -809,7 +815,8 @@
           "texture": "items/mister.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Mister"}
+          "values": {"name": "Mister"},
+          "groupName": null
         },
         {
           "x": 1528,
@@ -821,7 +828,8 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1528,
@@ -833,7 +841,8 @@
           "texture": "items/sonic.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Sonic"}
+          "values": {"name": "Sonic"},
+          "groupName": null
         },
         {
           "x": 1592,
@@ -845,7 +854,8 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1593,
@@ -857,7 +867,8 @@
           "texture": "items/knuckles.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Knuckles"}
+          "values": {"name": "Knuckles"},
+          "groupName": null
         },
         {
           "x": 1464,
@@ -869,7 +880,8 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1461,
@@ -881,11 +893,12 @@
           "texture": "items/tails.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Tails"}
+          "values": {"name": "Tails"},
+          "groupName": null
         },
         {
-          "x": 1496,
-          "y": 225,
+          "x": 1728,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -893,11 +906,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1496,
-          "y": 208,
+          "x": 1728,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -905,11 +919,12 @@
           "texture": "items/letter a.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterA"}
+          "values": {"name": "LetterA"},
+          "groupName": null
         },
         {
-          "x": 1560,
-          "y": 225,
+          "x": 1792,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -917,11 +932,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1560,
-          "y": 208,
+          "x": 1792,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -929,11 +945,12 @@
           "texture": "items/letter b.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterB"}
+          "values": {"name": "LetterB"},
+          "groupName": null
         },
         {
-          "x": 1624,
-          "y": 225,
+          "x": 1856,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -941,11 +958,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1624,
-          "y": 208,
+          "x": 1856,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -953,11 +971,12 @@
           "texture": "items/letter c.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterC"}
+          "values": {"name": "LetterC"},
+          "groupName": null
         },
         {
-          "x": 1688,
-          "y": 225,
+          "x": 1920,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -965,11 +984,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1688,
-          "y": 208,
+          "x": 1920,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -977,11 +997,12 @@
           "texture": "items/letter d.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterD"}
+          "values": {"name": "LetterD"},
+          "groupName": null
         },
         {
-          "x": 1752,
-          "y": 225,
+          "x": 1984,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -989,11 +1010,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1752,
-          "y": 208,
+          "x": 1984,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1001,11 +1023,12 @@
           "texture": "items/letter e.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterE"}
+          "values": {"name": "LetterE"},
+          "groupName": null
         },
         {
-          "x": 1816,
-          "y": 225,
+          "x": 2048,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1013,11 +1036,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1816,
-          "y": 208,
+          "x": 2048,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1025,11 +1049,12 @@
           "texture": "items/letter f.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterF"}
+          "values": {"name": "LetterF"},
+          "groupName": null
         },
         {
-          "x": 1880,
-          "y": 225,
+          "x": 2112,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1037,11 +1062,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1880,
-          "y": 208,
+          "x": 2112,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1049,11 +1075,12 @@
           "texture": "items/letter g.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterG"}
+          "values": {"name": "LetterG"},
+          "groupName": null
         },
         {
-          "x": 1944,
-          "y": 225,
+          "x": 2176,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1061,11 +1088,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1944,
-          "y": 208,
+          "x": 2176,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1073,11 +1101,12 @@
           "texture": "items/letter h.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterH"}
+          "values": {"name": "LetterH"},
+          "groupName": null
         },
         {
-          "x": 2008,
-          "y": 225,
+          "x": 2240,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1085,11 +1114,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2008,
-          "y": 208,
+          "x": 2240,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1097,11 +1127,12 @@
           "texture": "items/letter i.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterI"}
+          "values": {"name": "LetterI"},
+          "groupName": null
         },
         {
-          "x": 2072,
-          "y": 225,
+          "x": 2304,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1109,11 +1140,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2072,
-          "y": 208,
+          "x": 2304,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1121,11 +1153,12 @@
           "texture": "items/letter j.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterJ"}
+          "values": {"name": "LetterJ"},
+          "groupName": null
         },
         {
-          "x": 2136,
-          "y": 225,
+          "x": 2368,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1133,11 +1166,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2136,
-          "y": 208,
+          "x": 2368,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1145,11 +1179,12 @@
           "texture": "items/letter k.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterK"}
+          "values": {"name": "LetterK"},
+          "groupName": null
         },
         {
-          "x": 2200,
-          "y": 225,
+          "x": 2432,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1157,11 +1192,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2200,
-          "y": 208,
+          "x": 2432,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1169,11 +1205,12 @@
           "texture": "items/letter l.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterL"}
+          "values": {"name": "LetterL"},
+          "groupName": null
         },
         {
-          "x": 2264,
-          "y": 225,
+          "x": 2496,
+          "y": 113,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1181,11 +1218,12 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2264,
-          "y": 208,
+          "x": 2496,
+          "y": 96,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -1193,10 +1231,11 @@
           "texture": "items/letter m.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterM"}
+          "values": {"name": "LetterM"},
+          "groupName": null
         },
         {
-          "x": 2328,
+          "x": 1760,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1205,10 +1244,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2328,
+          "x": 1760,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1217,10 +1257,11 @@
           "texture": "items/letter n.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterN"}
+          "values": {"name": "LetterN"},
+          "groupName": null
         },
         {
-          "x": 2392,
+          "x": 1824,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1229,10 +1270,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2392,
+          "x": 1824,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1241,10 +1283,11 @@
           "texture": "items/letter o.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterO"}
+          "values": {"name": "LetterO"},
+          "groupName": null
         },
         {
-          "x": 2456,
+          "x": 1888,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1253,10 +1296,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2456,
+          "x": 1888,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1265,10 +1309,11 @@
           "texture": "items/letter p.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterP"}
+          "values": {"name": "LetterP"},
+          "groupName": null
         },
         {
-          "x": 2520,
+          "x": 1952,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1277,10 +1322,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2520,
+          "x": 1952,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1289,10 +1335,11 @@
           "texture": "items/letter q.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterQ"}
+          "values": {"name": "LetterQ"},
+          "groupName": null
         },
         {
-          "x": 2584,
+          "x": 2016,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1301,10 +1348,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2584,
+          "x": 2016,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1313,10 +1361,11 @@
           "texture": "items/letter r.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterR"}
+          "values": {"name": "LetterR"},
+          "groupName": null
         },
         {
-          "x": 2648,
+          "x": 2080,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1325,10 +1374,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2648,
+          "x": 2080,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1337,10 +1387,11 @@
           "texture": "items/letter s.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterS"}
+          "values": {"name": "LetterS"},
+          "groupName": null
         },
         {
-          "x": 2712,
+          "x": 2144,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1349,10 +1400,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2712,
+          "x": 2144,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1361,10 +1413,11 @@
           "texture": "items/letter t.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterT"}
+          "values": {"name": "LetterT"},
+          "groupName": null
         },
         {
-          "x": 2776,
+          "x": 2208,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1373,10 +1426,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2776,
+          "x": 2208,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1385,10 +1439,11 @@
           "texture": "items/letter u.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterU"}
+          "values": {"name": "LetterU"},
+          "groupName": null
         },
         {
-          "x": 2840,
+          "x": 2272,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1397,10 +1452,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2840,
+          "x": 2272,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1409,10 +1465,11 @@
           "texture": "items/letter v.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterV"}
+          "values": {"name": "LetterV"},
+          "groupName": null
         },
         {
-          "x": 2904,
+          "x": 2336,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1421,10 +1478,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2904,
+          "x": 2336,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1433,10 +1491,11 @@
           "texture": "items/letter w.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterW"}
+          "values": {"name": "LetterW"},
+          "groupName": null
         },
         {
-          "x": 2968,
+          "x": 2400,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1445,10 +1504,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 2968,
+          "x": 2400,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1457,10 +1517,11 @@
           "texture": "items/letter x.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterX"}
+          "values": {"name": "LetterX"},
+          "groupName": null
         },
         {
-          "x": 3032,
+          "x": 2464,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1469,10 +1530,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 3032,
+          "x": 2464,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1481,10 +1543,11 @@
           "texture": "items/letter y.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterY"}
+          "values": {"name": "LetterY"},
+          "groupName": null
         },
         {
-          "x": 3096,
+          "x": 2528,
           "y": 225,
           "scaleX": 1,
           "scaleY": 1,
@@ -1493,10 +1556,11 @@
           "texture": "world/pedestal1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 3096,
+          "x": 2528,
           "y": 208,
           "scaleX": 1,
           "scaleY": 1,
@@ -1505,7 +1569,20 @@
           "texture": "items/letter z.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LetterZ"}
+          "values": {"name": "LetterZ"},
+          "groupName": null
+        },
+        {
+          "x": 1553,
+          "y": 204,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "items/boombox.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "Boombox"}
         }
       ],
       "folder": "../textures"
@@ -1517,7 +1594,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 405,
+      "gridCellsX": 336,
       "gridCellsY": 35,
       "entities": [
         {
@@ -1530,20 +1607,20 @@
           "height": 280,
           "originX": 0,
           "originY": 0,
-          "tint": "#a8b6d0",
+          "tint": "#425a87",
           "values": {"name": "", "visible": true}
         },
         {
           "name": "Block",
           "id": 1,
           "_eid": "93117141",
-          "x": 3208,
+          "x": 2656,
           "y": 0,
           "width": 32,
           "height": 280,
           "originX": 0,
           "originY": 0,
-          "tint": "#a8b6d0",
+          "tint": "#425a87",
           "values": {"name": "", "visible": true}
         },
         {
@@ -1556,7 +1633,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "tint": "#a8b6d0",
+          "tint": "#425a87",
           "values": {"name": "", "visible": true}
         },
         {
@@ -1569,7 +1646,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "tint": "#a8b6d0",
+          "tint": "#425a87",
           "values": {"name": "", "visible": true}
         },
         {
@@ -1588,7 +1665,7 @@
           "_eid": "95769929",
           "x": 96,
           "y": 136,
-          "width": 3040,
+          "width": 2496,
           "values": {"name": "", "depth": 0}
         }
       ]
@@ -1600,9 +1677,22 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 405,
+      "gridCellsX": 336,
       "gridCellsY": 35,
-      "decals": [],
+      "decals": [
+        {
+          "x": 1553,
+          "y": 225,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world/wall outlet.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        }
+      ],
       "folder": "../textures"
     }
   ]
