@@ -1,0 +1,169 @@
+{
+  "ogmoVersion": "3.4.0-hubol",
+  "width": 1032,
+  "height": 584,
+  "offsetX": 0,
+  "offsetY": 0,
+  "backgroundColor": "#408000",
+  "values": {"Terrain Color": "#000000"},
+  "layers": [
+    {
+      "name": "MarkerEntities",
+      "_eid": "73166939",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 129,
+      "gridCellsY": 73,
+      "entities": []
+    },
+    {
+      "name": "RegionEntities",
+      "_eid": "01831167",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 129,
+      "gridCellsY": 73,
+      "entities": []
+    },
+    {
+      "name": "FrontDecals",
+      "_eid": "17577176",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 129,
+      "gridCellsY": 73,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "TerrainDecals",
+      "_eid": "08623900",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 129,
+      "gridCellsY": 73,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "Entities",
+      "_eid": "93086020",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 129,
+      "gridCellsY": 73,
+      "entities": [
+        {
+          "name": "Oddwarg",
+          "id": 0,
+          "_eid": "04404938",
+          "x": 136,
+          "y": 552,
+          "originX": 57,
+          "originY": 98,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Block",
+          "id": 1,
+          "_eid": "93117141",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 584,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 2,
+          "_eid": "93117141",
+          "x": 32,
+          "y": 0,
+          "width": 1000,
+          "height": 32,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 3,
+          "_eid": "93117141",
+          "x": 32,
+          "y": 552,
+          "width": 1000,
+          "height": 32,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 4,
+          "_eid": "93117141",
+          "x": 1000,
+          "y": 8,
+          "width": 32,
+          "height": 584,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Slope",
+          "id": 5,
+          "_eid": "95675713",
+          "x": 224,
+          "y": 488,
+          "width": 216,
+          "height": 64,
+          "flippedX": false,
+          "flippedY": false,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 6,
+          "_eid": "93117141",
+          "x": 440,
+          "y": 488,
+          "width": 296,
+          "height": 64,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        }
+      ]
+    },
+    {
+      "name": "BackDecals",
+      "_eid": "64691217",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 129,
+      "gridCellsY": 73,
+      "decals": [],
+      "folder": "../textures"
+    }
+  ]
+}

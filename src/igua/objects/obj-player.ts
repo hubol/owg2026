@@ -18,6 +18,7 @@ import { mxnCameraSubject } from "../mixins/mxn-camera-subject";
 import { mxnInteracter } from "../mixins/mxn-interacter";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { scnMap } from "../scenes/scn-map";
+import { Progress } from "../systems/progress";
 import { objCollectibleFruit } from "./obj-collectible-fruit";
 import { objCompleteLevel } from "./obj-complete-level";
 import { objFinishLine } from "./obj-finish-line";
@@ -145,6 +146,7 @@ export type ObjPlayer = ReturnType<typeof objPlayer>;
 export function objPlayerPuppet() {
     let heldFruitAttributes = Null<FruitAttributes.Model>();
     let heldFruitWritesCount = 0;
+    let swordAppearUnit = 0;
 
     const api = {
         airborneDirection: 0,
@@ -157,7 +159,15 @@ export function objPlayerPuppet() {
             heldFruitAttributes = value;
             heldFruitWritesCount++;
         },
+        // Pretty awkward... I guess it could be overridden with a call to `merge`...
+        get hasSword() {
+            return Progress.hasSwordOfHolyLight;
+        },
     };
+
+    if (api.hasSword) {
+        swordAppearUnit = 1;
+    }
 
     const mouthObj = Sprite.from(txMouth0);
     const eyesObj = Sprite.from(txEyes0);
@@ -166,6 +176,14 @@ export function objPlayerPuppet() {
     const tailObj = Sprite.from(txTail0).pivoted(37, 0).at(37, 0);
     const armsObj = Sprite.from(txArms0).pivoted(55, 0).at(55, 0);
     const feetObj = Sprite.from(txFeet0).pivoted(55, 0).at(55, 0);
+    const swordBladeObj = Sprite.from(Tx.Oddwarg.Sword).at(12, 26);
+    const swordStrapObj = Sprite.from(Tx.Oddwarg.SwordStrap).at(38, 53);
+    const swordStrapMaskObj = new Graphics()
+        .beginFill(0xffffff)
+        .drawRect(0, 0, swordStrapObj.width, swordStrapObj.height)
+        .at(swordStrapObj);
+    swordStrapObj.masked(swordStrapMaskObj);
+
     const heldObj = container()
         .coro(function* (self) {
             let appliedHeldFruitWritesCount = -1;
@@ -191,9 +209,12 @@ export function objPlayerPuppet() {
         .pivoted(-57, -19);
 
     const rootObj = container(
+        swordStrapMaskObj,
+        swordBladeObj,
         tailObj,
         Sprite.from(txBody0),
         feetObj,
+        swordStrapObj,
         armsObj,
         whiskerLeftObj,
         whiskerRightObj,
@@ -252,6 +273,24 @@ export function objPlayerPuppet() {
 
                 feetObj.texture = txFeetAirborne;
                 armsObj.texture = api.airborneDirection > 0 ? txArmsFalling : txArms0;
+            }
+        }, StepOrder.BeforeCamera)
+        .step(() => {
+            swordAppearUnit = approachLinear(swordAppearUnit, api.hasSword ? 1 : 0, api.hasSword ? 0.03 : 0.05);
+
+            {
+                const strapAppearUnit = Math.max(0, Math.min(swordAppearUnit * 2, 1));
+
+                swordStrapObj.visible = strapAppearUnit > 0;
+                swordStrapObj.pivot.at(-30 * (1 - strapAppearUnit), -30 * (1 - strapAppearUnit)).vround();
+            }
+
+            {
+                const bladeAppearUnit = Math.max(0, Math.min((swordAppearUnit - 0.5) * 2, 1));
+
+                swordBladeObj.visible = bladeAppearUnit > 0;
+                swordBladeObj.alpha = Math.round(Math.min(1, bladeAppearUnit * 2) * 2) / 2;
+                swordBladeObj.pivot.at(50 * (1 - bladeAppearUnit), 50 * (1 - bladeAppearUnit)).vround();
             }
         }, StepOrder.BeforeCamera);
 }

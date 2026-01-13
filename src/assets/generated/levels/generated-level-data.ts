@@ -7,6 +7,18 @@ import { Tx } from "../../../assets/textures";
 const { createEntity: e, createDecal: d, applyLevel, createDecalGroup: dg } = OgmoFactory;
 
 export const Lvl = {
+  Dojo: () => {
+    applyLevel({ width: 1032, height: 584, backgroundTint: 0x408000 });
+    return {
+      Oddwarg: e(r["Oddwarg"], { x: 136, y: 552, values: { name: "" } }, "Entities"),
+      Block: e(r["Block"], { x: 0, y: 0, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_1: e(r["Block"], { x: 32, y: 0, width: 1000, height: 32, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_2: e(r["Block"], { x: 32, y: 552, width: 1000, height: 32, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_3: e(r["Block"], { x: 1000, y: 8, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Slope: e(r["Slope"], { x: 224, y: 488, width: 216, height: 64, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_4: e(r["Block"], { x: 440, y: 488, width: 296, height: 64, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+    };
+  },
   Forest: () => {
     applyLevel({ width: 1848, height: 752, backgroundTint: 0x001c80 });
     return {
@@ -380,6 +392,7 @@ export const Lvl = {
 };
 
 export namespace LvlType {
+  export type Dojo = ReturnType<(typeof Lvl)["Dojo"]>;
   export type Forest = ReturnType<(typeof Lvl)["Forest"]>;
   export type Gallery = ReturnType<(typeof Lvl)["Gallery"]>;
   export type Hole = ReturnType<(typeof Lvl)["Hole"]>;
