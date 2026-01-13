@@ -1,13 +1,16 @@
+import { Sprite } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Sfx } from "../../assets/sounds";
+import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { Coro } from "../../lib/game-engine/routines/coro";
-import { interpvr } from "../../lib/game-engine/routines/interp";
+import { interp, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
+import { ForceTintFilter } from "../../lib/pixi/filters/force-tint-filter";
 import { renderer } from "../current-pixi-renderer";
 import { layers, scene, sceneStack } from "../globals";
 import { scnMap } from "../scenes/scn-map";
@@ -74,7 +77,10 @@ export function objCompleteLevel(playerObj: ObjPlayer, stealSword: boolean) {
             yield interpvr(hubolObj).to(offscreenX, hubolObj.y).over(2000);
             fruitObj.destroy();
 
-            const gameOutcomesObj = objGameOutcomes().show(layers.overlay.localObj);
+            const overlayObj = container().show(layers.overlay.localObj);
+
+            const gameOutcomesObj = objGameOutcomes().show(overlayObj);
+            const prizeItemsObj = container().filtered(new ForceTintFilter(0x4E3E7F)).show(overlayObj);
 
             let prizesCount = 0;
 
@@ -83,16 +89,16 @@ export function objCompleteLevel(playerObj: ObjPlayer, stealSword: boolean) {
                 if (outcome === "win") {
                     const itemId = DataItem.ids[Math.floor(Math.pow(Rng.float(), 4) * DataItem.ids.length)]
                         ?? DataItem.ids[0];
+                    objPrizeItem(itemId).show(prizeItemsObj);
                     Progress.items.push(itemId);
                     prizesCount += 1;
                 }
-                // TODO sfx stuff
                 gameOutcomesObj.objGameOutcomes.push(outcome);
                 yield* sleepBasedOnIteration(i);
             }
 
             yield sleep(1500);
-            gameOutcomesObj.destroy();
+            overlayObj.destroy();
 
             yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
             yield* hubolObj.objHubol.speak(
@@ -175,4 +181,19 @@ function objGameOutcomes() {
                 }
             });
         });
+}
+
+function objPrizeItem(id: DataItem.Id) {
+    const tx = Tx.Items[id];
+    const position = vnew(
+        Rng.bool() ? Rng.intc(0, 150) : Rng.intc(300, renderer.width - tx.width),
+        Rng.intc(0, renderer.height - tx.height),
+    );
+    return Sprite.from(tx)
+        .coro(function* (self) {
+            yield sleep(1000);
+            yield interp(self, "alpha").steps(3).to(0).over(250);
+            self.destroy();
+        })
+        .at(position);
 }
