@@ -1,11 +1,14 @@
 import { Sprite } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { NoAtlasTx } from "../../assets/no-atlas-textures";
 import { mxnGateway } from "../mixins/mxn-gateway";
 import { mxnInteractive } from "../mixins/mxn-interactive";
+import { LocalPipeMesh } from "../objects/obj-terrain";
 import { DataItem, Progress } from "../systems/progress";
 import { scnMap } from "./scn-map";
 
 export function scnGallery() {
+    LocalPipeMesh.value.texture = NoAtlasTx.PipeGallery;
     const lvl = Lvl.Gallery();
 
     {
