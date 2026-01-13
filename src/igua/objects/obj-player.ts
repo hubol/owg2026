@@ -81,6 +81,7 @@ export function objPlayer() {
                     dx -= 1;
                 }
                 if (Key.justWentDown("Space") && self.isOnGround) {
+                    self.play(Sfx.Character.Jump.rate(0.95, 1.05));
                     self.speed.y = -6.5;
                 }
                 if (Key.isDown("Space") && !self.isOnGround && self.speed.y < 0) {
