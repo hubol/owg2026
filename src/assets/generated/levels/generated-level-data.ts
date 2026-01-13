@@ -218,6 +218,9 @@ export const Lvl = {
       WorldSquiggleLine20px56px_40: d(Tx.World.SquiggleLine20px56px, { x: 934, y: 819, scaleX: -1, scaleY: 1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0x9c83b4 }, "BackDecals"),
       WorldSquiggleLine20px56px_41: d(Tx.World.SquiggleLine20px56px, { x: 739, y: 754, scaleX: 1, scaleY: 1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0x9c83b4 }, "BackDecals"),
       WorldSquiggleLine20px56px_42: d(Tx.World.SquiggleLine20px56px, { x: 1137, y: 757, scaleX: 1, scaleY: 1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0x9c83b4 }, "BackDecals"),
+      WorldBrush164px64px_18: d(Tx.World.Brush164px64px, { x: 1114, y: 320, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x7239a8 }, "BackDecals"),
+      WorldBrush164px64px_19: d(Tx.World.Brush164px64px, { x: 1185, y: 232, scaleX: 1, scaleY: -1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x7239a8 }, "BackDecals"),
+      WorldSquiggleArch102px90px_11: d(Tx.World.SquiggleArch102px90px, { x: 1078, y: 239, scaleX: -1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x7239a8 }, "BackDecals"),
       Block: e(r["Block"], { x: 0, y: 0, width: 1848, height: 40, values: { name: "", visible: true }, tint: 0x9663c6 }, "Entities"),
       Pipe: e(r["Pipe"], { x: 144, y: 160, width: 112, values: { name: "", depth: 0 } }, "Entities"),
       Oddwarg: e(r["Oddwarg"], { x: 208, y: 160, values: { name: "" } }, "Entities"),
@@ -282,8 +285,8 @@ export const Lvl = {
       WorldSquiggleLine20px56px_49: d(Tx.World.SquiggleLine20px56px, { x: 1233, y: 240, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x7239a8 }, "FrontDecals"),
       WorldSquiggleLine20px56px_50: d(Tx.World.SquiggleLine20px56px, { x: 1263, y: 338, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x7239a8 }, "FrontDecals"),
       WorldSquiggleLine20px56px_51: d(Tx.World.SquiggleLine20px56px, { x: 1240, y: 431, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x7239a8 }, "FrontDecals"),
-      WorldSquiggleArch102px90px_11: d(Tx.World.SquiggleArch102px90px, { x: 593, y: 47, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x9663c6 }, "FrontDecals"),
-      WorldSquiggleArch102px90px_12: d(Tx.World.SquiggleArch102px90px, { x: 1271, y: 47, scaleX: -1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x9663c6 }, "FrontDecals"),
+      WorldSquiggleArch102px90px_12: d(Tx.World.SquiggleArch102px90px, { x: 593, y: 47, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x9663c6 }, "FrontDecals"),
+      WorldSquiggleArch102px90px_13: d(Tx.World.SquiggleArch102px90px, { x: 1271, y: 47, scaleX: -1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x9663c6 }, "FrontDecals"),
     };
   },
   Gallery: () => {
