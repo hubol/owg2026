@@ -61,7 +61,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 227,
@@ -73,7 +74,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 280,
@@ -85,7 +87,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 559,
@@ -97,7 +100,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 678,
@@ -109,7 +113,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 716,
@@ -121,7 +126,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 394,
@@ -133,7 +139,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 455,
@@ -145,7 +152,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 503,
@@ -157,7 +165,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 317,
@@ -169,7 +178,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 68,
@@ -181,7 +191,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 146,
@@ -193,7 +204,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 190,
@@ -205,7 +217,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 92,
@@ -217,7 +230,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 313,
@@ -229,7 +243,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 128,
@@ -241,7 +256,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 633,
@@ -253,7 +269,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 954,
@@ -265,7 +282,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 918,
@@ -277,7 +295,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1210,
@@ -289,7 +308,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 901,
@@ -301,7 +321,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1057,
@@ -313,7 +334,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1206,
@@ -325,7 +347,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2041,
@@ -337,7 +360,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2200,
@@ -349,7 +373,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2344,
@@ -361,7 +386,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2000,
@@ -373,7 +399,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2376,
@@ -385,7 +412,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2984,
@@ -397,7 +425,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2942,
@@ -409,7 +438,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3209,
@@ -421,7 +451,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3255,
@@ -433,7 +464,8 @@
           "texture": "world/grass0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1597,
@@ -445,7 +477,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 104,
@@ -457,7 +490,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 405,
@@ -469,7 +503,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 851,
@@ -481,7 +516,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1686,
@@ -493,7 +529,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2740,
@@ -505,7 +542,8 @@
           "texture": "world/speckles64px32px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1304,7 +1342,7 @@
           "y": 792,
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
+          "values": {"name": "", "stealsSword": true}
         },
         {
           "name": "Fruit",
@@ -1479,7 +1517,8 @@
           "texture": "world/sword.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "SwordReclaimLeft"}
+          "values": {"name": "SwordReclaimLeft"},
+          "groupName": null
         },
         {
           "x": 2680,
@@ -1491,7 +1530,8 @@
           "texture": "world/sword.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "SwordReclaimRight"}
+          "values": {"name": "SwordReclaimRight"},
+          "groupName": null
         },
         {
           "x": 1054,
@@ -1503,7 +1543,8 @@
           "texture": "world/blob278px253px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2183,
@@ -1515,7 +1556,21 @@
           "texture": "world/blob278px253px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 3555,
+          "y": 703,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 540,
+          "tint": "#ffffff",
+          "texture": "world/sword.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "SwordReclaimFinishLine"},
+          "groupName": null
         }
       ],
       "folder": "../textures"

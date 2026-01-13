@@ -346,10 +346,11 @@
       "nodeGhost": true,
       "tags": [],
       "values": [
-        {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
+        {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true},
+        {"name": "stealsSword", "definition": "Boolean", "display": 2, "defaults": false}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true},
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
       "texture": "preview-images/finish line.png",
       "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAACACAYAAABqZmsaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFbSURBVHhe7ZqBCoMwDETt/v+fN6+rIiqiuUotvoMxha19JmmuQtNQ9B1VLi8ppXmIkFJ04kkuwKd8NxMAAADweoBECloCZBPpNwKjC2aV27A0gGXHR26+B7i2/1sBzohlCAAAAFgAbhOSSIEFUMEMO6+BGhGo8nquIaIwVYrQiYQN4NaBDeDWQZUUOAIAAAAAAGBjx2Nv3zT39W+Wcr1g+e+oreUxjiCPZAME5531mCL0HsMQy1AAzcIvkQIAAADg47pZVNpH5I98XBdXQdyNiKQ5OT8AAAAAvBtAPfDdERjbeNMTFNlE+k2BwieV27A0gGXHR26+B7i2/1sBzujdy1ACAIC+AdweIFkAFToxNdAeIGxGNQpQal6EnB/ofxW4xdh/BFzZAO5SJAUAAAAA5wdsgOC8sx5ThN5jGGIZCqBZ+CVSAAAAAvDszFTzCExP7zSjkB3/9x3D8AOELIDdn8heWwAAAABJRU5ErkJggg=="
     },
@@ -404,7 +405,7 @@
         {"name": "multiplyFruitChance", "definition": "Float", "display": 0, "defaults": 0.5, "bounded": true, "min": 0, "max": 1}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true}
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true}
     },
     {
       "exportID": "04404938",

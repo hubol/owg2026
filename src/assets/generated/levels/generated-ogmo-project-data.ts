@@ -8,7 +8,7 @@ export namespace OgmoEntities {
   export type Marker = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type Region = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type Fruit = OgmoFactory.EntityBase<{ name: string }>;
-  export type FinishLine = OgmoFactory.EntityBase<{ name: string }>;
+  export type FinishLine = OgmoFactory.EntityBase<{ name: string; stealsSword: boolean }>;
   export type LevelConfig = OgmoFactory.EntityBase<{ mood: "many_irreversible_traps" | "possibly_reversible_traps" | "reversible_traps" | "few_traps"; slotMachineChance: number; name: string; multiplyMin: number; multiplyMax: number; multiplyFruitChance: number }>;
   export type Oddwarg = OgmoFactory.EntityBase<{ name: string }>;
   export type FruitDirectory = OgmoFactory.EntityBase<{ name: string }>;

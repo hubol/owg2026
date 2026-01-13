@@ -20,6 +20,9 @@ export function scnDojo() {
 
         lvl.SwordReclaimRight
             .mixin(mxnReclaimableSword);
+
+        lvl.SwordReclaimFinishLine
+            .mixin(mxnReclaimableSword);
     }
 
     scene.stage.step(() => {

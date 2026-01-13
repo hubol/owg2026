@@ -127,10 +127,11 @@ export function objPlayer() {
                 }
             }
 
-            if (self.collidesOne(Instances(objFinishLine))) {
+            const finishLineObj = self.collidesOne(Instances(objFinishLine));
+            if (finishLineObj) {
                 Sfx.FinishLine.play();
                 api.hasControl = false;
-                objCompleteLevel(self).show();
+                objCompleteLevel(self, finishLineObj.objFinishLine.stealsSword).show();
             }
         })
         .coro(function* (self) {

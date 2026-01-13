@@ -1,11 +1,9 @@
-import { Graphics } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Sfx } from "../../assets/sounds";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
-import { approachLinear } from "../../lib/math/number";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
@@ -19,8 +17,9 @@ import { objHubol } from "./obj-hubol";
 import { objHubolGambling } from "./obj-hubol-gambling";
 import { getLevelConfig } from "./obj-level-config";
 import { ObjPlayer } from "./obj-player";
+import { objSword } from "./obj-sword";
 
-export function objCompleteLevel(playerObj: ObjPlayer) {
+export function objCompleteLevel(playerObj: ObjPlayer, stealSword: boolean) {
     return container()
         .coro(function* () {
             yield* Coro.race([
@@ -30,6 +29,12 @@ export function objCompleteLevel(playerObj: ObjPlayer) {
                 ]),
                 sleep(5000),
             ]);
+
+            if (stealSword && Progress.hasSwordOfHolyLight) {
+                Progress.hasSwordOfHolyLight = false;
+                const swordObj = objSword(vnew(0, -4)).at(playerObj).show();
+                yield () => swordObj.destroyed;
+            }
 
             const offscreenX = scene.camera.x + renderer.width + 60;
             const onscreenX = playerObj.x + 100;
