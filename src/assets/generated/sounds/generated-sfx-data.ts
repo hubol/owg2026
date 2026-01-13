@@ -25,7 +25,11 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
       "finish line.ogg",
       "gamble.ogg",
       "gateway.ogg",
+      "guardian cat defeat.ogg",
       "placeholder.ogg",
+      "sword flight.ogg",
+      "sword land.ogg",
+      "sword throw.ogg",
     ].map(sfx),
   );
   return {
@@ -61,7 +65,11 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
     FinishLine: sounds[19],
     Gamble: sounds[20],
     Gateway: sounds[21],
-    Placeholder: sounds[22],
+    GuardianCatDefeat: sounds[22],
+    Placeholder: sounds[23],
+    SwordFlight: sounds[24],
+    SwordLand: sounds[25],
+    SwordThrow: sounds[26],
   };
 }
 

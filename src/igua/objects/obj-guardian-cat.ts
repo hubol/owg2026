@@ -1,4 +1,5 @@
 import { Container, Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { factor, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
@@ -28,7 +29,7 @@ export function objGuardianCat() {
             if (shieldObj.destroyed) {
                 return;
             }
-            // TODO sfx
+            self.play(Sfx.GuardianCatDefeat.rate(0.95, 1.05));
             shieldObj.destroy();
             for (const childObj of self.children) {
                 childObj
