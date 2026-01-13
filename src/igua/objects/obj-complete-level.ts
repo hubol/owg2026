@@ -81,7 +81,7 @@ export function objCompleteLevel(playerObj: ObjPlayer, stealSword: boolean) {
             for (let i = 0; i < attributes.value; i++) {
                 const outcome = Rng.float() < getLevelConfig().slotMachineChance ? "win" : "lose";
                 if (outcome === "win") {
-                    const itemId = DataItem.ids[Math.floor(Math.pow(Rng.float(), 10) * DataItem.ids.length)]
+                    const itemId = DataItem.ids[Math.floor(Math.pow(Rng.float(), 4) * DataItem.ids.length)]
                         ?? DataItem.ids[0];
                     Progress.items.push(itemId);
                     prizesCount += 1;

@@ -46,7 +46,7 @@ function objTester(sceneFn: Function) {
         for (let i = 0; i < bestPossibleFruitValue; i++) {
             if (Rng.float() < config.slotMachineChance) {
                 wins += 1;
-                uniques.add(Math.floor(Math.pow(Rng.float(), 10) * DataItem.ids.length));
+                uniques.add(Math.floor(Math.pow(Rng.float(), 4) * DataItem.ids.length));
             }
         }
 

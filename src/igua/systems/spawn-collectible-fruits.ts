@@ -161,7 +161,7 @@ function _generateLevelFruitVariants(
                 ? remainingFruitCount
                 : Math.min(
                     remainingFruitCount - (goodVariantsCount - i - 1),
-                    Math.max(1, isAdd ? Math.round(remainingFruitCount * Rng.float(0.3, 0.5)) : Rng.intc(1, 3)),
+                    Math.max(1, isAdd ? (1 + Math.round(remainingFruitCount * Rng.float(0.3, 0.5))) : Rng.intc(1, 3)),
                 );
 
             if (isAdd) {
