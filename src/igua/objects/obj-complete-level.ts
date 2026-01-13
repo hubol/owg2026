@@ -105,8 +105,11 @@ export function objCompleteLevel(playerObj: ObjPlayer, stealSword: boolean) {
             );
             yield sleep(500);
 
-            Progress.disabledGates.clear();
+            if (Progress.disabledGates.size >= 2) {
+                Progress.disabledGates.clear();
+            }
             Progress.disabledGates.add(scene.source.name);
+
             throw new EscapeTickerAndExecute(() => sceneStack.replace(scnMap, { useGameplay: false }));
         });
 }

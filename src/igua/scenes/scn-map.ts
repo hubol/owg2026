@@ -18,6 +18,7 @@ import { mxnInteractive } from "../mixins/mxn-interactive";
 import { objHubol } from "../objects/obj-hubol";
 import { objWorldMapPlayer } from "../objects/obj-world-map-player";
 import { Progress } from "../systems/progress";
+import { scnDojo } from "./scn-dojo";
 import { scnForest } from "./scn-forest";
 import { scnGallery } from "./scn-gallery";
 import { scnHole } from "./scn-hole";
@@ -38,6 +39,11 @@ export function scnMap() {
     {
         lvl.ForestRegion
             .mixin(mxnGateway, "Forest", scnForest);
+    }
+
+    {
+        lvl.DojoRegion
+            .mixin(mxnGateway, "Feline Lair", scnDojo);
     }
 
     {

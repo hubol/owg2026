@@ -1,4 +1,4 @@
-import { DisplayObject, Sprite } from "pixi.js";
+import { Container, DisplayObject, Sprite } from "pixi.js";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { EscapeTickerAndExecute } from "../../lib/game-engine/asshat-ticker";
@@ -9,7 +9,7 @@ import { sceneStack } from "../globals";
 import { Progress } from "../systems/progress";
 import { mxnInteractive } from "./mxn-interactive";
 
-export function mxnGateway(obj: DisplayObject, title: string, sceneFn: () => void) {
+export function mxnGateway(obj: Container, title: string, sceneFn: () => void) {
     const isClosed = Progress.disabledGates.has(sceneFn.name);
     let disabledObj = Null<Sprite>();
 
@@ -36,7 +36,7 @@ export function mxnGateway(obj: DisplayObject, title: string, sceneFn: () => voi
             if (isClosed) {
                 disabledObj = Sprite.from(Tx.World.Disabled)
                     .anchored(0.5, 0.5)
-                    .at(obj.getWorldCenter())
+                    .at(obj instanceof Sprite ? obj : [obj.width / 2, obj.height / 2].vround().add(obj))
                     .zIndexed(ZIndex.BackDecals)
                     .show();
             }
