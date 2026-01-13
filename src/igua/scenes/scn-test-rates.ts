@@ -25,6 +25,25 @@ export function scnTestRates() {
     scene.camera.at(0, 0);
     container(...testerObjs)
         .show();
+
+    let simulations = 0;
+    let count = 0;
+
+    objText.MediumBold("")
+        .step(self => {
+            for (let i = 0; i < 100; i++) {
+                const index = Math.floor(Math.pow(Rng.float(), 4) * DataItem.ids.length);
+                const rolledLast = index === DataItem.ids.length - 1;
+                if (rolledLast) {
+                    count++;
+                }
+                simulations++;
+            }
+
+            self.text = "Rolled last: " + count + " / " + simulations;
+        })
+        .at(300, 250)
+        .show();
 }
 
 function objTester(sceneFn: Function) {
