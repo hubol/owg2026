@@ -91,7 +91,7 @@ export function objCompleteLevel(playerObj: ObjPlayer, stealSword: boolean) {
                 yield* sleepBasedOnIteration(i);
             }
 
-            yield sleep(500);
+            yield sleep(1500);
             gameOutcomesObj.destroy();
 
             yield interpvr(hubolObj).to(onscreenX, hubolObj.y).over(2000);
@@ -165,5 +165,14 @@ function objGameOutcomes() {
         winsObj,
         gamesObj,
     )
-        .merge({ objGameOutcomes: api });
+        .merge({ objGameOutcomes: api })
+        .coro(function* (self) {
+            let previousWinsCount = 0;
+            self.step(() => {
+                if (scene.ticker.ticks % 2 === 0 && winsCount > previousWinsCount) {
+                    Sfx.Win.rate(0.95, 1 + Math.min(1, winsCount * 0.01)).play();
+                    previousWinsCount = winsCount;
+                }
+            });
+        });
 }

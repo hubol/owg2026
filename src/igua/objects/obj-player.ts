@@ -277,6 +277,10 @@ export function objPlayerPuppet() {
             }
         }, StepOrder.BeforeCamera)
         .step(() => {
+            if (api.hasSword && swordAppearUnit === 0) {
+                Sfx.SwordAcquire.rate(0.95, 1.05).play();
+            }
+
             swordAppearUnit = approachLinear(swordAppearUnit, api.hasSword ? 1 : 0, api.hasSword ? 0.03 : 0.05);
 
             {
