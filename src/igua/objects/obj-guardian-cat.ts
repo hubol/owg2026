@@ -1,5 +1,9 @@
-import { Sprite } from "pixi.js";
+import { Container, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
+import { factor, interpvr } from "../../lib/game-engine/routines/interp";
+import { sleep } from "../../lib/game-engine/routines/sleep";
+import { Rng } from "../../lib/math/rng";
+import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { mxnBoilFlip } from "../mixins/mxn-boil-flip";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
@@ -10,17 +14,41 @@ import { objSolidBlock } from "./obj-terrain";
 const [txTail, txBody, txMouthAndForearms, txPupil, txShield] = Tx.Characters.GuardianCat.split({ width: 160 });
 
 export function objGuardianCat() {
-    return container(
+    const shieldObj = Sprite.from(txShield).mixin(mxnBoilFlip);
+
+    return container<Container>(
         Sprite.from(txTail).mixin(mxnBoilPivot),
         Sprite.from(txBody),
         Sprite.from(txMouthAndForearms).mixin(mxnFacePivotToPlayer, 5),
         Sprite.from(txPupil).mixin(mxnFacePivotToPlayer, 8),
-        Sprite.from(txShield).mixin(mxnBoilFlip),
+        shieldObj,
     )
         .mixin(mxnReceivesSwordDamage)
         .handles("damage_received:sword", (self) => {
-            // TODO sfx vfx
-            self.destroy();
+            if (shieldObj.destroyed) {
+                return;
+            }
+            // TODO sfx
+            shieldObj.destroy();
+            for (const childObj of self.children) {
+                childObj
+                    .step(self => {
+                        self.y += Rng.intc(1, 3);
+                    });
+            }
+
+            self.flipV(-1);
+            const speed = vnew(Rng.intp() * 4, -5);
+            self
+                .step(self => {
+                    self.add(speed);
+                    speed.x *= 0.9;
+                    speed.y += 0.4;
+                })
+                .coro(function* () {
+                    yield sleep(1500);
+                    self.destroy();
+                });
         })
         .coro(function* (self) {
             const blockObj = objSolidBlock().at(self).invisible().scaled(self.width, self.height);
