@@ -81,7 +81,7 @@ export interface FruitVariant {
     count: Integer;
 }
 
-type Mood = "many_irreversible_traps" | "many_reversible_traps" | "few_traps";
+type Mood = objLevelConfig.Type["mood"];
 
 function generateLevelFruitVariants(
     totalFruitCount: Integer,
@@ -102,10 +102,13 @@ function generateLevelFruitVariants(
         remainingFruitCount -= count;
     }
 
-    const variantsCount = Math.max(2, Math.min(8, Math.round(totalFruitCount / 4) + Rng.intc(0, 2)));
+    const variantsCount = Math.max(
+        config.mood === "reversible_traps" ? 3 : 2,
+        Math.min(8, Math.round(totalFruitCount / 4) + Rng.intc(0, 2)),
+    );
 
     {
-        const trapVariantsCount = Math.min(variantsCount - 1, Rng.intc(1, 3));
+        const trapVariantsCount = Math.min(variantsCount - 1, Rng.intc(config.mood === "reversible_traps" ? 2 : 1, 3));
         let remainingTrapFruitCount = Math.min(
             totalFruitCount - 1,
             Math.max(trapVariantsCount, getTrapFruitCount(totalFruitCount, config.mood)),

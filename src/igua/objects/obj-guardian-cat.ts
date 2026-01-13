@@ -4,6 +4,7 @@ import { container } from "../../lib/pixi/container";
 import { mxnBoilFlip } from "../mixins/mxn-boil-flip";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 import { mxnFacePivotToPlayer } from "../mixins/mxn-face-pivot-to-player";
+import { mxnReceivesSwordDamage } from "../mixins/mxn-receives-sword-damage";
 import { objSolidBlock } from "./obj-terrain";
 
 const [txTail, txBody, txMouthAndForearms, txPupil, txShield] = Tx.Characters.GuardianCat.split({ width: 160 });
@@ -16,13 +17,14 @@ export function objGuardianCat() {
         Sprite.from(txPupil).mixin(mxnFacePivotToPlayer, 8),
         Sprite.from(txShield).mixin(mxnBoilFlip),
     )
+        .mixin(mxnReceivesSwordDamage)
+        .handles("damage_received:sword", (self) => {
+            // TODO sfx vfx
+            self.destroy();
+        })
         .coro(function* (self) {
             const blockObj = objSolidBlock().at(self).invisible().scaled(self.width, self.height);
-            self.on("destroyed", () => {
-                if (!blockObj.destroyed) {
-                    blockObj.destroy();
-                }
-            });
+            self.on("destroyed", () => blockObj.enabled = false);
         })
         .pivoted(0, 11);
 }
