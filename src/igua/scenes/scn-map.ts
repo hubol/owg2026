@@ -17,7 +17,7 @@ import { mxnGateway } from "../mixins/mxn-gateway";
 import { mxnInteractive } from "../mixins/mxn-interactive";
 import { objHubol } from "../objects/obj-hubol";
 import { objWorldMapPlayer } from "../objects/obj-world-map-player";
-import { Progress, SaveFile } from "../systems/progress";
+import { DataItem, Progress, SaveFile } from "../systems/progress";
 import { scnDojo } from "./scn-dojo";
 import { scnForest } from "./scn-forest";
 import { scnGallery } from "./scn-gallery";
@@ -83,6 +83,10 @@ export function scnMap() {
             })
             .zIndexed(ZIndex.BackDecals)
             .show();
+    }
+
+    {
+        lvl.CompleteStar.visible = new Set(Progress.items).size >= DataItem.ids.length;
     }
 
     objTitle().at(renderer.width, renderer.height).show(layers.overlay.localObj);

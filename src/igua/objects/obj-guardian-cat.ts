@@ -53,7 +53,8 @@ export function objGuardianCat() {
         })
         .coro(function* (self) {
             const blockObj = objSolidBlock().at(self).invisible().scaled(self.width, self.height);
-            self.on("destroyed", () => blockObj.enabled = false);
+            yield () => shieldObj.destroyed;
+            blockObj.enabled = false;
         })
         .pivoted(0, 11);
 }

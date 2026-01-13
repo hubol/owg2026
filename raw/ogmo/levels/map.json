@@ -540,6 +540,18 @@
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""}
+        },
+        {
+          "x": 296,
+          "y": 263,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ff7a19",
+          "texture": "world/complete star.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "CompleteStar"}
         }
       ],
       "folder": "../textures"

@@ -501,6 +501,7 @@ export const Lvl = {
       WorldSpeckles64px32px_5: d(Tx.World.Speckles64px32px, { x: 379, y: 197, scaleX: 1, scaleY: 1, rotation: 180, originX: 0.5, originY: 0.5, tint: 0xbc4019 }, "BackDecals"),
       WorldSquiggleLine20px56px: d(Tx.World.SquiggleLine20px56px, { x: 229, y: 54, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xbc4019 }, "BackDecals"),
       WorldSpeckles64px32px_6: d(Tx.World.Speckles64px32px, { x: 203, y: 91, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0x34137a }, "BackDecals"),
+      CompleteStar: d(Tx.World.CompleteStar, { x: 296, y: 263, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xff7a19 }, "BackDecals"),
       ForestRegion: e(r["Region"], { x: 552, y: 240, width: 128, height: 72, values: { name: "ForestRegion", depth: 0 }, tint: 0x00ff00 }, "RegionEntities"),
       DojoRegion: e(r["Region"], { x: 200, y: 56, width: 216, height: 104, values: { name: "DojoRegion", depth: 0 }, tint: 0x00ff00 }, "RegionEntities"),
       OddwargMarker: e(r["Marker"], { x: 432, y: 400, values: { name: "OddwargMarker", depth: 0 }, tint: 0x2a66ba }, "MarkerEntities"),

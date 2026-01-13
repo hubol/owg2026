@@ -81,7 +81,7 @@ export function objHubolGambling() {
                 Sfx.Gamble.rate(0.95, 1.05).play();
                 hubolArmObj.texture = txHubolArm0;
                 yield sleep(100);
-                const outcome = Rng.item(api.outcomes);
+                const outcome = api.outcomes.some(value => value === "win") ? "win" : "lose";
                 api.outcomes.length = 0;
                 screen = outcome === "win" ? "happy" : "sad";
                 yield sleep(400);
