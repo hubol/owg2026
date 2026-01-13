@@ -17,13 +17,14 @@ import { mxnGateway } from "../mixins/mxn-gateway";
 import { mxnInteractive } from "../mixins/mxn-interactive";
 import { objHubol } from "../objects/obj-hubol";
 import { objWorldMapPlayer } from "../objects/obj-world-map-player";
-import { Progress } from "../systems/progress";
+import { Progress, SaveFile } from "../systems/progress";
 import { scnDojo } from "./scn-dojo";
 import { scnForest } from "./scn-forest";
 import { scnGallery } from "./scn-gallery";
 import { scnHole } from "./scn-hole";
 
 export function scnMap() {
+    SaveFile.save();
     Jukebox.play(Mzk.Misk);
     const lvl = Lvl.Map();
 
