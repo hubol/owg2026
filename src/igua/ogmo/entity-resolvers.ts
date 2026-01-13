@@ -3,6 +3,7 @@ import { OgmoEntityResolverBase } from "../../assets/generated/levels/generated-
 import { objCollectibleFruitSpawner } from "../objects/obj-collectible-fruit-spawner";
 import { objFinishLine } from "../objects/obj-finish-line";
 import { objFruitDirectoryPlaceholder } from "../objects/obj-fruit-directory";
+import { objGuardianCat } from "../objects/obj-guardian-cat";
 import { objLevelConfig } from "../objects/obj-level-config";
 import { objPlayer } from "../objects/obj-player";
 import { objPipe, objPipeSlope, objSolidBlock, objSolidSlope } from "../objects/obj-terrain";
@@ -20,4 +21,5 @@ export const OgmoEntityResolvers = {
     FruitDirectory: objFruitDirectoryPlaceholder,
     Pipe: objPipe,
     PipeSlope: objPipeSlope,
+    GuardianCat: objGuardianCat,
 } satisfies OgmoEntityResolverBase;

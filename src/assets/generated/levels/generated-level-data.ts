@@ -8,15 +8,31 @@ const { createEntity: e, createDecal: d, applyLevel, createDecalGroup: dg } = Og
 
 export const Lvl = {
   Dojo: () => {
-    applyLevel({ width: 1032, height: 584, backgroundTint: 0x408000 });
+    applyLevel({ width: 1032, height: 952, backgroundTint: 0x408000 });
     return {
-      Oddwarg: e(r["Oddwarg"], { x: 136, y: 552, values: { name: "" } }, "Entities"),
-      Block: e(r["Block"], { x: 0, y: 0, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_1: e(r["Block"], { x: 32, y: 0, width: 1000, height: 32, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_2: e(r["Block"], { x: 32, y: 552, width: 1000, height: 32, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_3: e(r["Block"], { x: 1000, y: 8, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Slope: e(r["Slope"], { x: 224, y: 488, width: 216, height: 64, flippedX: false, flippedY: false, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
-      Block_4: e(r["Block"], { x: 440, y: 488, width: 296, height: 64, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Oddwarg: e(r["Oddwarg"], { x: 136, y: 920, values: { name: "" } }, "Entities"),
+      Block: e(r["Block"], { x: 0, y: 368, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_1: e(r["Block"], { x: 32, y: 920, width: 1000, height: 32, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Block_2: e(r["Block"], { x: 1000, y: 376, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Pipe: e(r["Pipe"], { x: 32, y: 792, width: 328, values: { name: "", depth: 0 } }, "Entities"),
+      Fruit: e(r["Fruit"], { x: 128, y: 752, values: { name: "" } }, "Entities"),
+      Pipe_1: e(r["Pipe"], { x: 32, y: 664, width: 328, values: { name: "", depth: 0 } }, "Entities"),
+      Fruit_1: e(r["Fruit"], { x: 312, y: 608, values: { name: "" } }, "Entities"),
+      Pipe_2: e(r["Pipe"], { x: 32, y: 536, width: 328, values: { name: "", depth: 0 } }, "Entities"),
+      Fruit_2: e(r["Fruit"], { x: 96, y: 496, values: { name: "" } }, "Entities"),
+      Block_3: e(r["Block"], { x: 0, y: -176, width: 32, height: 584, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      Pipe_3: e(r["Pipe"], { x: 32, y: 400, width: 328, values: { name: "", depth: 0 } }, "Entities"),
+      Pipe_4: e(r["Pipe"], { x: 32, y: 264, width: 328, values: { name: "", depth: 0 } }, "Entities"),
+      Pipe_5: e(r["Pipe"], { x: 32, y: 136, width: 328, values: { name: "", depth: 0 } }, "Entities"),
+      Fruit_3: e(r["Fruit"], { x: 192, y: 344, values: { name: "" } }, "Entities"),
+      Fruit_4: e(r["Fruit"], { x: 320, y: 208, values: { name: "" } }, "Entities"),
+      Block_4: e(r["Block"], { x: 360, y: 136, width: 224, height: 664, values: { name: "", visible: true }, tint: 0x000000 }, "Entities"),
+      FruitDirectory: e(r["FruitDirectory"], { x: 600, y: 448, values: { name: "" } }, "Entities"),
+      LevelConfig: e(r["LevelConfig"], { x: 856, y: 24, values: { mood: "many_reversible_traps", slotMachineChance: 0.25, name: "", multiplyMin: 2, multiplyMax: 4, multiplyFruitChance: 0.5 } }, "Entities"),
+      Fruit_5: e(r["Fruit"], { x: 96, y: 344, values: { name: "" } }, "Entities"),
+      Fruit_6: e(r["Fruit"], { x: 96, y: 208, values: { name: "" } }, "Entities"),
+      Fruit_7: e(r["Fruit"], { x: 144, y: 88, values: { name: "" } }, "Entities"),
+      GuardianCat: e(r["GuardianCat"], { x: 392, y: 800, values: { name: "" } }, "Entities"),
     };
   },
   Forest: () => {

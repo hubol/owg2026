@@ -14,6 +14,7 @@ export namespace OgmoEntities {
   export type FruitDirectory = OgmoFactory.EntityBase<{ name: string }>;
   export type Pipe = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type PipeSlope = OgmoFactory.EntityBase<{ name: string; visible: boolean }>;
+  export type GuardianCat = OgmoFactory.EntityBase<{ name: string }>;
 }
 
 export interface OgmoEntityResolverBase {
@@ -28,4 +29,5 @@ export interface OgmoEntityResolverBase {
   FruitDirectory: (entity: OgmoEntities.FruitDirectory) => unknown;
   Pipe: (entity: OgmoEntities.Pipe) => unknown;
   PipeSlope: (entity: OgmoEntities.PipeSlope) => unknown;
+  GuardianCat: (entity: OgmoEntities.GuardianCat) => unknown;
 }

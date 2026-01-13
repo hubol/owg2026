@@ -1,11 +1,11 @@
 {
   "ogmoVersion": "3.4.0-hubol",
   "width": 1032,
-  "height": 584,
+  "height": 952,
   "offsetX": 0,
   "offsetY": 0,
-  "backgroundColor": "#408000",
   "values": {"Terrain Color": "#000000"},
+  "backgroundColor": "#408000",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -15,7 +15,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 129,
-      "gridCellsY": 73,
+      "gridCellsY": 119,
       "entities": []
     },
     {
@@ -26,7 +26,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 129,
-      "gridCellsY": 73,
+      "gridCellsY": 119,
       "entities": []
     },
     {
@@ -37,7 +37,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 129,
-      "gridCellsY": 73,
+      "gridCellsY": 119,
       "decals": [],
       "folder": "../textures"
     },
@@ -49,7 +49,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 129,
-      "gridCellsY": 73,
+      "gridCellsY": 119,
       "decals": [],
       "folder": "../textures"
     },
@@ -61,14 +61,14 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 129,
-      "gridCellsY": 73,
+      "gridCellsY": 119,
       "entities": [
         {
           "name": "Oddwarg",
           "id": 0,
           "_eid": "04404938",
           "x": 136,
-          "y": 552,
+          "y": 920,
           "originX": 57,
           "originY": 98,
           "values": {"name": ""}
@@ -78,22 +78,9 @@
           "id": 1,
           "_eid": "93117141",
           "x": 0,
-          "y": 0,
+          "y": 368,
           "width": 32,
           "height": 584,
-          "originX": 0,
-          "originY": 0,
-          "tint": "#000000",
-          "values": {"name": "", "visible": true}
-        },
-        {
-          "name": "Block",
-          "id": 2,
-          "_eid": "93117141",
-          "x": 32,
-          "y": 0,
-          "width": 1000,
-          "height": 32,
           "originX": 0,
           "originY": 0,
           "tint": "#000000",
@@ -104,7 +91,7 @@
           "id": 3,
           "_eid": "93117141",
           "x": 32,
-          "y": 552,
+          "y": 920,
           "width": 1000,
           "height": 32,
           "originX": 0,
@@ -117,7 +104,7 @@
           "id": 4,
           "_eid": "93117141",
           "x": 1000,
-          "y": 8,
+          "y": 376,
           "width": 32,
           "height": 584,
           "originX": 0,
@@ -126,30 +113,194 @@
           "values": {"name": "", "visible": true}
         },
         {
-          "name": "Slope",
-          "id": 5,
-          "_eid": "95675713",
-          "x": 224,
-          "y": 488,
-          "width": 216,
-          "height": 64,
-          "flippedX": false,
-          "flippedY": false,
-          "tint": "#000000",
-          "values": {"name": "", "visible": true}
+          "name": "Pipe",
+          "id": 7,
+          "_eid": "95769929",
+          "x": 32,
+          "y": 792,
+          "width": 328,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Fruit",
+          "id": 8,
+          "_eid": "89865954",
+          "x": 128,
+          "y": 752,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Pipe",
+          "id": 9,
+          "_eid": "95769929",
+          "x": 32,
+          "y": 664,
+          "width": 328,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Fruit",
+          "id": 10,
+          "_eid": "89865954",
+          "x": 312,
+          "y": 608,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Pipe",
+          "id": 12,
+          "_eid": "95769929",
+          "x": 32,
+          "y": 536,
+          "width": 328,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Fruit",
+          "id": 13,
+          "_eid": "89865954",
+          "x": 96,
+          "y": 496,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
         },
         {
           "name": "Block",
-          "id": 6,
+          "id": 14,
           "_eid": "93117141",
-          "x": 440,
-          "y": 488,
-          "width": 296,
-          "height": 64,
+          "x": 0,
+          "y": -176,
+          "width": 32,
+          "height": 584,
           "originX": 0,
           "originY": 0,
           "tint": "#000000",
           "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "Pipe",
+          "id": 16,
+          "_eid": "95769929",
+          "x": 32,
+          "y": 400,
+          "width": 328,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Pipe",
+          "id": 18,
+          "_eid": "95769929",
+          "x": 32,
+          "y": 264,
+          "width": 328,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Pipe",
+          "id": 20,
+          "_eid": "95769929",
+          "x": 32,
+          "y": 136,
+          "width": 328,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Fruit",
+          "id": 21,
+          "_eid": "89865954",
+          "x": 192,
+          "y": 344,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 22,
+          "_eid": "89865954",
+          "x": 320,
+          "y": 208,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Block",
+          "id": 23,
+          "_eid": "93117141",
+          "x": 360,
+          "y": 136,
+          "width": 224,
+          "height": 664,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#000000",
+          "values": {"name": "", "visible": true}
+        },
+        {
+          "name": "FruitDirectory",
+          "id": 25,
+          "_eid": "04678189",
+          "x": 600,
+          "y": 448,
+          "originX": 0,
+          "originY": 220,
+          "values": {"name": ""}
+        },
+        {
+          "name": "LevelConfig",
+          "id": 26,
+          "_eid": "04364473",
+          "x": 856,
+          "y": 24,
+          "originX": 0,
+          "originY": 0,
+          "values": {"mood": "many_reversible_traps", "slotMachineChance": 0.25, "name": "", "multiplyMin": 2, "multiplyMax": 4, "multiplyFruitChance": 0.5}
+        },
+        {
+          "name": "Fruit",
+          "id": 27,
+          "_eid": "89865954",
+          "x": 96,
+          "y": 344,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 28,
+          "_eid": "89865954",
+          "x": 96,
+          "y": 208,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "Fruit",
+          "id": 29,
+          "_eid": "89865954",
+          "x": 144,
+          "y": 88,
+          "originX": 15,
+          "originY": 20,
+          "values": {"name": ""}
+        },
+        {
+          "name": "GuardianCat",
+          "id": 30,
+          "_eid": "27626170",
+          "x": 392,
+          "y": 800,
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""}
         }
       ]
     },
@@ -161,7 +312,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 129,
-      "gridCellsY": 73,
+      "gridCellsY": 119,
       "decals": [],
       "folder": "../textures"
     }
