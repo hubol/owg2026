@@ -1,5 +1,6 @@
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
+import { Environment } from "../../lib/environment";
 import { Key, scene } from "../globals";
 import { mxnReclaimableSword } from "../mixins/mxn-reclaimable-sword";
 import { mxnSwordLaunchPoint } from "../mixins/mxn-sword-launch-point";
@@ -22,7 +23,7 @@ export function scnDojo() {
     }
 
     scene.stage.step(() => {
-        if (Key.isDown("KeyH") && Key.justWentDown("Digit0")) {
+        if (Key.justWentDown("KeyH") && Environment.isDev) {
             Progress.hasSwordOfHolyLight = true;
         }
     });
