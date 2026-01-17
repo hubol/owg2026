@@ -23,9 +23,8 @@ class WasmOggDecoder implements OggDecoder.Type {
     async decode(context: AudioContext, buffer: ArrayBuffer) {
         const data = new Uint8Array(buffer);
         const worker = await this._getWorker;
-        const decodePromise = worker.decodeFile(data);
-        worker.reset();
-        const oggAudio = await decodePromise;
+        const oggAudio = await worker.decodeFile(data);
+        await worker.reset();
         const audioBuffer = context.createBuffer(
             oggAudio.channelData.length,
             oggAudio.samplesDecoded,
