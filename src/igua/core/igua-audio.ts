@@ -1,6 +1,7 @@
 import { intervalWait } from "../../lib/browser/interval-wait";
 import { AsshatAudioContext } from "../../lib/game-engine/audio/asshat-audiocontext";
 import { AsshatJukebox } from "../../lib/game-engine/audio/asshat-jukebox";
+import { OggDecoder } from "../../lib/game-engine/audio/ogg-decoder";
 import { Sound } from "../../lib/game-engine/audio/sound";
 import { StereoDelay } from "../../lib/game-engine/audio/stereo-delay";
 import { Logging } from "../../lib/logging";
@@ -37,7 +38,7 @@ class IguaAudioImpl {
     }
 
     async createSfx(buffer: ArrayBuffer) {
-        const audio = await this._context.decodeAudioData(buffer);
+        const audio = await OggDecoder.Instance.decode(this._context, buffer);
         // TODO should every sound effect be added to this node?
         // e.g. should UI sounds receive stereo delay?
         return new Sound(audio, this._sfxGainNode);
