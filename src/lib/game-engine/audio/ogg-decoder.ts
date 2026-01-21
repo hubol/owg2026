@@ -12,6 +12,13 @@ class WasmOggDecoder implements OggDecoder.Type {
     private readonly _getWorker: Promise<OggVorbisDecoderWebWorker>;
 
     constructor() {
+        // If I want the intial JS download to be reduced by 100kb,
+        // which is pretty negligible at this point,
+        // then I should enable format ESM and splitting for esbuild.
+        // But I don't think this is super necessary right now.
+        // So maybe remove this import() and import type up top.
+        // Also, the worker should be free()'d regularly to stop hogging memory.
+        // That should be implemented before this seems OK!
         this._getWorker = import("@wasm-audio-decoders/ogg-vorbis")
             .then(async ({ OggVorbisDecoderWebWorker }) => {
                 const worker = new OggVorbisDecoderWebWorker();
