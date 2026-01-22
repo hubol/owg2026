@@ -1,6 +1,8 @@
-import type { OggVorbisDecoderWebWorker } from "@wasm-audio-decoders/ogg-vorbis";
-import { Capabilities } from "../../browser/capabilities";
+import { OggVorbisDecoderWebWorker } from "@wasm-audio-decoders/ogg-vorbis";
+import { intervalWait } from "../../browser/interval-wait";
+import { RethrownError } from "../../rethrown-error";
 import { Null } from "../../types/null";
+import { Logger } from "../logger";
 
 class NativeOggDecoder implements OggDecoder.Type {
     async decode(context: AudioContext, buffer: ArrayBuffer) {
@@ -8,30 +10,87 @@ class NativeOggDecoder implements OggDecoder.Type {
     }
 }
 
-class WasmOggDecoder implements OggDecoder.Type {
-    private readonly _getWorker: Promise<OggVorbisDecoderWebWorker>;
+class DisposingOggVorbisDecoder {
+    private _worker = Null<OggVorbisDecoderWebWorker>();
+
+    private _decodeRequests = 0;
 
     constructor() {
-        // If I want the intial JS download to be reduced by 100kb,
-        // which is pretty negligible at this point,
-        // then I should enable format ESM and splitting for esbuild.
-        // But I don't think this is super necessary right now.
-        // So maybe remove this import() and import type up top.
-        // Also, the worker should be free()'d regularly to stop hogging memory.
-        // That should be implemented before this seems OK!
-        this._getWorker = import("@wasm-audio-decoders/ogg-vorbis")
-            .then(async ({ OggVorbisDecoderWebWorker }) => {
-                const worker = new OggVorbisDecoderWebWorker();
-                await worker.ready;
-                return worker;
-            });
+        setTimeout(async () => {
+            while (true) {
+                await intervalWait(() => this._decodeRequests > 0);
+                const worker = await DisposingOggVorbisDecoder._createWorker();
+                this._worker = worker;
+                let lastDecodingTime = performance.now();
+                await intervalWait(() => {
+                    if (this._decodeRequests === 0) {
+                        if (performance.now() > lastDecodingTime + 10_000) {
+                            this._worker = null;
+                            return true;
+                        }
+                    }
+                    else {
+                        lastDecodingTime = performance.now();
+                    }
+
+                    return false;
+                });
+                await worker.free();
+                Logger.logInfo("DisposingOggVorbisDecoder", "Disposed worker", worker);
+            }
+        });
     }
 
-    async decode(context: AudioContext, buffer: ArrayBuffer) {
+    private async _getWorker() {
+        if (this._worker) {
+            return this._worker;
+        }
+
+        let worker: OggVorbisDecoderWebWorker;
+        await intervalWait(() => {
+            if (this._worker) {
+                worker = this._worker;
+                return true;
+            }
+
+            return false;
+        });
+        return worker!;
+    }
+
+    private static async _createWorker() {
+        const worker = new OggVorbisDecoderWebWorker();
+        Logger.logInfo("DisposingOggVorbisDecoder", "Created worker", worker);
+        await worker.ready;
+        return worker;
+    }
+
+    async decode(vorbisData: Uint8Array) {
+        this._decodeRequests++;
+
+        try {
+            const worker = await this._getWorker();
+            const oggAudio = await worker.decodeFile(vorbisData);
+            await worker.reset();
+            return oggAudio;
+        }
+        catch (e) {
+            throw new RethrownError("Failed to decode", e);
+        }
+        finally {
+            this._decodeRequests--;
+        }
+    }
+}
+
+class WasmOggDecoder implements OggDecoder.Type {
+    private readonly _decoder = new DisposingOggVorbisDecoder();
+
+    constructor() {}
+
+    async decode(context: BaseAudioContext, buffer: ArrayBuffer) {
         const data = new Uint8Array(buffer);
-        const worker = await this._getWorker;
-        const oggAudio = await worker.decodeFile(data);
-        await worker.reset();
+        const oggAudio = await this._decoder.decode(data);
         const audioBuffer = context.createBuffer(
             oggAudio.channelData.length,
             oggAudio.samplesDecoded,

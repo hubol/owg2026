@@ -1,6 +1,7 @@
 import { intervalWait } from "../../browser/interval-wait";
 import { timeoutSleep } from "../../browser/timeout-sleep";
 import { Milliseconds } from "../../math/number-alias-types";
+import { OggDecoder } from "./ogg-decoder";
 import { Sound, SoundInstance } from "./sound";
 
 export type MusicTrack = string & { readonly __t: unique symbol };
@@ -104,7 +105,7 @@ class MusicTrackLoader {
         if (!this._loading.has(track)) {
             this._loading.add(track);
             const arrayBuffer = await fetch(track).then(x => x.arrayBuffer());
-            const audioBuffer = await this._destination.context.decodeAudioData(arrayBuffer);
+            const audioBuffer = await OggDecoder.Instance.decode(this._destination.context, arrayBuffer);
             this._loading.delete(track);
             const sound = new Sound(audioBuffer, this._destination);
             return this._loaded[track] = sound;
