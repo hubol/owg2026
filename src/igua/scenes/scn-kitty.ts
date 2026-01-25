@@ -6,7 +6,7 @@ import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
 import { renderer } from "../current-pixi-renderer";
-import { scene } from "../globals";
+import { Key, scene } from "../globals";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 import { objIndexedSprite } from "../objects/utils/obj-indexed-sprite";
 
@@ -35,6 +35,10 @@ export function scnKitty() {
 function objKitty() {
     let unit = 0;
     let nextRotation = 0;
+
+    let jumpOffset = 0;
+    let jumpSpeed = 0;
+
     return objIndexedSprite(Tx.Kitty.Runnin.split({ count: 2 }))
         .pivoted(33, 62)
         .coro(function* (self) {
@@ -50,11 +54,22 @@ function objKitty() {
             const origin = start.add(0, radius);
 
             self.step(() => {
+                if (Key.isDown("Space") && jumpOffset === 0) {
+                    jumpSpeed = 4;
+                }
+
+                jumpOffset += jumpSpeed;
+                jumpSpeed -= 0.3;
+                if (jumpOffset <= 0) {
+                    jumpOffset = 0;
+                    jumpSpeed = 0;
+                }
+
                 unit += 0.005;
 
                 nextRotation = (1 - Math.round(unit * 4) / 4) * Math.PI;
                 const radians = unit * Math.PI;
-                self.at(origin).add(vnew(Math.sin(radians), Math.cos(radians)), radius);
+                self.at(origin).add(vnew(Math.sin(radians), Math.cos(radians)), radius + jumpOffset);
             });
         });
 }
