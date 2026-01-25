@@ -1,13 +1,15 @@
-import { Sprite } from "pixi.js";
+import { BLEND_MODES, Sprite } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
+import { blendColor } from "../../lib/color/blend-color";
 import { factor, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { approachLinear } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
+import { container } from "../../lib/pixi/container";
 import { Jukebox } from "../core/igua-audio";
 import { renderer } from "../current-pixi-renderer";
 import { Key, scene } from "../globals";
@@ -43,6 +45,24 @@ export function scnKitty() {
                 Jukebox.play(Mzk.KittyOnTheRun);
             });
     }
+
+    container(
+        Sprite.from(Tx.Kitty.Overlay)
+            .anchored(0.5, 0.5)
+            .coro(function* (self) {
+                self.blendMode = BLEND_MODES.SUBTRACT;
+                while (true) {
+                    yield sleep(Rng.intc(1000, 2000));
+                    self.angle = Rng.int(2) * 180;
+                    self.scale.x = Rng.intp();
+                    self.scale.y = Rng.intp();
+                }
+            })
+            .at(renderer.width / 2, renderer.height / 2),
+    )
+        .mixin(mxnBoilPivot)
+        .zIndexed(1000)
+        .show();
 }
 
 function objKitty() {
