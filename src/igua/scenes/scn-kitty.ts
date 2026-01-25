@@ -1,10 +1,14 @@
 import { Sprite } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { Mzk } from "../../assets/music";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { factor, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
+import { approachLinear } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
+import { Jukebox } from "../core/igua-audio";
 import { renderer } from "../current-pixi-renderer";
 import { Key, scene } from "../globals";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
@@ -28,6 +32,15 @@ export function scnKitty() {
                     objUfo().show();
                     yield sleep(Rng.intc(5000, 9000));
                 }
+            })
+            .coro(function* () {
+                Jukebox.warm(Mzk.KittyOnTheRun);
+                yield sleep(250);
+                for (let i = 0; i < 3; i++) {
+                    Sfx.SwordLand.rate(1 + i / 3).play();
+                    yield sleep(1000);
+                }
+                Jukebox.play(Mzk.KittyOnTheRun);
             });
     }
 }
@@ -39,12 +52,17 @@ function objKitty() {
     let jumpOffset = 0;
     let jumpSpeed = 0;
 
+    let delta = 0;
+
     return objIndexedSprite(Tx.Kitty.Runnin.split({ count: 2 }))
         .pivoted(33, 62)
         .coro(function* (self) {
             while (true) {
                 yield sleep(300);
-                self.textureIndex = (self.textureIndex + 1) % self.textures.length;
+                if (delta !== 0) {
+                    self.textureIndex = (self.textureIndex + 1) % self.textures.length;
+                    self.scale.x = Math.sign(delta);
+                }
                 self.rotation = nextRotation;
             }
         })
@@ -54,6 +72,16 @@ function objKitty() {
             const origin = start.add(0, radius);
 
             self.step(() => {
+                const run = Key.isDown("ControlLeft") ? 2 : 1;
+                if (Key.isDown("ArrowLeft")) {
+                    delta = approachLinear(delta, run, 0.05);
+                }
+                else if (Key.isDown("ArrowRight")) {
+                    delta = approachLinear(delta, -run, 0.05);
+                }
+                else {
+                    delta = approachLinear(delta, 0, 0.05);
+                }
                 if (Key.isDown("Space") && jumpOffset === 0) {
                     jumpSpeed = 4;
                 }
@@ -65,7 +93,7 @@ function objKitty() {
                     jumpSpeed = 0;
                 }
 
-                unit += 0.005;
+                unit += 0.005 * delta;
 
                 nextRotation = (1 - Math.round(unit * 4) / 4) * Math.PI;
                 const radians = unit * Math.PI;
